@@ -7,10 +7,9 @@
 
 		/* Typechecking only */
 		"noEmit": true,
-		"baseUrl": ".",
 		"paths": {
-			"@picked/*": ["packages/*/src", "packages/*/dist"],
-			"playwright": ["apps/agent/src/lib/browser/runtimeTypes.ts"]
+			"@picked/*": ["./packages/*/src", "./packages/*/dist"],
+			"playwright": ["./apps/agent/src/lib/browser/runtimeTypes.ts"]
 		}
 	},
 	"references": [

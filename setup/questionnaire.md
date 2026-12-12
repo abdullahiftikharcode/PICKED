@@ -16,6 +16,6 @@ Fill this out once before running Stage 01. Keep secrets only in `.env` (never c
 
 ## 3. Environment & Provider Accounts (`.env` / local sessions)
 - [x] `OLOSTEP_API_KEY` configured (required for Stage 03)
-- [x] `GEMINI_API_KEY` / `OPENAI_API_KEY` configured for PICKED response analysis & Browser Use (`gemini-2.5-flash`)
+- [x] `GEMINI_API_KEY` / `OPENAI_API_KEY` configured for PICKED response analysis & Browser Use (`gemini-3.5-flash-lite`, with automatic fallback to other Gemini models)
 - [x] ChatGPT and Gemini guest providers verified via PICKED Camoufox runner (with interactive Perplexity/Gemini login available on `/monitoring`)
 - [ ] *(P1 only)* WAHA Docker container running + QR-linked WhatsApp session + test recipient number (Stage 06)

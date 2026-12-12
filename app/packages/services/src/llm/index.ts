@@ -59,3 +59,10 @@ export const claude = new Proxy({} as Anthropic, {
 		return instance[prop];
 	},
 });
+
+export {
+	analysisModelChain,
+	buildModelChain,
+	isModelUnavailableStatus,
+	withModelFallback,
+} from "./modelFallback.js";

@@ -1,8 +1,21 @@
 /**
- * PICKED Stage 02 runner — executes Stage 01 queries against PICKED's
- * browser providers (default: chatgpt for P0) and scores each response via
- * @picked/services runAnalysis, writing Stage 02 ICM output contracts.
+ * PICKED Stage 02 runner — asks ChatGPT, Perplexity and Gemini the Stage 01
+ * customer queries and scores each answer via @picked/services runAnalysis,
+ * writing Stage 02 ICM output contracts.
+ *
+ * Collectors:
+ *   --collector=olostep (default) — Olostep AI-engine parsers
+ *     (@olostep/chatgpt-results, @olostep/perplexity-results, @olostep/gemini-results).
+ *     No local browser needed; answers come back with their cited sources.
+ *   --collector=browser — PICKED's Camoufox/Playwright browser runners.
+ *
+ * Other flags: --providers=chatgpt,perplexity,gemini  --refresh
+ *   --queries=q-01,q-02 (limit to these query ids)  --olostep-mode=auto|scrape|batch
+ *   --from-raw (re-score cached Olostep answers without new Olostep calls)
+ *   --country=PK (where Olostep asks from; default: business.countryCode, else US)
+ *   --olostep-retries=N (extra free batch rounds for items Olostep failed; default 1)
  */
+import "./load-root-env.js";
 import "./env.js";
 import fs from "node:fs";
 import path from "node:path";
@@ -11,6 +24,15 @@ import { runAnalysis } from "@picked/services";
 import type { BrandAnalysisResult, Provider, Source } from "@picked/types";
 import { createAgent } from "./core/createAgent.js";
 import { executePrompt } from "./core/prompt-runner/executePrompt.js";
+import {
+	estimateCredits,
+	fetchAnswersViaOlostep,
+	isOlostepEngine,
+	mapWithConcurrency,
+	type OlostepAnswer,
+	type OlostepJob,
+	type OlostepMode,
+} from "./olostep-discover.js";
 
 type Business = {
 	id: string;
@@ -19,6 +41,8 @@ type Business = {
 	category: string;
 	city: string;
 	neighborhood?: string;
+	/** ISO 3166-1 alpha-2 country the customers are in; Olostep asks from there. */
+	countryCode?: string;
 	competitors: string[];
 };
 
@@ -59,7 +83,71 @@ type AIResult = {
 	citations: Citation[];
 	analysis: BrandAnalysisResult;
 	collectedAt: string;
+	collector?: "olostep" | "browser";
+	olostep?: {
+		parser: string;
+		via: "scrape" | "batch";
+		requestId: string | null;
+		requestUrl: string;
+		/** ISO country Olostep asked from. */
+		country: string;
+	};
+	places?: string[];
+	searchTrace?: string[];
 };
+
+type Engine = AIResult["engine"];
+
+function errorChain(err: unknown): string {
+	const chain: string[] = [];
+	for (let e: unknown = err; e && chain.length < 4; e = (e as { cause?: unknown }).cause) {
+		chain.push(e instanceof Error ? e.message : String(e));
+	}
+	return chain.join(" <- ");
+}
+
+// Three tries (waits of 15 s and 30 s) ride out a per-minute limit without stalling on a daily one.
+async function withRateLimitRetry<T>(fn: () => Promise<T>, attempts = 3): Promise<T> {
+	for (let attempt = 1; ; attempt++) {
+		try {
+			return await fn();
+		} catch (err) {
+			if (attempt >= attempts || !/\b429\b/.test(errorChain(err))) throw err;
+			const waitMs = 15_000 * attempt;
+			console.warn(`[score] model rate limit (429); retrying in ${waitMs / 1000}s (attempt ${attempt + 1}/${attempts})`);
+			await new Promise((r) => setTimeout(r, waitMs));
+		}
+	}
+}
+
+function buildRecord(
+	business: Business,
+	q: IntentQuery,
+	engine: Engine,
+	response: string,
+	sources: Source[],
+	analysis: BrandAnalysisResult,
+	extra: Partial<AIResult> = {},
+): AIResult {
+	return {
+		id: `${q.id}-${engine}`,
+		businessId: business.id,
+		queryId: q.id,
+		queryText: q.text,
+		queryCategory: q.category,
+		engine,
+		rawAnswer: response,
+		businessMentioned: analysis.presence.mentioned,
+		recommended: isBusinessRecommended(analysis),
+		position: analysis.position.rankPosition,
+		competitors: analysis.competitors.map((c) => c.name),
+		competitorDetails: analysis.competitors,
+		citations: mapSources(sources),
+		analysis,
+		collectedAt: new Date().toISOString(),
+		...extra,
+	};
+}
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const repoRoot = path.resolve(__dirname, "..", "..", "..", "..");
@@ -253,33 +341,87 @@ async function main(): Promise<void> {
 		fs.readFileSync(path.join(stage01Out, "queries.json"), "utf8"),
 	) as IntentQuery[];
 
+	const argValue = (name: string): string | undefined =>
+		process.argv
+			.find((a) => a.startsWith(`--${name}=`))
+			?.slice(name.length + 3);
 	const refresh = process.argv.includes("--refresh");
-	const providersArg = process.argv.find((a) => a.startsWith("--providers="));
+	const fromRaw = process.argv.includes("--from-raw");
+	const collector = (argValue("collector") ??
+		process.env.PICKED_DISCOVERY_COLLECTOR ??
+		"olostep") as "olostep" | "browser";
+	const providersArg = argValue("providers");
 	const engines = (
 		providersArg
-			? providersArg.split("=")[1]!.split(",")
-			: ["chatgpt"]
-	) as Array<"chatgpt" | "perplexity" | "gemini">;
+			? providersArg.split(",")
+			: collector === "olostep"
+				? ["chatgpt", "perplexity", "gemini"]
+				: ["chatgpt"]
+	)
+		.map((e) => e.trim())
+		.filter(Boolean) as Engine[];
+	const onlyIds = argValue("queries")
+		?.split(",")
+		.map((s) => s.trim())
+		.filter(Boolean);
+	const targetQueries = onlyIds?.length
+		? queries.filter((q) => onlyIds.includes(q.id))
+		: queries;
+	const queryById = new Map(queries.map((q) => [q.id, q]));
 
 	const resultsPath = path.join(stage02Out, "ai-results.json");
-	const existingResults: AIResult[] =
-		!refresh && fs.existsSync(resultsPath)
-			? (JSON.parse(fs.readFileSync(resultsPath, "utf8")) as AIResult[])
-			: [];
+	const existingResults: AIResult[] = fs.existsSync(resultsPath)
+		? (JSON.parse(fs.readFileSync(resultsPath, "utf8")) as AIResult[])
+		: [];
 
+	// Keep cached answers for this business's current queries. Pairs this run
+	// refreshes are re-collected but keep their old answer until a new one is scored.
 	const resultsByKey = new Map<string, AIResult>();
 	for (const item of existingResults) {
+		const current = queryById.get(item.queryId);
+		if (!current || current.text !== item.queryText) continue;
+		if (item.businessId !== business.id) continue;
 		resultsByKey.set(`${item.queryId}::${item.engine}`, item);
 	}
+	const refreshKeys = new Set<string>(
+		refresh
+			? engines.flatMap((e) => targetQueries.map((q) => `${q.id}::${e}`))
+			: [],
+	);
+	const needsRun = (key: string) =>
+		refreshKeys.has(key) || !resultsByKey.has(key);
 
 	const brandDomain = toDomain(business.websiteUrl);
 
 	const failedEngines: string[] = [];
 
-	for (const engine of engines) {
-		const pending = queries.filter(
-			(q) => !resultsByKey.has(`${q.id}::${engine}`),
-		);
+	if (collector === "olostep") {
+		await collectViaOlostep({
+			business,
+			brandDomain,
+			engines,
+			targetQueries,
+			queryById,
+			resultsByKey,
+			resultsPath,
+			fromRaw,
+			needsRun,
+			mode: (argValue("olostep-mode") ??
+				process.env.PICKED_OLOSTEP_MODE ??
+				"auto") as OlostepMode,
+			country: (
+				argValue("country") ??
+				process.env.PICKED_OLOSTEP_COUNTRY ??
+				business.countryCode ??
+				"US"
+			).toUpperCase(),
+			batchRetries: Number(argValue("olostep-retries") ?? 1),
+			failedEngines,
+		});
+	}
+
+	for (const engine of collector === "browser" ? engines : []) {
+		const pending = targetQueries.filter((q) => needsRun(`${q.id}::${engine}`));
 		if (pending.length === 0) {
 			console.log(`[${engine}] all ${queries.length} queries already cached.`);
 			continue;
@@ -302,23 +444,15 @@ async function main(): Promise<void> {
 						brandName: business.name,
 						brandDomain,
 					});
-					const record: AIResult = {
-						id: `${q.id}-${engine}`,
-						businessId: business.id,
-						queryId: q.id,
-						queryText: q.text,
-						queryCategory: q.category,
+					const record = buildRecord(
+						business,
+						q,
 						engine,
-						rawAnswer: response,
-						businessMentioned: analysis.presence.mentioned,
-						recommended: isBusinessRecommended(analysis),
-						position: analysis.position.rankPosition,
-						competitors: analysis.competitors.map((c) => c.name),
-						competitorDetails: analysis.competitors,
-						citations: mapSources(sources),
+						response,
+						sources,
 						analysis,
-						collectedAt: new Date().toISOString(),
-					};
+						{ collector: "browser" },
+					);
 					resultsByKey.set(`${q.id}::${engine}`, record);
 					fs.writeFileSync(
 						resultsPath,
@@ -366,13 +500,134 @@ async function main(): Promise<void> {
 		JSON.stringify(summary, null, 2),
 	);
 
+	const viaOlostep = allResults.filter((r) => r.collector === "olostep");
+	const parsersUsed = Array.from(
+		new Set(viaOlostep.map((r) => r.olostep?.parser).filter(Boolean)),
+	);
 	const checkBody = [
 		"pass",
 		`Stage 02 verified (${allResults.length} AI results across ${summary.enginesTested.join(", ")}):`,
 		...summary.humanSummary.map((line) => `- ${line}`),
+		viaOlostep.length > 0
+			? `- ${viaOlostep.length} of ${allResults.length} answers collected through Olostep AI-engine parsers (${parsersUsed.join(", ")}), with ${viaOlostep.reduce((n, r) => n + r.citations.length, 0)} cited sources.`
+			: "- Answers collected through PICKED browser runners.",
+		...(failedEngines.length > 0
+			? [`- Not collected this run: ${failedEngines.join("; ")}`]
+			: []),
 	].join("\n");
 	fs.writeFileSync(path.join(stage02Out, "check.md"), checkBody + "\n");
 	console.log("\nStage 02 complete -> check.md = pass");
+}
+
+type RawEntry = OlostepAnswer;
+
+/**
+ * Ask the engines through Olostep, cache every raw parser payload (so scoring can
+ * be re-run without spending credits), then score each answer with runAnalysis.
+ */
+async function collectViaOlostep(ctx: {
+	business: Business;
+	brandDomain: string;
+	engines: Engine[];
+	targetQueries: IntentQuery[];
+	queryById: Map<string, IntentQuery>;
+	resultsByKey: Map<string, AIResult>;
+	resultsPath: string;
+	fromRaw: boolean;
+	needsRun: (key: string) => boolean;
+	mode: OlostepMode;
+	country: string;
+	batchRetries: number;
+	failedEngines: string[];
+}): Promise<void> {
+	const rawPath = path.join(stage02Out, "olostep-ai-raw.json");
+	const rawCache: Record<string, RawEntry> = fs.existsSync(rawPath)
+		? JSON.parse(fs.readFileSync(rawPath, "utf8"))
+		: {};
+
+	const jobs: OlostepJob[] = [];
+	const ready: OlostepAnswer[] = [];
+	for (const engine of ctx.engines) {
+		if (!isOlostepEngine(engine)) {
+			ctx.failedEngines.push(`${engine}: no Olostep parser`);
+			continue;
+		}
+		for (const q of ctx.targetQueries) {
+			const key = `${q.id}::${engine}`;
+			if (!ctx.needsRun(key)) continue;
+			const cached = rawCache[key];
+			if (ctx.fromRaw && cached && cached.queryText === q.text) {
+				ready.push(cached);
+				continue;
+			}
+			jobs.push({ engine, queryId: q.id, queryText: q.text });
+		}
+	}
+
+	if (jobs.length === 0 && ready.length === 0) {
+		console.log("[olostep] all selected engine/query pairs already have results.");
+		return;
+	}
+
+	if (jobs.length > 0) {
+		console.log(
+			`[olostep] Asking ${ctx.engines.join(", ")} through Olostep AI-engine parsers from ${ctx.country}: ${jobs.length} queries (~${estimateCredits(jobs)} credits)`,
+		);
+		const { answers, failures } = await fetchAnswersViaOlostep(jobs, {
+			mode: ctx.mode,
+			country: ctx.country,
+			batchRetries: ctx.batchRetries,
+		});
+		for (const a of answers) rawCache[`${a.queryId}::${a.engine}`] = a;
+		fs.writeFileSync(rawPath, JSON.stringify(rawCache, null, 2));
+		console.log(`[olostep] Cached ${answers.length} raw parser answers -> ${rawPath}`);
+		for (const f of failures) {
+			ctx.failedEngines.push(`${f.engine}/${f.queryId}: ${f.error}`);
+		}
+		ready.push(...answers);
+	}
+
+	// Free-tier model keys rate-limit quickly: score two at a time and back off on HTTP 429.
+	await mapWithConcurrency(ready, 2, async (a) => {
+		const q = ctx.queryById.get(a.queryId);
+		if (!q) return;
+		try {
+			const analysis = await withRateLimitRetry(() =>
+				runAnalysis({
+					prompt: q.text,
+					response: a.response,
+					brandName: ctx.business.name,
+					brandDomain: ctx.brandDomain,
+				}),
+			);
+			const record = buildRecord(ctx.business, q, a.engine, a.response, a.sources, analysis, {
+				collector: "olostep",
+				olostep: {
+					parser: a.parser,
+					via: a.via,
+					requestId: a.olostepId,
+					requestUrl: a.requestUrl,
+					// Answers cached before the country was recorded were all asked from the US.
+					country: a.country ?? "US",
+				},
+				places: a.places,
+				searchTrace: a.searchTrace,
+			});
+			ctx.resultsByKey.set(`${q.id}::${a.engine}`, record);
+			fs.writeFileSync(
+				ctx.resultsPath,
+				JSON.stringify(Array.from(ctx.resultsByKey.values()), null, 2),
+			);
+			console.log(
+				`[${a.engine}] Saved ${q.id} via Olostep ${a.via}: mentioned=${record.businessMentioned}, rec=${record.recommended}, pos=${record.position}, sources=${record.citations.length}, comps=${record.competitors.slice(0, 4).join(", ")}`,
+			);
+		} catch (err) {
+			// Surface the root cause (e.g. a wrong LLM base URL or key), not just the wrapper.
+			const msg = errorChain(err);
+			console.warn(`[${a.engine}] Scoring failed for ${q.id}: ${msg}`);
+			ctx.failedEngines.push(`${a.engine}/${q.id}: scoring failed (${msg})`);
+		}
+	});
 }
 
 main().catch((err) => {

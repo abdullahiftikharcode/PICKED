@@ -24,6 +24,9 @@ const ServicesEnvSchema = z.object({
 	OPENAI_BASE_URL: z.string().trim().url().optional(),
 	// Model used by the "openai" analysis provider.
 	ANALYSIS_OPENAI_MODEL: z.string().trim().default("gpt-4.1"),
+	// Comma-separated models to try when ANALYSIS_OPENAI_MODEL is out of quota (HTTP 429),
+	// retired (404) or overloaded (503). Unset with a Gemini model => built-in Gemini list.
+	ANALYSIS_OPENAI_FALLBACK_MODELS: z.string().trim().optional(),
 	// Which OpenAI wire format to call. "responses" is the OpenAI default;
 	// "chat" (Chat Completions) is the portable format that gateways implement.
 	ANALYSIS_OPENAI_API: z.enum(["responses", "chat"]).default("responses"),

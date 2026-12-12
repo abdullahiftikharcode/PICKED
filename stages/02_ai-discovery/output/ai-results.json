@@ -6,250 +6,205 @@
     "queryText": "What are the best burger places in Gulberg Lahore? Please recommend top options with reasons.",
     "queryCategory": "recommendation",
     "engine": "chatgpt",
-    "rawAnswer": "Gulberg has some of Lahore's best burger spots, particularly if you're into juicy beef patties, smash burgers, soft brioche buns, and loaded fries.\n\nAfter comparing local ratings, customer feedback, menus, and locations, these are my top recommendations.\n\n# Top 6 burger places in Gulberg, Lahore\n\n1.\n\nBest overall pick\n\n4.9(20,108)\n\nMall 94, Fashion Avenue, Gulberg III\n\n-   Excellent choice for gourmet-style burgers.\n    \n-   Known for its signature black-bun burgers.\n    \n-   Strong beef and chicken options.\n    \n-   Popular for loaded fries and signature drinks.\n    \n\nWhat to order: MEG Classic.\n\n2.\n\nBest beef smash burger\n\n4.8(7,328)\n\n71-F Main Boulevard, Gulberg II\n\n-   Great option for beef lovers.\n    \n-   Known for soft buns and flavorful patties.\n    \n-   Good double-patty options.\n    \n-   Relaxed setting for casual meals.\n    \n\nWhat to order: Beef Smash Burger or Bacon n Cheese.\n\n3.\n\nBest for smash burger fans\n\n4.5(4,384)\n\nMall 1, Main Boulevard, Gulberg III\n\n-   Specializes in crispy-edged smash burgers.\n    \n-   Oklahoma-style burgers with caramelized onions.\n    \n-   Good cheese, sauce and beef combination.\n    \n-   Nice option for a casual burger outing.\n    \n\nWhat to order: Oklahoma Onion Smash.\n\n4.\n\n4.6(4,679)\n\nMall 95, Fashion Avenue, Gulberg III\n\n-   A reliable all-rounder.\n    \n-   Good variety of beef burgers.\n    \n-   Particularly interesting mushroom and cheese combinations.\n    \n-   Good for friends and casual dining.\n    \n\nWhat to order: Mushroom Madness.\n\n5.\n\n4.7(2,469)\n\nBlock L, Gulberg II\n\n-   Excellent alternative for gourmet beef burgers.\n    \n-   Known for interesting ingredient combinations.\n    \n-   Fresh toppings and flavorful sauces.\n    \n-   Good choice if you want something beyond a basic cheeseburger.\n    \n\nWhat to order: Sunny Rocket.\n\n6.\n\n4.7(2,452)\n\nFashion Avenue, Gulberg III\n\n-   Great if you prefer thick beef patties.\n    \n-   More substantial, indulgent burger options.\n    \n-   Also offers wings, tenders and loaded fries.\n    \n-   Worth considering if you're particularly hungry.\n    \n\nWhat to order: 44 Special.\n\nRatings are from current business listings. Menu availability and customer experiences can change. Recommendations are based on local listings and food-guide comparisons.\n\n## Where they are in Gulberg\n\n### Best burger spots in Gulberg\n\n© Mapbox © OpenStreetMap Improve this map\n\n## My final verdict\n\n| If you want... | My pick |\n| --- | --- |\n| Best overall experience | MEG |\n| Best beef smash burger | Zoro |\n| Crispy-edged smash burger | Brim |\n| Mushroom and cheese burger | Burger O'Clock |\n| Gourmet flavour combinations | Daily Deli |\n| Thick, juicy beef patty | The Fat Boy |\n\nMy personal shortlist would be MEG, Zoro and Brim. I'd start with these three if the goal is to find an outstanding burger in Gulberg.\n\n## One question to narrow it down\n\nWhat kind of burger do you enjoy most?\n\n-   A. Juicy, thick beef patty – proper gourmet burger.\n    \n-   B. Smash burger – thin patty, crispy edges, lots of cheese.\n    \n-   C. Crispy chicken / zinger burger.\n    \n-   D. Loaded, cheesy, indulgent burgers.\n    \n\nI can narrow this down to the three best places for your taste, rather than just the most popular ones.",
-    "businessMentioned": false,
-    "recommended": false,
-    "position": null,
-    "competitors": [
-      "MEG",
-      "Zoro",
-      "Brim",
-      "Burger O'Clock",
-      "Daily Deli",
-      "The Fat Boy"
-    ],
-    "competitorDetails": [
-      {
-        "name": "MEG",
-        "domain": null,
-        "visibility": 75,
-        "sentiment": 85,
-        "rankPosition": 1,
-        "isRecommended": true
-      },
-      {
-        "name": "Zoro",
-        "domain": null,
-        "visibility": 70,
-        "sentiment": 80,
-        "rankPosition": 2,
-        "isRecommended": true
-      },
-      {
-        "name": "Brim",
-        "domain": null,
-        "visibility": 70,
-        "sentiment": 80,
-        "rankPosition": 3,
-        "isRecommended": true
-      },
-      {
-        "name": "Burger O'Clock",
-        "domain": null,
-        "visibility": 65,
-        "sentiment": 75,
-        "rankPosition": 4,
-        "isRecommended": false
-      },
-      {
-        "name": "Daily Deli",
-        "domain": null,
-        "visibility": 65,
-        "sentiment": 75,
-        "rankPosition": 5,
-        "isRecommended": false
-      },
-      {
-        "name": "The Fat Boy",
-        "domain": null,
-        "visibility": 65,
-        "sentiment": 75,
-        "rankPosition": 6,
-        "isRecommended": false
-      }
-    ],
-    "citations": [],
-    "analysis": {
-      "geoScore": {
-        "overall": 0
-      },
-      "presence": {
-        "mentioned": false,
-        "visibility": 0
-      },
-      "position": {
-        "rankPosition": null
-      },
-      "sentiment": {
-        "score": 0
-      },
-      "recommendation": {
-        "type": "not_mentioned"
-      },
-      "competitors": [
-        {
-          "name": "MEG",
-          "domain": null,
-          "visibility": 75,
-          "sentiment": 85,
-          "rankPosition": 1,
-          "isRecommended": true
-        },
-        {
-          "name": "Zoro",
-          "domain": null,
-          "visibility": 70,
-          "sentiment": 80,
-          "rankPosition": 2,
-          "isRecommended": true
-        },
-        {
-          "name": "Brim",
-          "domain": null,
-          "visibility": 70,
-          "sentiment": 80,
-          "rankPosition": 3,
-          "isRecommended": true
-        },
-        {
-          "name": "Burger O'Clock",
-          "domain": null,
-          "visibility": 65,
-          "sentiment": 75,
-          "rankPosition": 4,
-          "isRecommended": false
-        },
-        {
-          "name": "Daily Deli",
-          "domain": null,
-          "visibility": 65,
-          "sentiment": 75,
-          "rankPosition": 5,
-          "isRecommended": false
-        },
-        {
-          "name": "The Fat Boy",
-          "domain": null,
-          "visibility": 65,
-          "sentiment": 75,
-          "rankPosition": 6,
-          "isRecommended": false
-        }
-      ],
-      "perception": {
-        "coreClaims": [],
-        "differentiators": [],
-        "bestKnownFor": null,
-        "pricingPerception": "not_mentioned"
-      },
-      "risks": {
-        "items": [
-          {
-            "severity": "warning"
-          }
-        ]
-      }
-    },
-    "collectedAt": "2026-12-12T12:05:22.923Z"
-  },
-  {
-    "id": "q-01-gemini",
-    "businessId": "smash-lahore",
-    "queryId": "q-01",
-    "queryText": "What are the best burger places in Gulberg Lahore? Please recommend top options with reasons.",
-    "queryCategory": "recommendation",
-    "engine": "gemini",
-    "rawAnswer": "Gulberg is Lahore’s central burger hub, especially along Main Boulevard, MM Alam Road, and Fashion Avenue. Here are the top burger spots in Gulberg, categorized by patty style and dining experience:\n\n### Top Smash & Gourmet Beef Burgers\n\n-   **MEG (Mall 94, Fashion Avenue, Gulberg III)**\n    \n    -   **Why go:** Holds one of the highest review volumes and ratings (4.9 stars) in Lahore. Known for gourmet burgers served on signature black buns, attentive service, and late-night dine-in hours running until 4:00 AM.\n        \n    -   **What to order:** MEG Classic, Philly Cheesesteak Burger, or the Chicken Parmesan burger if you prefer poultry.\n        \n    \n-   **Zoro Burger (Main Boulevard, Gulberg II)**\n    \n    -   **Why go:** A top-rated Main Boulevard spot (4.8 stars) praised for ultra-soft buns, rich beef melts, and generous double patties that hold together well.\n        \n    -   **What to order:** Bacon n Cheese, Onion Melt, and Carolina Reaper wings on the side.\n        \n-   **Brim Burgers (Mall 1, Main Boulevard, Gulberg III)**\n    \n    -   **Why go:** One of the pioneers of the lacy-edged smash burger in Lahore. They press thinly sliced onions directly into the beef on the flat-top so they caramelize into the crust.\n        \n    -   **What to order:** Oklahoma Onion Smash or the Meltdown burger. _(Tip: Best eaten fresh in-house, as smash burgers lose crispness during delivery.)_\n        \n-   **SMASH (MM Alam Road / Bagh Ali Road, Gulberg)**\n    \n    -   **Why go:** Dedicated entirely to seared, juicy smash patties. Unlike typical grab-and-go burger joints, the MM Alam location offers a cozy sit-down atmosphere with a fireplace and occasional live music.\n        \n    -   **What to order:** Double Smash Beef Burger.\n        \n\n### Thick-Patty & Sit-Down Bistro Burgers\n\n-   **The Fat Boy (Fashion Avenue, Gulberg III)**\n    \n    -   **Why go:** The best choice in Gulberg if you prefer a thick, juicy, steakhouse-style patty over a thin smash burger, complete with indoor and outdoor seating.\n        \n    -   **What to order:** The 44 Special (a 180g beef patty topped with turkey bacon, fried egg, and crispy onions).\n        \n    \n-   **Ministry of Burgers / MOB (Gulberg)**\n    \n    -   **Why go:** An upscale, sit-down gourmet burger destination using premium Wagyu-blend patties and richer, chef-driven toppings.\n        \n    -   **What to order:** Signature Wagyu Blend Burgers.\n        \n-   **Fuoco (Gulberg)**\n    \n    -   **Why go:** A contemporary European/Italian restaurant whose gourmet burgers are considered hidden gems among Lahore foodies.\n        \n    -   **What to order:** Modena Burger.\n        \n\n### Top Chicken & Casual Favorites\n\n-   **Johnny & Jugnu (Gulberg)**\n    \n    -   **Why go:** A Lahore institution for fried and grilled chicken burgers. They use tender thigh meat rather than breast meat, ensuring the patty stays juicy, paired with punchy signature sauces.\n        \n    -   **What to order:** Wehshi Zinger or Classic Chicken Burger.\n        \n-   **Burger O'Clock (Fashion Avenue, Gulberg III)**\n    \n    -   **Why go:** A reliable, family-friendly spot with consistent execution, frequent bank-card discounts, and hearty portions.\n        \n    -   **What to order:** Mushroom Madness (piled with sautéed mushrooms and caramelized onions) or the Crunchos burger.\n        \n\n### Quick Comparison\n\n| Spot | Best For | Patty Style | Typical Price Range (PKR) |\n| --- | --- | --- | --- |\n| **MEG** | Late-night dining & classic gourmet | Thick / Gourmet | 950 – 1,400 |\n| **Zoro Burger** | Melty cheese & soft buns | Double Smash / Melt | 1,000 – 1,450 |\n| **Brim Burgers** | Crispy caramelized edges | Oklahoma Smash | 950 – 1,350 |\n| **The Fat Boy** | Heavy, juicy steakhouse patties | Thick (180g) | 950 – 1,500 |\n| **Johnny & Jugnu** | Crispy chicken & sauces | Fried Thigh Meat | 750 – 1,050 |\n\nWant to narrow down your pick?",
+    "rawAnswer": "Gulberg has some of Lahore's best burger spots, particularly around **Fashion Avenue, Mall 1, Main Boulevard and MM Alam Road**.\n\nBased on customer ratings, review volume, burger specialities and local popularity, these are my top recommendations.\n\n# Top 7 burger places in Gulberg, Lahore\n\n**1. MEG Burger**\n\n**Best overall pick**\n\nMall 94, Fashion Avenue, Gulberg III\n\nOne of the strongest burger options in Gulberg, with an excellent reputation and a huge customer base.\n\n- Known for premium beef burgers and distinctive black buns.\n- Good chicken options too.\n- Great for a more indulgent burger experience.\n\n**Try:** MEG Classic or Parmesan Chicken Burger.\n\n---\n\n**2. Zoro Burger**\n\n**Best smash burgers**\n\n71-F Main Boulevard, Gulberg II\n\nParticularly appealing if you enjoy juicy beef patties, soft buns and rich flavours.\n\n- Excellent reputation for beef burgers.\n- Smash burgers and double-patty options.\n- Good wings and loaded fries.\n\n**Try:** Bacon n Cheese or Onion Melt.\n\n---\n\n**3. Brim Burgers**\n\nMall 1, Main Boulevard, Gulberg III\n\nA great choice if you appreciate proper smash burgers with crispy, caramelised edges.\n\n- Oklahoma-style onion smash burgers.\n- Good beef-and-cheese combinations.\n- Lively casual dining atmosphere.\n\n**Try:** Oklahoma Onion Smash or Meltdown.\n\n---\n\n**4. Daily Deli Co.**\n\nBlock L, Gulberg II\n\nParticularly good if you like creative burgers with interesting sauces and toppings.\n\n- Beef and chicken varieties.\n- Rich, flavourful burger combinations.\n- Popular for fries and comfort food.\n\n**Try:** Sunny Rocket or one of their signature beef burgers.\n\n---\n\n**5. The Fat Boy**\n\nFashion Avenue, Gulberg III\n\nWorth considering if you prefer thick, substantial beef patties rather than thin smash burgers.\n\n- Generous burger combinations.\n- Beef and crispy chicken options.\n- Wings and loaded fries.\n\n**Try:** 44 Special.\n\n---\n\n**6. Ranchers**\n\nMall 1, Gulberg III\n\nA solid option for casual meals, especially when ordering with friends.\n\n- Juicy beef burgers.\n- Good selection of sides.\n- Plenty of options beyond burgers.\n\n**Try:** Their signature beef burgers and loaded fries.\n\n---\n\n**7. SMASH**\n\nMM Alam Road, Gulberg II\n\nA good option for people who specifically enjoy the smash-burger style.\n\n- Thin patties with crispy edges.\n- Double-stacked beef burgers.\n- Onion-forward burger combinations.\n\n**Try:** Original Oklahoma Sheikh.\n\n## My personal shortlist\n\nIf I were narrowing it down:\n\n| What you're craving | My recommendation |\n|---|---|\n| Best overall experience | MEG |\n| Best smash burger | Zoro |\n| Crispy-edge beef burger | Brim |\n| Creative flavour combinations | Daily Deli |\n| Thick, juicy beef patty | The Fat Boy |\n| Casual group meal | Ranchers |\n| Classic smash style | SMASH |\n\n**My top three would be MEG, Zoro and Brim.** I'd start with these if you're looking for a genuinely satisfying burger rather than just a popular fast-food chain.\n\n## One question to narrow it down\n\nWhat kind of burger do you enjoy most?\n\n- **A.** Premium beef burgers – thick, juicy patties, cheese and sauces.\n- **B.** Smash burgers – thin patties, crispy edges and caramelised onions.\n- **C.** Crispy chicken burgers – crunchy chicken, spicy sauces.\n- **D.** Gourmet burgers – premium ingredients and interesting flavour combinations.\n\nI can then narrow this down to the **three best burgers in Gulberg**, including exactly what to order at each place.",
     "businessMentioned": true,
     "recommended": true,
-    "position": 4,
+    "position": 7,
     "competitors": [
-      "MEG",
+      "MEG Burger",
       "Zoro Burger",
       "Brim Burgers",
+      "Daily Deli Co.",
       "The Fat Boy",
-      "Ministry of Burgers",
-      "Fuoco",
-      "Johnny & Jugnu",
-      "Burger O'Clock"
+      "Ranchers"
     ],
     "competitorDetails": [
       {
-        "name": "MEG",
+        "name": "MEG Burger",
         "domain": null,
-        "visibility": 72,
-        "sentiment": 75,
+        "visibility": 80,
+        "sentiment": 85,
         "rankPosition": 1,
         "isRecommended": true
       },
       {
         "name": "Zoro Burger",
         "domain": null,
-        "visibility": 65,
-        "sentiment": 70,
+        "visibility": 75,
+        "sentiment": 80,
         "rankPosition": 2,
         "isRecommended": true
       },
       {
         "name": "Brim Burgers",
         "domain": null,
-        "visibility": 65,
-        "sentiment": 70,
+        "visibility": 75,
+        "sentiment": 80,
         "rankPosition": 3,
+        "isRecommended": true
+      },
+      {
+        "name": "Daily Deli Co.",
+        "domain": null,
+        "visibility": 70,
+        "sentiment": 75,
+        "rankPosition": 4,
         "isRecommended": true
       },
       {
         "name": "The Fat Boy",
         "domain": null,
-        "visibility": 65,
-        "sentiment": 70,
+        "visibility": 70,
+        "sentiment": 75,
         "rankPosition": 5,
         "isRecommended": true
       },
       {
-        "name": "Ministry of Burgers",
+        "name": "Ranchers",
         "domain": null,
-        "visibility": 55,
+        "visibility": 70,
         "sentiment": 70,
         "rankPosition": 6,
         "isRecommended": true
-      },
-      {
-        "name": "Fuoco",
-        "domain": null,
-        "visibility": 50,
-        "sentiment": 65,
-        "rankPosition": 7,
-        "isRecommended": true
-      },
-      {
-        "name": "Johnny & Jugnu",
-        "domain": null,
-        "visibility": 60,
-        "sentiment": 70,
-        "rankPosition": 8,
-        "isRecommended": true
-      },
-      {
-        "name": "Burger O'Clock",
-        "domain": null,
-        "visibility": 60,
-        "sentiment": 70,
-        "rankPosition": 9,
-        "isRecommended": true
       }
     ],
-    "citations": [],
+    "citations": [
+      {
+        "url": "https://mulk.pk/guides/best-burgers-lahore",
+        "domain": "mulk.pk",
+        "title": "The Best Burgers in Lahore · Mulk"
+      },
+      {
+        "url": "https://www.lahoreeatery.com/blogs/lahore-food-guide/best-beef-burgers-lahore",
+        "domain": "lahoreeatery.com",
+        "title": "Best Beef Burgers in Lahore (2026): 9 Places & What to Order – Lahore Eatery"
+      },
+      {
+        "url": "https://www.rankmaster.pk/explore?city=Lahore&q=Gulberg",
+        "domain": "rankmaster.pk",
+        "title": "rankmaster.pk"
+      },
+      {
+        "url": "https://www.rankmaster.pk/explore?city=Lahore&q=Burger",
+        "domain": "rankmaster.pk",
+        "title": "rankmaster.pk"
+      },
+      {
+        "url": "https://www.foodpanda.pk/city/lahore/area/gulberg/toprated",
+        "domain": "foodpanda.pk",
+        "title": "Best restaurants in Gulberg, Lahore"
+      },
+      {
+        "url": "https://www.foodpanda.pk/city/lahore/cuisine/burgers",
+        "domain": "foodpanda.pk",
+        "title": "Order from the best Burgers restaurants in Lahore"
+      },
+      {
+        "url": "https://pakscore.pk/lahore/restaurants/burgers",
+        "domain": "pakscore.pk",
+        "title": "Best Burgers in Lahore | PakScore"
+      },
+      {
+        "url": "https://www.top-rated.online/cities/Lahore%2BDistrict/place/p/10566401/BRGR%2B-%2BGulberg",
+        "domain": "top-rated.online",
+        "title": "BRGR - Gulberg Reviews - Hamburger restaurant in Lahore District, Pakistan | Top-Rated.Online Travel"
+      },
+      {
+        "url": "https://chakorventures.com/best-restaurants-in-lahore-gulberg/",
+        "domain": "chakorventures.com",
+        "title": "Best Restaurants in Lahore Gulberg 2026"
+      },
+      {
+        "url": "https://mulk.pk/guides/best-burgers-lahore?utm_source=chatgpt.com",
+        "domain": "mulk.pk",
+        "title": "The Best Burgers in Lahore · Mulk"
+      },
+      {
+        "url": "https://mulk.pk/listings/meg?utm_source=chatgpt.com",
+        "domain": "mulk.pk",
+        "title": "MEG — Burger restaurant in Lahore | Mulk"
+      },
+      {
+        "url": "https://www.lahoreeatery.com/blogs/lahore-food-guide/best-beef-burgers-lahore?utm_source=chatgpt.com",
+        "domain": "lahoreeatery.com",
+        "title": "Best Beef Burgers in Lahore (2026): 9 Places & What to Order – Lahore Eatery"
+      },
+      {
+        "url": "https://www.rankmaster.pk/explore?city=Lahore&q=Gulberg&utm_source=chatgpt.com",
+        "domain": "rankmaster.pk",
+        "title": "rankmaster.pk"
+      },
+      {
+        "url": "https://www.rankmaster.pk/explore?city=Lahore&q=Burger&utm_source=chatgpt.com",
+        "domain": "rankmaster.pk",
+        "title": "rankmaster.pk"
+      },
+      {
+        "url": "https://www.foodpanda.pk/city/lahore/area/gulberg/toprated?utm_source=chatgpt.com",
+        "domain": "foodpanda.pk",
+        "title": "Best restaurants in Gulberg, Lahore"
+      },
+      {
+        "url": "https://www.foodpanda.pk/city/lahore/cuisine/burgers?utm_source=chatgpt.com",
+        "domain": "foodpanda.pk",
+        "title": "Order from the best Burgers restaurants in Lahore"
+      },
+      {
+        "url": "https://www.foodpanda.pk/restaurant/uue9/zoro-burger-gulberg/reviews?utm_source=chatgpt.com",
+        "domain": "foodpanda.pk",
+        "title": "Reviews ZORO Burger - Gulberg | foodpanda Pakistan"
+      },
+      {
+        "url": "https://pakscore.pk/lahore/restaurants/burgers?utm_source=chatgpt.com",
+        "domain": "pakscore.pk",
+        "title": "Best Burgers in Lahore | PakScore"
+      },
+      {
+        "url": "https://www.top-rated.online/cities/Lahore%2BDistrict/place/p/10566401/BRGR%2B-%2BGulberg?utm_source=chatgpt.com",
+        "domain": "top-rated.online",
+        "title": "BRGR - Gulberg Reviews - Hamburger restaurant in Lahore District, Pakistan | Top-Rated.Online Travel"
+      },
+      {
+        "url": "https://chakorventures.com/best-restaurants-in-lahore-gulberg/?utm_source=chatgpt.com",
+        "domain": "chakorventures.com",
+        "title": "Best Restaurants in Lahore Gulberg 2026"
+      },
+      {
+        "url": "https://snabb.pk/lahore/gulberg-2/c/burgers?utm_source=chatgpt.com",
+        "domain": "snabb.pk",
+        "title": "Burgers in Gulberg, Lahore — menus and phone numbers · Snabb"
+      },
+      {
+        "url": "https://link.springer.com/content/pdf/10.1186/s12982-026-02908-9.pdf?utm_source=chatgpt.com#page=4",
+        "domain": "link.springer.com",
+        "title": "Singh et al. *Discover Public Health* (2026) 23:1598"
+      },
+      {
+        "url": "https://www.researchgate.net/publication/360290156_The_Importance_of_Social_Media_ads_in_Enhancing_Brand_Equity_A_Study_on_Fast-_Food_Restaurants_in_Lahore?utm_source=chatgpt.com",
+        "domain": "researchgate.net",
+        "title": "(PDF) The Importance of Social Media ads in Enhancing Brand Equity: A Study on Fast- Food Restaurants in Lahore"
+      },
+      {
+        "url": "https://onlinelibrary.wiley.com/doi/pdfdirect/10.1155/japr/4286995?utm_source=chatgpt.com#page=5",
+        "domain": "onlinelibrary.wiley.com",
+        "title": "Evaluating the Drinking Water Distribution System of Lahore for Free‐Living Amoebas, Particularly Naegleria spp."
+      },
+      {
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12317814/?utm_source=chatgpt.com",
+        "domain": "pmc.ncbi.nlm.nih.gov",
+        "title": "Evaluating the Drinking Water Distribution System of Lahore for Free-Living Amoebas, Particularly Naegleria spp."
+      }
+    ],
     "analysis": {
       "geoScore": {
-        "overall": 68
+        "overall": 64
       },
       "presence": {
         "mentioned": true,
-        "visibility": 54
+        "visibility": 56
       },
       "position": {
-        "rankPosition": 4
+        "rankPosition": 7
       },
       "sentiment": {
         "score": 65
@@ -259,17 +214,238 @@
       },
       "competitors": [
         {
-          "name": "MEG",
+          "name": "MEG Burger",
           "domain": null,
-          "visibility": 72,
-          "sentiment": 75,
+          "visibility": 80,
+          "sentiment": 85,
           "rankPosition": 1,
           "isRecommended": true
         },
         {
           "name": "Zoro Burger",
           "domain": null,
-          "visibility": 65,
+          "visibility": 75,
+          "sentiment": 80,
+          "rankPosition": 2,
+          "isRecommended": true
+        },
+        {
+          "name": "Brim Burgers",
+          "domain": null,
+          "visibility": 75,
+          "sentiment": 80,
+          "rankPosition": 3,
+          "isRecommended": true
+        },
+        {
+          "name": "Daily Deli Co.",
+          "domain": null,
+          "visibility": 70,
+          "sentiment": 75,
+          "rankPosition": 4,
+          "isRecommended": true
+        },
+        {
+          "name": "The Fat Boy",
+          "domain": null,
+          "visibility": 70,
+          "sentiment": 75,
+          "rankPosition": 5,
+          "isRecommended": true
+        },
+        {
+          "name": "Ranchers",
+          "domain": null,
+          "visibility": 70,
+          "sentiment": 70,
+          "rankPosition": 6,
+          "isRecommended": true
+        }
+      ],
+      "perception": {
+        "coreClaims": [
+          "Thin patties with crispy edges",
+          "Double-stacked beef burgers",
+          "Onion-forward burger combinations"
+        ],
+        "differentiators": [
+          "Classic smash style"
+        ],
+        "bestKnownFor": "Classic smash style",
+        "pricingPerception": "not_mentioned"
+      },
+      "risks": {
+        "items": []
+      }
+    },
+    "collectedAt": "2026-12-12T21:27:05.720Z",
+    "collector": "olostep",
+    "olostep": {
+      "parser": "@olostep/chatgpt-results",
+      "via": "scrape",
+      "requestId": "scrape_3uo7772ep0qb",
+      "requestUrl": "https://chatgpt.com/?q=What%20are%20the%20best%20burger%20places%20in%20Gulberg%20Lahore%3F%20Please%20recommend%20top%20options%20with%20reasons.",
+      "country": "US"
+    },
+    "places": [
+      "MEG",
+      "Zoro Burger - Gulberg",
+      "Brim Burgers",
+      "Daily Deli Co. - Gulberg",
+      "The Fat Boy",
+      "Ranchers",
+      "SMASH - Gulberg"
+    ],
+    "searchTrace": [
+      "best burger places Gulberg Lahore reviews recommendations restaurants"
+    ]
+  },
+  {
+    "id": "q-01-gemini",
+    "businessId": "smash-lahore",
+    "queryId": "q-01",
+    "queryText": "What are the best burger places in Gulberg Lahore? Please recommend top options with reasons.",
+    "queryCategory": "recommendation",
+    "engine": "gemini",
+    "rawAnswer": "Gulberg is one of Lahore’s busiest hubs for gourmet, smash, and thick-patty burgers, with options spanning late-night hangouts, crispy onion-crusted smash patties, and thick, loaded builds.\n\n<Image alt=\"Melted cheese smash burger served alongside seasoned fries\" caption=\"Smash burger and fries\" src=\"image_agent_tag_12635192635928646121\"/>\n\n---\n\n## Top Burger Spots in Gulberg\n\n* **MEG (Fashion Avenue, Gulberg III):** One of Lahore’s most heavily reviewed burger spots, known for late-night dining and signature black buns. The **MEG Classic** beef burger, mushroom melt, and Philly cheesesteak burger are standout orders, alongside loaded fries and signature drinks.\n* **Zoro Burger (Main Boulevard, Gulberg II):** A lively hangout favored for soft buns, double beef patties, and beef melts. Regulars frequently order double-patty builds (such as Bacon n Cheese or BLT/Bangkok-style options) plus loaded fries or spicy wings.\n* **Brim Burgers (Mall 1, Main Boulevard, Gulberg III):** A go-to for Oklahoma-style smash burgers, where thin onions are pressed into the beef while cooking to caramelize into a lacy crust. The **Oklahoma Onion Smash** on a brioche bun is the signature pick, paired with curly fries or crunch wings.\n* **Burger O'Clock (Fashion Avenue, Gulberg III):** Popular for quick bites and family outings with savory beef stacks and mushroom-forward builds. **Mushroom Madness**—layered with sautéed mushrooms and caramelized onions on a juicy beef patty—is a top choice.\n* **The Fat Boy (Fashion Avenue, Gulberg III):** Ideal when you want a thick, juicy patty rather than a thin smash burger, offering both indoor and outdoor seating. The **44 Special** stacks a 180g beef patty with a fried egg, turkey bacon, and crispy onions.\n* **The Grub Shack & SMASH (Gulberg):** Both are strong local picks for beef and chicken burgers—Grub Shack appeals to mixed groups with beef, chicken, and low-carb options, while SMASH (MM Alam Road) leans into seared smash patties and a sit-down evening vibe.\n\n---\n\n## Quick Comparison\n\n| Spot | Area in Gulberg | Patty Style | Best For |\n| :--- | :--- | :--- | :--- |\n| **MEG** | Fashion Avenue, Gulberg III | Gourmet beef & chicken | Late-night cravings & black buns |\n| **Zoro Burger** | Main Blvd, Gulberg II | Double beef & melts | Group hangouts & double stacks |\n| **Brim Burgers** | Mall 1, Gulberg III | Oklahoma-style smash | Crispy onion crust & brioche buns |\n| **Burger O'Clock** | Fashion Avenue, Gulberg III | Smash / savory beef | Mushroom & onion builds |\n| **The Fat Boy** | Fashion Avenue, Gulberg III | Thick 180g beef patty | Heavy, juicy stacks & outdoor seating |\n\n<ElicitationsGroup message=\"Want to narrow this down for your visit?\">\n  <Elicitation label=\"Compare best chicken burgers in Gulberg\" query=\"Compare the best chicken burgers in Gulberg Lahore and what each is known for.\"/>\n  <Elicitation label=\"Find late-night burger spots in Gulberg\" query=\"Which burger places in Gulberg Lahore stay open late at night?\"/>\n  <Elicitation label=\"Plan a Gulberg food crawl route\" query=\"Suggest a food crawl route in Gulberg Lahore featuring top burger spots and nearby stops.\"/>\n</ElicitationsGroup>",
+    "businessMentioned": true,
+    "recommended": false,
+    "position": 6,
+    "competitors": [
+      "MEG",
+      "Zoro Burger",
+      "Brim Burgers",
+      "Burger O'Clock",
+      "The Fat Boy",
+      "The Grub Shack"
+    ],
+    "competitorDetails": [
+      {
+        "name": "MEG",
+        "domain": null,
+        "visibility": 75,
+        "sentiment": 70,
+        "rankPosition": 1,
+        "isRecommended": true
+      },
+      {
+        "name": "Zoro Burger",
+        "domain": null,
+        "visibility": 70,
+        "sentiment": 70,
+        "rankPosition": 2,
+        "isRecommended": true
+      },
+      {
+        "name": "Brim Burgers",
+        "domain": null,
+        "visibility": 70,
+        "sentiment": 70,
+        "rankPosition": 3,
+        "isRecommended": true
+      },
+      {
+        "name": "Burger O'Clock",
+        "domain": null,
+        "visibility": 70,
+        "sentiment": 70,
+        "rankPosition": 4,
+        "isRecommended": true
+      },
+      {
+        "name": "The Fat Boy",
+        "domain": null,
+        "visibility": 70,
+        "sentiment": 70,
+        "rankPosition": 5,
+        "isRecommended": true
+      },
+      {
+        "name": "The Grub Shack",
+        "domain": null,
+        "visibility": 50,
+        "sentiment": 60,
+        "rankPosition": 6,
+        "isRecommended": true
+      }
+    ],
+    "citations": [
+      {
+        "url": "https://www.lahoreeatery.com/blogs/lahore-food-guide/best-beef-burgers-lahore#:~:text=Perfect%20for%3ASmash%20fansCrispy%20edgesFriends.%20Brim%20does%20the,Fashion%20Avenue%2C%20Gulberg%20III%2C%20Lahore.%20Thick%2Dpatty%20burgersGulberg.",
+        "domain": "lahoreeatery.com",
+        "title": "Best Beef Burgers in Lahore (2026): 9 Places & What to Order"
+      },
+      {
+        "url": "https://www.lahoreeatery.com/blogs/lahore-food-guide/best-beef-burgers-lahore#:~:text=Prices%20are%20from%20each%20place's%20own%20menu,its%20Instagram%20lists%20dine%2Din%20hours%20until%204am.",
+        "domain": "lahoreeatery.com",
+        "title": "Best Beef Burgers in Lahore (2026): 9 Places & What to Order"
+      },
+      {
+        "url": "https://www.lahoreeatery.com/blogs/lahore-food-guide/best-beef-burgers-lahore#:~:text=MEG%20has%20more%20Google%20reviews%20than%20any,Main%20Boulevard%2C%20Gulberg%20II%2C%20Lahore.%20Beef%20burgersGulberg.",
+        "domain": "lahoreeatery.com",
+        "title": "Best Beef Burgers in Lahore (2026): 9 Places & What to Order"
+      },
+      {
+        "url": "https://www.lahoreeatery.com/blogs/lahore-food-guide/best-beef-burgers-lahore#:~:text=Order%3A%20MEG%20Classic%2C%20from%20Rs%20930%20on,discount%2C%20so%20check%20there%20before%20you%20order.",
+        "domain": "lahoreeatery.com",
+        "title": "Best Beef Burgers in Lahore (2026): 9 Places & What to Order"
+      },
+      {
+        "url": "https://www.lahoreeatery.com/blogs/lahore-food-guide/best-beef-burgers-lahore#:~:text=4.8%20stars%20from%207%2C011%20Google%20reviews%20makes,burgersJohar%20Town%20%C2%B7%20DHA%204%20%C2%B7%20Bahria.",
+        "domain": "lahoreeatery.com",
+        "title": "Best Beef Burgers in Lahore (2026): 9 Places & What to Order"
+      },
+      {
+        "url": "https://mulk.pk/guides/best-burgers-lahore#:~:text=A%20DHA%20favourite%20for%20proper%20smash%20burgers,and%20golden%20crunch%20wings%20on%20the%20side.",
+        "domain": "mulk.pk",
+        "title": "The Best Burgers in Lahore - Mulk"
+      },
+      {
+        "url": "https://www.lahoreeatery.com/blogs/lahore-food-guide/best-beef-burgers-lahore#:~:text=The%20Johar%20Town%20branch%20has%204.4%20stars,%C2%B7%20Johar%20Town.%20Perfect%20for%3AMushroom%20loversQuick%20biteFamily.",
+        "domain": "lahoreeatery.com",
+        "title": "Best Beef Burgers in Lahore (2026): 9 Places & What to Order"
+      },
+      {
+        "url": "https://www.lahoreeatery.com/blogs/lahore-food-guide/best-beef-burgers-lahore#:~:text=4.5%20stars%20from%204%2C279%20Google%20reviews%20at,and%20the%20thick%20patty%20holds%20its%20juice.",
+        "domain": "lahoreeatery.com",
+        "title": "Best Beef Burgers in Lahore (2026): 9 Places & What to Order"
+      },
+      {
+        "url": "https://visitlahore.com/best-burgers-in-lahore/#:~:text=12.%20The%20Grub%20Shack%20%2C%20Gulberg.%20The,OG%20and%20smoky%20in%20the%20beef%20patty!",
+        "domain": "visitlahore.com",
+        "title": "15 Of The Absolute Best Burgers In Lahore - The Juicy, The Cheesy"
+      }
+    ],
+    "analysis": {
+      "geoScore": {
+        "overall": 46
+      },
+      "presence": {
+        "mentioned": true,
+        "visibility": 26
+      },
+      "position": {
+        "rankPosition": 6
+      },
+      "sentiment": {
+        "score": 55
+      },
+      "recommendation": {
+        "type": "mentioned_only"
+      },
+      "competitors": [
+        {
+          "name": "MEG",
+          "domain": null,
+          "visibility": 75,
+          "sentiment": 70,
+          "rankPosition": 1,
+          "isRecommended": true
+        },
+        {
+          "name": "Zoro Burger",
+          "domain": null,
+          "visibility": 70,
           "sentiment": 70,
           "rankPosition": 2,
           "isRecommended": true
@@ -277,69 +453,62 @@
         {
           "name": "Brim Burgers",
           "domain": null,
-          "visibility": 65,
+          "visibility": 70,
           "sentiment": 70,
           "rankPosition": 3,
           "isRecommended": true
         },
         {
+          "name": "Burger O'Clock",
+          "domain": null,
+          "visibility": 70,
+          "sentiment": 70,
+          "rankPosition": 4,
+          "isRecommended": true
+        },
+        {
           "name": "The Fat Boy",
           "domain": null,
-          "visibility": 65,
+          "visibility": 70,
           "sentiment": 70,
           "rankPosition": 5,
           "isRecommended": true
         },
         {
-          "name": "Ministry of Burgers",
-          "domain": null,
-          "visibility": 55,
-          "sentiment": 70,
-          "rankPosition": 6,
-          "isRecommended": true
-        },
-        {
-          "name": "Fuoco",
+          "name": "The Grub Shack",
           "domain": null,
           "visibility": 50,
-          "sentiment": 65,
-          "rankPosition": 7,
-          "isRecommended": true
-        },
-        {
-          "name": "Johnny & Jugnu",
-          "domain": null,
-          "visibility": 60,
-          "sentiment": 70,
-          "rankPosition": 8,
-          "isRecommended": true
-        },
-        {
-          "name": "Burger O'Clock",
-          "domain": null,
-          "visibility": 60,
-          "sentiment": 70,
-          "rankPosition": 9,
+          "sentiment": 60,
+          "rankPosition": 6,
           "isRecommended": true
         }
       ],
       "perception": {
         "coreClaims": [
-          "Dedicated entirely to seared, juicy smash patties",
-          "Offers a cozy sit-down atmosphere with a fireplace and occasional live music"
+          "strong local pick for beef and chicken burgers",
+          "leans into seared smash patties and a sit-down evening vibe"
         ],
         "differentiators": [
-          "Cozy sit-down atmosphere with a fireplace and occasional live music",
-          "Dedicated entirely to seared, juicy smash patties"
+          "seared smash patties and a sit-down evening vibe"
         ],
-        "bestKnownFor": "seared, juicy smash patties",
+        "bestKnownFor": "seared smash patties and a sit-down evening vibe",
         "pricingPerception": "not_mentioned"
       },
       "risks": {
         "items": []
       }
     },
-    "collectedAt": "2026-12-12T14:03:36.046Z"
+    "collectedAt": "2026-12-12T21:27:14.681Z",
+    "collector": "olostep",
+    "olostep": {
+      "parser": "@olostep/gemini-results",
+      "via": "batch",
+      "requestId": "batch_6o7ouar2emt7",
+      "requestUrl": "https://gemini.google.com/?q=What%20are%20the%20best%20burger%20places%20in%20Gulberg%20Lahore%3F%20Please%20recommend%20top%20options%20with%20reasons.",
+      "country": "US"
+    },
+    "places": [],
+    "searchTrace": []
   },
   {
     "id": "q-02-chatgpt",
@@ -348,110 +517,20 @@
     "queryText": "Where can I get the best smash burger near MM Alam Road Lahore?",
     "queryCategory": "nearby",
     "engine": "chatgpt",
-    "rawAnswer": "If you're craving a proper juicy beef smash burger with crispy, caramelised edges, my first recommendation would be SMASH on MM Alam Road itself.\n\nHere are my top picks around MM Alam Road, Gulberg.\n\n## Best smash burgers nearby\n\nMy #1 pick\n\n1.\n\nMM Alam Road, Block L, Gulberg 2\n\n-   Proper smashed beef patties.\n    \n-   Try: Oklahoma Sheikh or Clown Sheikh.\n    \n-   Great choice for crispy-edged, juicy burgers.\n    \n    Listed rating: 4.4/5 · 1,369 reviews\n\n2.\n\n71F Main Boulevard, Gulberg 2\n\n-   Excellent alternative for beef burgers.\n    \n-   Try: their smash beef burger or onion melt.\n    \n-   Soft buns and loaded fries.\n    \n    Listed rating: 4.8/5 · 7,328 reviews\n\n3.\n\nMall 1, Gulberg III\n\n-   Known for its smashed beef burgers.\n    \n-   Try: Meltdown or Oklahoma onion smash.\n    \n-   Good for a cheesy, indulgent burger.\n    \n    Listed rating: 4.5/5 · 4,384 reviews\n\n4.\n\nBlock L, Gulberg II\n\n-   Beef-focused gourmet burgers.\n    \n-   Worth considering if you like richer, sauce-heavy burgers.\n    \n    Listed rating: 4.7/5 · 2,469 reviews\n\n5.\n\nFashion Avenue, Gulberg III\n\n-   Premium burger experience.\n    \n-   Try: MEG Classic beef burger.\n    \n-   Great if you enjoy a bigger, richer burger.\n    \n    Listed rating: 4.9/5 · 20,108 reviews\n\n## Locations\n\n© Mapbox © OpenStreetMap Improve this map\n\nLocation map\n\n## My verdict\n\nI'd go to SMASH first. It's right on MM Alam Road and specifically focuses on smash burgers. Zoro would be my second stop.\n\nOne question:\n\nWhat kind of smash burger do you prefer?\n\n-   A. Thin, crispy beef patties with caramelised edges (American-style smash).\n    \n-   B. Thick, juicy double beef patties with lots of cheese.\n    \n-   C. Oklahoma-style smash with caramelised onions.\n    \n\nI can narrow it down to the best burger and exact order.",
-    "businessMentioned": true,
-    "recommended": true,
-    "position": 1,
-    "competitors": [
-      "Zoro"
-    ],
-    "competitorDetails": [
-      {
-        "name": "Zoro",
-        "domain": null,
-        "visibility": 10,
-        "sentiment": 50,
-        "rankPosition": 6,
-        "isRecommended": false
-      }
-    ],
-    "citations": [
-      {
-        "url": "https://www.mapbox.com/about/maps",
-        "domain": "mapbox.com",
-        "title": "© Mapbox"
-      },
-      {
-        "url": "https://www.openstreetmap.org/copyright/",
-        "domain": "openstreetmap.org",
-        "title": "© OpenStreetMap"
-      },
-      {
-        "url": "https://apps.mapbox.com/feedback/?owner=mapbox&id=dark-v11&access_token=pk.eyJ1Ijoib2FpLWRhdGEiLCJhIjoiY21scXZ1ZXU1MDQ0bTNkb3B6bWVmamYxcSJ9.79MOxJsp81SIpfcqbNfoCQ",
-        "domain": "apps.mapbox.com",
-        "title": "Improve this map"
-      },
-      {
-        "url": "https://www.mapbox.com/",
-        "domain": "mapbox.com",
-        "title": "www.mapbox.com"
-      }
-    ],
-    "analysis": {
-      "geoScore": {
-        "overall": 95
-      },
-      "presence": {
-        "mentioned": true,
-        "visibility": 85
-      },
-      "position": {
-        "rankPosition": 1
-      },
-      "sentiment": {
-        "score": 90
-      },
-      "recommendation": {
-        "type": "top_pick"
-      },
-      "competitors": [
-        {
-          "name": "Zoro",
-          "domain": null,
-          "visibility": 10,
-          "sentiment": 50,
-          "rankPosition": 6,
-          "isRecommended": false
-        }
-      ],
-      "perception": {
-        "coreClaims": [
-          "proper juicy beef smash burger with crispy, caramelised edges",
-          "right on MM Alam Road and specifically focuses on smash burgers"
-        ],
-        "differentiators": [
-          "specifically focuses on smash burgers"
-        ],
-        "bestKnownFor": "proper juicy beef smash burger with crispy, caramelised edges",
-        "pricingPerception": "not_mentioned"
-      },
-      "risks": {
-        "items": []
-      }
-    },
-    "collectedAt": "2026-12-12T12:06:07.113Z"
-  },
-  {
-    "id": "q-02-gemini",
-    "businessId": "smash-lahore",
-    "queryId": "q-02",
-    "queryText": "Where can I get the best smash burger near MM Alam Road Lahore?",
-    "queryCategory": "nearby",
-    "engine": "gemini",
-    "rawAnswer": "**SMASH** (located right on MM Alam Road in Block L, Gulberg II) is the most direct spot for a purist smash burger, while **Brim Burgers** and **Zoro Burger** on nearby Main Boulevard are top alternatives depending on the style you prefer.\n\n| Spot | Location | Signature Style | Must-Order | Price Range |\n| --- | --- | --- | --- | --- |\n| **SMASH** | MM Alam Rd, Block L, Gulberg II | **Classic Purist:** Simple, well-seared beef patties with melted American cheese in a butter brioche bun; sauce is served on the side so the beef flavor leads. | **Wedded Sheikh** (double patty) | ~Rs. 925 – 1,455 |\n| **Brim Burgers** | Mall 1, Main Boulevard, Gulberg III _(2 mins off MM Alam)_ | **Crispy-Edge Oklahoma Smash:** Thin onions pressed directly into the beef while cooking so they caramelize into a crispy crust. | **Oklahoma Onion Smash** | ~Rs. 985+ |\n| **Zoro Burger** | 71-F Main Boulevard, Gulberg II _(2 mins off MM Alam)_ | **Rich & Indulgent:** Heavier, savory double-patty beef melts with bold sauces and toppings. | **Bacon n Cheese** | ~Rs. 1,085+ |\n| **Daily Deli Co.** | Gulberg Branch | **Juicy & Saucy:** Soft potato/buttered buns with a sweet-savory glaze, pickled onions, and chipotle notes. | **Classic Double** or **Sunny Rocket** | ~Rs. 940+ |\n\n### Quick Recommendations by Craving\n\n-   **For a true, minimalist smash burger:** Go to **SMASH** right on MM Alam Road. If you prefer extra flavor over their plain classic, ask for the **Wedded Sheikh 2.0**. Open late (12:00 PM – 4:00 AM).\n    \n-   **For maximum lacy, crispy edges:** Head two minutes over to **Brim Burgers** at Mall 1 and get the **Oklahoma Onion Smash**.\n    \n-   **For a loaded, saucier burger:** Hit **Daily Deli Co.** or **Zoro Burger**.\n    \n\nWant to narrow down your pick?",
+    "rawAnswer": "If you're around **MM Alam Road, Gulberg, Lahore**, my first recommendation would be **SMASH - Gulberg**. It's right on MM Alam Road and specialises in proper smash burgers with crispy, seared beef patties.\n\nHere are my top picks:\n\n## Best smash burger spots near MM Alam\n\n**1. SMASH - Gulberg**\n\n**My first choice**\n\nMM Alam Road, Block L, Gulberg 2\n\n- Google rating: 4.4/5 (1,369 reviews)\n- Try: **Oklahoma Sheikh** or Wedded Sheikh.\n- Great for crispy-edged, juicy beef patties.\n\nPhone: 0310 8887080\n\n---\n\n**2. Brim Burgers**\n\nMall 1, Main Boulevard, Gulberg\n\n- Google rating: 4.5/5 (4,384 reviews)\n- Try: **Oklahoma Onion Smash** or Meltdown.\n- Excellent option if you love caramelised onions and crispy beef edges.\n\n---\n\n**3. Zoro Burger**\n\n71F Main Boulevard, Gulberg 2\n\n- Google rating: 4.8/5 (7,328 reviews)\n- Worth trying for its beef burgers and soft buns.\n- Strong alternative if you want something different.\n\n---\n\n**4. BRGR - Gulberg**\n\nMian Mehmood Ali Kasoori Road, Gulberg III\n\n- Google rating: 4.3/5 (385 reviews)\n- Try: **BRGR Smash Burger**.\n- A good option for a beef-forward burger.\n\n## My verdict\n\nI'd personally start with **SMASH's Oklahoma Sheikh**. If you want to compare, try Brim's Oklahoma Onion Smash next.\n\nOne question: **What's your burger preference?**\n\n- Double beef patty, extra cheese, juicy and messy.\n- Thin smash patty with crispy edges and caramelised onions.\n- Classic American cheeseburger with minimal sauce.\n\nI can narrow it down to the best match rather than just the most popular place.",
     "businessMentioned": true,
     "recommended": true,
     "position": 1,
     "competitors": [
       "Brim Burgers",
       "Zoro Burger",
-      "Daily Deli Co."
+      "BRGR"
     ],
     "competitorDetails": [
       {
         "name": "Brim Burgers",
         "domain": null,
-        "visibility": 82,
+        "visibility": 65,
         "sentiment": 85,
         "rankPosition": 2,
         "isRecommended": true
@@ -459,28 +538,169 @@
       {
         "name": "Zoro Burger",
         "domain": null,
-        "visibility": 75,
-        "sentiment": 75,
+        "visibility": 45,
+        "sentiment": 70,
         "rankPosition": 3,
-        "isRecommended": false
+        "isRecommended": true
       },
       {
-        "name": "Daily Deli Co.",
+        "name": "BRGR",
         "domain": null,
-        "visibility": 70,
-        "sentiment": 75,
+        "visibility": 45,
+        "sentiment": 70,
         "rankPosition": 4,
-        "isRecommended": false
+        "isRecommended": true
       }
     ],
-    "citations": [],
+    "citations": [
+      {
+        "url": "https://mulk.pk/listings/smash-gulberg",
+        "domain": "mulk.pk",
+        "title": "SMASH (Gulberg) — Burger restaurant in Lahore | Mulk"
+      },
+      {
+        "url": "https://mulk.pk/guides/best-burgers-lahore",
+        "domain": "mulk.pk",
+        "title": "The Best Burgers in Lahore · Mulk"
+      },
+      {
+        "url": "https://www.lahoreeatery.com/blogs/lahore-food-guide/best-beef-burgers-lahore",
+        "domain": "lahoreeatery.com",
+        "title": "Best Beef Burgers in Lahore (2026): 9 Places & What to Order – Lahore Eatery"
+      },
+      {
+        "url": "https://www.foodpanda.pk/restaurant/dh3u/smash-gulberg",
+        "domain": "foodpanda.pk",
+        "title": "SMASH - Gulberg menu in Lahore | Food Delivery Lahore | foodpanda"
+      },
+      {
+        "url": "https://www.foodpanda.pk/restaurant/dh3u/smash-gulberg/reviews",
+        "domain": "foodpanda.pk",
+        "title": "Reviews SMASH - Gulberg | foodpanda Pakistan"
+      },
+      {
+        "url": "https://pakscore.pk/listing/9869/smash-gulberg",
+        "domain": "pakscore.pk",
+        "title": "SMASH - Gulberg, Lahore: Rated 4.8/5 (3.5k ratings) | PakScore"
+      },
+      {
+        "url": "https://www.menupak.com/lahore/desi-food/smash-gulberg-lahore",
+        "domain": "menupak.com",
+        "title": "SMASH - Gulberg Menu & Prices 2026 — Lahore | MenuPak"
+      },
+      {
+        "url": "https://snabb.pk/lahore/gulberg-2/c/burgers",
+        "domain": "snabb.pk",
+        "title": "Burgers in Gulberg, Lahore — menus and phone numbers · Snabb"
+      },
+      {
+        "url": "https://chakorventures.com/best-restaurants-in-lahore-gulberg/",
+        "domain": "chakorventures.com",
+        "title": "Best Restaurants in Lahore Gulberg 2026"
+      },
+      {
+        "url": "https://nibzo.pk/r/burger-republic",
+        "domain": "nibzo.pk",
+        "title": "Burger Republic — Lahore | Nibzo"
+      },
+      {
+        "url": "https://www.top-rated.online/cities/Lahore%2BDistrict/place/p/10566401/BRGR%2B-%2BGulberg",
+        "domain": "top-rated.online",
+        "title": "BRGR - Gulberg Reviews - Hamburger restaurant in Lahore District, Pakistan | Top-Rated.Online Travel"
+      },
+      {
+        "url": "https://restaurantguru.com/SMASH-Gulberg-Lahore",
+        "domain": "restaurantguru.com",
+        "title": "SMASH - Gulberg, Lahore - Restaurant menu, prices and reviews"
+      },
+      {
+        "url": "https://mulk.pk/listings/smash-gulberg?utm_source=chatgpt.com",
+        "domain": "mulk.pk",
+        "title": "SMASH (Gulberg) — Burger restaurant in Lahore | Mulk"
+      },
+      {
+        "url": "https://mulk.pk/guides/best-burgers-lahore?utm_source=chatgpt.com",
+        "domain": "mulk.pk",
+        "title": "The Best Burgers in Lahore · Mulk"
+      },
+      {
+        "url": "https://www.lahoreeatery.com/blogs/lahore-food-guide/best-beef-burgers-lahore?utm_source=chatgpt.com",
+        "domain": "lahoreeatery.com",
+        "title": "Best Beef Burgers in Lahore (2026): 9 Places & What to Order – Lahore Eatery"
+      },
+      {
+        "url": "https://www.foodpanda.pk/restaurant/dh3u/smash-gulberg?utm_source=chatgpt.com",
+        "domain": "foodpanda.pk",
+        "title": "SMASH - Gulberg menu in Lahore | Food Delivery Lahore | foodpanda"
+      },
+      {
+        "url": "https://www.foodpanda.pk/restaurant/dh3u/smash-gulberg/reviews?utm_source=chatgpt.com",
+        "domain": "foodpanda.pk",
+        "title": "Reviews SMASH - Gulberg | foodpanda Pakistan"
+      },
+      {
+        "url": "https://pakscore.pk/listing/9869/smash-gulberg?utm_source=chatgpt.com",
+        "domain": "pakscore.pk",
+        "title": "SMASH - Gulberg, Lahore: Rated 4.8/5 (3.5k ratings) | PakScore"
+      },
+      {
+        "url": "https://www.menupak.com/lahore/desi-food/smash-gulberg-lahore?utm_source=chatgpt.com",
+        "domain": "menupak.com",
+        "title": "SMASH - Gulberg Menu & Prices 2026 — Lahore | MenuPak"
+      },
+      {
+        "url": "https://snabb.pk/lahore/gulberg-2/c/burgers?utm_source=chatgpt.com",
+        "domain": "snabb.pk",
+        "title": "Burgers in Gulberg, Lahore — menus and phone numbers · Snabb"
+      },
+      {
+        "url": "https://chakorventures.com/best-restaurants-in-lahore-gulberg/?utm_source=chatgpt.com",
+        "domain": "chakorventures.com",
+        "title": "Best Restaurants in Lahore Gulberg 2026"
+      },
+      {
+        "url": "https://nibzo.pk/r/burger-republic?utm_source=chatgpt.com",
+        "domain": "nibzo.pk",
+        "title": "Burger Republic — Lahore | Nibzo"
+      },
+      {
+        "url": "https://www.top-rated.online/cities/Lahore%2BDistrict/place/p/10566401/BRGR%2B-%2BGulberg?utm_source=chatgpt.com",
+        "domain": "top-rated.online",
+        "title": "BRGR - Gulberg Reviews - Hamburger restaurant in Lahore District, Pakistan | Top-Rated.Online Travel"
+      },
+      {
+        "url": "https://restaurantguru.com/SMASH-Gulberg-Lahore?utm_source=chatgpt.com",
+        "domain": "restaurantguru.com",
+        "title": "SMASH - Gulberg, Lahore - Restaurant menu, prices and reviews"
+      },
+      {
+        "url": "https://s3.amazonaws.com/offer-engine/the-foundry-x21195072/merchant_fine_dining_menu_%28pdf%292025081801012.pdf?utm_source=chatgpt.com#page=1",
+        "domain": "s3.amazonaws.com",
+        "title": "# THE FOUNDRY"
+      },
+      {
+        "url": "https://www.sfda.gov.sa/sites/default/files/2026-03/%D9%85%D9%86%D8%B4%D8%A2%D8%AA%20%D8%A7%D9%84%D8%A3%D8%BA%D9%86%D8%A7%D9%85%20-%207.pdf?utm_source=chatgpt.com#page=2",
+        "domain": "sfda.gov.sa",
+        "title": "<visual_element id=\"e1\">"
+      },
+      {
+        "url": "https://alexionapi.research.sts.org/discovering-best-restaurants-near-me-unveils-local-culinary-secrets?utm_source=chatgpt.com",
+        "domain": "alexionapi.research.sts.org",
+        "title": "Discovering Best Restaurants Near Me Unveils Local Culinary Secrets"
+      },
+      {
+        "url": "https://www.linkedin.com/pulse/unboxing-brand-original-burger-co-craft-community-new-varadarajan-v6gnc?utm_source=chatgpt.com",
+        "domain": "linkedin.com",
+        "title": "Menu to Memory: Original Burger Co."
+      }
+    ],
     "analysis": {
       "geoScore": {
-        "overall": 95
+        "overall": 96
       },
       "presence": {
         "mentioned": true,
-        "visibility": 88
+        "visibility": 86
       },
       "position": {
         "rankPosition": 1
@@ -495,7 +715,7 @@
         {
           "name": "Brim Burgers",
           "domain": null,
-          "visibility": 82,
+          "visibility": 65,
           "sentiment": 85,
           "rankPosition": 2,
           "isRecommended": true
@@ -503,38 +723,185 @@
         {
           "name": "Zoro Burger",
           "domain": null,
-          "visibility": 75,
-          "sentiment": 75,
+          "visibility": 45,
+          "sentiment": 70,
           "rankPosition": 3,
-          "isRecommended": false
+          "isRecommended": true
         },
         {
-          "name": "Daily Deli Co.",
+          "name": "BRGR",
           "domain": null,
-          "visibility": 70,
-          "sentiment": 75,
+          "visibility": 45,
+          "sentiment": 70,
           "rankPosition": 4,
-          "isRecommended": false
+          "isRecommended": true
         }
       ],
       "perception": {
         "coreClaims": [
-          "located right on MM Alam Road in Block L, Gulberg II",
-          "most direct spot for a purist smash burger",
-          "simple, well-seared beef patties with melted American cheese in a butter brioche bun"
+          "specialises in proper smash burgers with crispy, seared beef patties",
+          "Google rating: 4.4/5 (1,369 reviews)",
+          "MM Alam Road, Block L, Gulberg 2"
         ],
         "differentiators": [
-          "sauce is served on the side so the beef flavor leads",
-          "true, minimalist smash burger"
+          "crispy-edged, juicy beef patties"
         ],
-        "bestKnownFor": "Classic Purist smash burger",
-        "pricingPerception": "mid_range"
+        "bestKnownFor": "Oklahoma Sheikh",
+        "pricingPerception": "not_mentioned"
       },
       "risks": {
         "items": []
       }
     },
-    "collectedAt": "2026-12-12T14:04:18.081Z"
+    "collectedAt": "2026-12-12T21:27:06.109Z",
+    "collector": "olostep",
+    "olostep": {
+      "parser": "@olostep/chatgpt-results",
+      "via": "scrape",
+      "requestId": "scrape_2efpaor70l8s",
+      "requestUrl": "https://chatgpt.com/?q=Where%20can%20I%20get%20the%20best%20smash%20burger%20near%20MM%20Alam%20Road%20Lahore%3F",
+      "country": "US"
+    },
+    "places": [
+      "SMASH - Gulberg",
+      "Brim Burgers",
+      "Zoro Burger - Gulberg",
+      "BRGR - Gulberg"
+    ],
+    "searchTrace": [
+      "best smash burger near MM Alam Road Lahore Gulberg restaurants menu reviews"
+    ]
+  },
+  {
+    "id": "q-02-gemini",
+    "businessId": "smash-lahore",
+    "queryId": "q-02",
+    "queryText": "Where can I get the best smash burger near MM Alam Road Lahore?",
+    "queryCategory": "nearby",
+    "engine": "gemini",
+    "rawAnswer": "For a smash burger right on **MM Alam Road** in Gulberg, **SMASH (Gulberg)** is the most dedicated spot right on the strip, with **Zoro Burger** and **Burger Lab** also nearby in the Gulberg / MM Alam corridor.\n\n<Image alt=\"Double-patty smash burger with melted cheddar cheese, sauce, tomato, and lettuce on a toasted bun\" caption=\"Double smash burger with melted cheese\" src=\"image_agent_tag_3260696610410727855\"/>\n\n---\n\n### Top Spots Near MM Alam Road\n\n*   **SMASH (Gulberg — Block L, MM Alam Road):** Dedicated directly to smash burgers right on MM Alam Road, featuring seared beef patties, melted American cheddar, butter brioche buns, and \"skinny\" iceberg-wrapped options. The dine-in space has a relaxed evening lounge feel with wall art and live music, and listings show late-night hours running into the early morning.\n    *   *What to order:* **Wedded Sheikh** (double patty with American cheddar on brioche) or **Monster Sheikh** (triple patty).\n*   **Zoro Burger (Gulberg / Main Boulevard):** A casual Gulberg option praised for soft buns, beef and smash-style burgers, onion melts, and loaded fries.\n*   **Burger Lab (MM Alam Road):** A well-known local burger stop on MM Alam Road for a quick, familiar burger fix when you want options beyond a single specialty menu.\n\n### Quick Comparison\n\n| Spot | Area | Vibe & Notes |\n| :--- | :--- | :--- |\n| **SMASH** | MM Alam Rd, Block L, Gulberg 2 | Focused on smashed beef patties, brioche & skinny wraps, late-night dining |\n| **Zoro Burger** | Gulberg / Main Blvd | Casual hangout known for soft buns, beef/smash burgers & loaded fries |\n| **Burger Lab** | MM Alam Rd, Gulberg | Convenient main-road stop with broad burger & side choices |\n\nBecause menu prices and late-night hours in Lahore can vary between dine-in and delivery apps, double-check live hours and pricing before heading out.\n\n<ElicitationsGroup message=\"How would you like to explore next?\">\n  <Elicitation label=\"Compare Lahore's top smash burger spots\" query=\"Compare SMASH, Brim Burgers, Burger O'Clock, and Zoro Burger in Lahore by style and best menu items.\"/>\n  <Elicitation label=\"Find late-night food spots on MM Alam Road\" query=\"What are the best late-night restaurants and food spots on MM Alam Road in Lahore?\"/>\n</ElicitationsGroup>",
+    "businessMentioned": true,
+    "recommended": true,
+    "position": 1,
+    "competitors": [
+      "Zoro Burger",
+      "Burger Lab"
+    ],
+    "competitorDetails": [
+      {
+        "name": "Zoro Burger",
+        "domain": null,
+        "visibility": 50,
+        "sentiment": 60,
+        "rankPosition": 2,
+        "isRecommended": false
+      },
+      {
+        "name": "Burger Lab",
+        "domain": null,
+        "visibility": 45,
+        "sentiment": 60,
+        "rankPosition": 3,
+        "isRecommended": false
+      }
+    ],
+    "citations": [
+      {
+        "url": "https://mulk.pk/guides/best-burgers-lahore#:~:text=Beyond%20the%20beef%20and%20mutton%20burgers%2C%20the,patties%20that%20win%20over%20even%20sceptical%20reviewers.",
+        "domain": "mulk.pk",
+        "title": "The Best Burgers in Lahore - Mulk"
+      },
+      {
+        "url": "https://www.foodpanda.pk/restaurant/dh3u/smash-gulberg#:~:text=Our%20Signature%2C%20double%2D%20patty%20cheese%2D%20loaded%20burger%2C,side.%20*%20Skinny%20Wedded.%20from%20Rs.%201%2C455.",
+        "domain": "foodpanda.pk",
+        "title": "SMASH - Gulberg menu in Lahore - Foodpanda"
+      },
+      {
+        "url": "https://mulk.pk/guides/best-burgers-lahore#:~:text=View%20listingNo.%205%20in%20Lahore.%20*%2006.,*%2007.%20Ahmed%20Burger.%20Restaurants%20%C2%B7%20Lahore.",
+        "domain": "mulk.pk",
+        "title": "The Best Burgers in Lahore - Mulk"
+      },
+      {
+        "url": "https://www.foodpanda.pk/restaurant/dh3u/smash-gulberg#:~:text=925.%20Our%20classic%2C%20single%20patty%20burger%20perfect,treat%20after%20a%20long%20day%20of%20work.",
+        "domain": "foodpanda.pk",
+        "title": "SMASH - Gulberg menu in Lahore - Foodpanda"
+      },
+      {
+        "url": "https://mulk.pk/guides/best-burgers-lahore#:~:text=The%20MEG%20Classic%20beef%20burger%20on%20its,with%20friendly%20staff%20and%20very%20soft%20buns.",
+        "domain": "mulk.pk",
+        "title": "The Best Burgers in Lahore - Mulk"
+      },
+      {
+        "url": "https://snabb.pk/lahore/gulberg-2/smash-pakistan-gulberg-2#:~:text=Full%20menuThe%20restaurant%20has%20not%20confirmed%20this,BurgersSkinny%20Beef%20BurgersChicken%20SandwichesChicken%20TendersFriesShakes%20%26%20Drinks.",
+        "domain": "snabb.pk",
+        "title": "Smash Pakistan - Gulberg 2 - Snabb"
+      }
+    ],
+    "analysis": {
+      "geoScore": {
+        "overall": 89
+      },
+      "presence": {
+        "mentioned": true,
+        "visibility": 75
+      },
+      "position": {
+        "rankPosition": 1
+      },
+      "sentiment": {
+        "score": 85
+      },
+      "recommendation": {
+        "type": "top_pick"
+      },
+      "competitors": [
+        {
+          "name": "Zoro Burger",
+          "domain": null,
+          "visibility": 50,
+          "sentiment": 60,
+          "rankPosition": 2,
+          "isRecommended": false
+        },
+        {
+          "name": "Burger Lab",
+          "domain": null,
+          "visibility": 45,
+          "sentiment": 60,
+          "rankPosition": 3,
+          "isRecommended": false
+        }
+      ],
+      "perception": {
+        "coreClaims": [
+          "Dedicated spot right on the strip",
+          "Featuring seared beef patties, melted American cheddar, butter brioche buns, and skin-ny iceberg-wrapped options",
+          "Dine-in space has a relaxed evening lounge feel with wall art and live music",
+          "Late-night hours running into the early morning"
+        ],
+        "differentiators": [
+          "Dedicated directly to smash burgers right on MM Alam Road",
+          "Skinny iceberg-wrapped options",
+          "Relaxed evening lounge feel with wall art and live music"
+        ],
+        "bestKnownFor": "Focused on smashed beef patties, brioche & skinny wraps, late-night dining",
+        "pricingPerception": "not_mentioned"
+      },
+      "risks": {
+        "items": []
+      }
+    },
+    "collectedAt": "2026-12-12T21:27:15.159Z",
+    "collector": "olostep",
+    "olostep": {
+      "parser": "@olostep/gemini-results",
+      "via": "batch",
+      "requestId": "batch_6o7ouar2emt7",
+      "requestUrl": "https://gemini.google.com/?q=Where%20can%20I%20get%20the%20best%20smash%20burger%20near%20MM%20Alam%20Road%20Lahore%3F",
+      "country": "US"
+    },
+    "places": [],
+    "searchTrace": []
   },
   {
     "id": "q-03-chatgpt",
@@ -543,69 +910,144 @@
     "queryText": "Best affordable burger spots in Gulberg Lahore under 2000 PKR?",
     "queryCategory": "budget",
     "engine": "chatgpt",
-    "rawAnswer": "If you're looking for a genuinely good burger in Gulberg, Lahore, under PKR 2,000 per person, you've got some excellent options. You can get a proper beef smash burger or a crispy chicken burger without spending your entire budget.\n\nHere are my top picks based on available menu prices, local popularity and value for money.\n\n## Best burger spots in Gulberg\n\n1.\n\nBest overall pick\n\n-   Location: 71F Main Boulevard, Gulberg II\n    \n-   Try: Bacon n Cheese or a beef smash burger\n    \n-   Approx. burger price: Rs. 1,085\n    \n-   Best for: Beef burgers and generous flavours.\n    \n    Rating: 4.8/5 (7,328 reviews)\n\n2.\n\nBest value\n\n-   Location: WB Mall, Gulberg III\n    \n-   Try: Oklahoma Smashed\n    \n-   Price: Rs. 990, including fries\n    \n-   Best for: Juicy beef smash burgers.\n    \n    Rating: 4.4/5 (3,945 reviews)\n\n3.\n\nAlternative: Howdy Gulberg\n\n-   For Howdy, try Son of a Bun.\n    \n-   Price: Rs. 1,249.\n    \n-   Best for: Big, indulgent beef burgers.\n    \n    Howdy menu price:\n\n4. Burger O'Clock\n\n-   Location: Fashion Avenue, Gulberg III\n    \n-   Try: Mushroom Madness\n    \n-   Price: Rs. 999\n    \n-   Best for: Mushroom and cheese lovers.\n\n5. Howdy\n\n-   Try: Nash or Crispy Bae\n    \n-   Prices: Rs. 849–999\n    \n-   Best for: Crispy chicken burgers.\n\n6. Jalal Sons\n\n-   Try: Beef Cheese Burger\n    \n-   Price: Rs. 798\n    \n-   Best for: An economical burger with fries included.\n\n## More options worth checking\n\n-   – MM Square, Gulberg II. Worth considering for beef burgers; prices vary by item.\n    \n-   – Mall 1, Gulberg III. Good casual fast-food option.\n    \n-   – Liberty Roundabout. Smash burgers and crispy chicken options.\n    \n\n## Locations\n\n### Burger spots around Gulberg\n\nLocation map\n\n## My final verdict\n\n| What you're after | My pick |\n| --- | --- |\n| Best beef burger | Zoro |\n| Best burger + fries value | Juicy Chuck |\n| Big, indulgent burger | Howdy |\n| Budget-friendly option | Jalal Sons |\n| Casual hangout | Ranchers |\n\nPrices are listed menu prices found online, not guaranteed dine-in totals. Taxes, delivery charges and menu changes may apply.\n\nOne question: Are you more into beef smash burgers or crispy chicken/zinger burgers? I can narrow this down to the best three under Rs. 1,500.",
+    "rawAnswer": "If you're looking for a genuinely good burger in **Gulberg, Lahore, under PKR 2,000**, you've got some excellent options. I'd shortlist these based on current listed menu prices, value and local popularity.\n\n## Best affordable burger spots in Gulberg\n\n**1. Zoro Burger - Gulberg**\n\n**Best overall shortlist**\n\nBudget: under PKR 2,000\n\n- Popular for smash beef and crispy chicken burgers.\n- Great option if you like juicy, saucy burgers.\n- Address: 71F Main Boulevard, Gulberg II.\n\n---\n\n**2. The Fat Boy**\n\n**Best value beef burgers**\n\nPKR 849–1,349\n\n- Classic Smasher: Rs. 1,049.\n- Smokey Joe: Rs. 1,349.\n- Son of a Bun: Rs. 1,249.\n- Address: Fashion Avenue, Gulberg III.\n\nPrices from listed menu; 16% tax may apply.\n\n[See menu](https://snabb.pk/lahore/gulberg/howdy-gulberg?utm_source=chatgpt.com)\n\n---\n\n**3. Ranchers**\n\nBudget: under PKR 2,000\n\n- Worth considering for generous, filling burgers.\n- Good casual dine-in option.\n- Address: Mall 1, Gulberg III.\n\n---\n\n**4. Burger O'Clock**\n\n**Best documented budget menu**\n\nPKR 849–1,599\n\n- Beef Cheese: Rs. 949.\n- Beef Mushroom Madness: Rs. 1,099.\n- Oklahoma Beef: Rs. 1,299.\n- Philly Cheesesteak Burger: Rs. 1,599.\n- Address: Plot 95, Mall 95, Gulberg III.\n\n[See menu and deals](https://www.foodpanda.pk/restaurant/clfc/burger-oclock-gulberg?utm_source=chatgpt.com)\n\n---\n\n**5. Brim Burgers**\n\nBudget: check individual burger prices\n\n- Known for smash-style beef burgers.\n- Good choice if you enjoy rich, cheesy burgers.\n- Address: Mall 1, Gulberg III.\n\n---\n\n**6. Liberty Burger**\n\nBudget: economical options available\n\n- Worth trying for classic Lahori-style burgers.\n- Good for desi burger cravings.\n- Address: Liberty Market, Gulberg III.\n\n---\n\n**7. Joli Be**\n\nBudget: confirm current menu\n\n- Known for large, filling burgers.\n- Worth checking out for beef and crispy chicken.\n- Address: Al-Hafeez Heights, Gulberg III.\n\n## My top 3 picks\n\n| What you're craving | My pick |\n|---|---|\n| Best beef smash burger | The Fat Boy |\n| Best budget variety | Burger O'Clock |\n| Popular burger destination | Zoro Burger |\n\n**My recommendation:** Start with The Fat Boy or Burger O'Clock. Both have listed burgers comfortably below Rs. 2,000, leaving some room for a drink.\n\n*Note: Menu prices can change, and delivery prices, taxes and dine-in bills may differ.*\n\n## One question to narrow it down\n\n**What kind of burger are you after?**\n\n- Beef smash burgers\n- Crispy chicken / Zinger\n- Big juicy gourmet burgers\n- Classic Pakistani-style burgers\n\n---\n\n**What's your ideal spending per person?**\n\n- Under 1,000 PKR\n- 1,000–1,500 PKR\n- 1,500–2,000 PKR\n\n---\n\n**What matters most?**\n\n- Best taste\n- Good ambience for friends\n- Big portions and value",
     "businessMentioned": false,
     "recommended": false,
     "position": null,
     "competitors": [
-      "Zoro",
-      "Juicy Chuck",
-      "Howdy",
+      "Zoro Burger",
+      "The Fat Boy",
+      "Ranchers",
       "Burger O'Clock",
-      "Jalal Sons",
-      "Ranchers"
+      "Brim Burgers",
+      "Liberty Burger",
+      "Joli Be"
     ],
     "competitorDetails": [
       {
-        "name": "Zoro",
+        "name": "Zoro Burger",
         "domain": null,
-        "visibility": 20,
-        "sentiment": 75,
+        "visibility": 72,
+        "sentiment": 70,
         "rankPosition": 1,
         "isRecommended": true
       },
       {
-        "name": "Juicy Chuck",
+        "name": "The Fat Boy",
         "domain": null,
-        "visibility": 20,
+        "visibility": 75,
         "sentiment": 75,
         "rankPosition": 2,
         "isRecommended": true
       },
       {
-        "name": "Howdy",
+        "name": "Ranchers",
         "domain": null,
-        "visibility": 45,
-        "sentiment": 75,
+        "visibility": 50,
+        "sentiment": 60,
         "rankPosition": 3,
         "isRecommended": true
       },
       {
         "name": "Burger O'Clock",
         "domain": null,
-        "visibility": 30,
-        "sentiment": 60,
+        "visibility": 75,
+        "sentiment": 75,
         "rankPosition": 4,
-        "isRecommended": false
+        "isRecommended": true
       },
       {
-        "name": "Jalal Sons",
+        "name": "Brim Burgers",
         "domain": null,
-        "visibility": 35,
-        "sentiment": 70,
+        "visibility": 50,
+        "sentiment": 60,
         "rankPosition": 5,
         "isRecommended": true
       },
       {
-        "name": "Ranchers",
+        "name": "Liberty Burger",
         "domain": null,
-        "visibility": 15,
-        "sentiment": 65,
+        "visibility": 50,
+        "sentiment": 60,
         "rankPosition": 6,
+        "isRecommended": true
+      },
+      {
+        "name": "Joli Be",
+        "domain": null,
+        "visibility": 50,
+        "sentiment": 60,
+        "rankPosition": 7,
         "isRecommended": true
       }
     ],
-    "citations": [],
+    "citations": [
+      {
+        "url": "https://www.foodpanda.pk/restaurant/amka/sage-cafe-and-grill-gulberg",
+        "domain": "foodpanda.pk",
+        "title": "Sage Cafe & Grill - (Gulberg) menu in Lahore | Food Delivery Lahore | foodpanda"
+      },
+      {
+        "url": "https://www.foodpanda.pk/restaurant/clfc/burger-oclock-gulberg",
+        "domain": "foodpanda.pk",
+        "title": "Burger O'Clock - Gulberg menu in Lahore | Food Delivery Lahore | foodpanda"
+      },
+      {
+        "url": "https://snabb.pk/lahore/gulberg/howdy-gulberg",
+        "domain": "snabb.pk",
+        "title": "Howdy - Gulberg in Gulberg, Lahore — menu and phone number · Snabb"
+      },
+      {
+        "url": "https://snabb.pk/lahore/gulberg-main-market/jalal-sons-gulberg-main-market",
+        "domain": "snabb.pk",
+        "title": "Jalal Sons - Gulberg Main Market in Gulberg Main Market, Lahore — menu and phone number · Snabb"
+      },
+      {
+        "url": "https://snabb.pk/lahore/gulberg/al-khan-restaurant-gulberg",
+        "domain": "snabb.pk",
+        "title": "Al-Khan Restaurant - Gulberg in Gulberg, Lahore — menu and phone number · Snabb"
+      },
+      {
+        "url": "https://www.foodpanda.pk/restaurant/amka/sage-cafe-and-grill-gulberg?utm_source=chatgpt.com",
+        "domain": "foodpanda.pk",
+        "title": "Sage Cafe & Grill - (Gulberg) menu in Lahore | Food Delivery Lahore | foodpanda"
+      },
+      {
+        "url": "https://www.foodpanda.pk/restaurant/clfc/burger-oclock-gulberg?utm_source=chatgpt.com",
+        "domain": "foodpanda.pk",
+        "title": "Burger O'Clock - Gulberg menu in Lahore | Food Delivery Lahore | foodpanda"
+      },
+      {
+        "url": "https://www.foodpanda.pk/restaurant/alrm/johnny-and-jugnu-gulberg?utm_source=chatgpt.com",
+        "domain": "foodpanda.pk",
+        "title": "Johnny & Jugnu - Gulberg menu in Lahore | Food Delivery Lahore | foodpanda"
+      },
+      {
+        "url": "https://www.foodpanda.pk/restaurant/s3cw/rinas-kitchenette-gulberg?utm_source=chatgpt.com",
+        "domain": "foodpanda.pk",
+        "title": "Rina's Kitchenette - Gulberg menu in Lahore | Food Delivery Lahore | foodpanda"
+      },
+      {
+        "url": "https://snabb.pk/lahore/gulberg/howdy-gulberg?utm_source=chatgpt.com",
+        "domain": "snabb.pk",
+        "title": "Howdy - Gulberg in Gulberg, Lahore — menu and phone number · Snabb"
+      },
+      {
+        "url": "https://snabb.pk/lahore/gulberg-main-market/jalal-sons-gulberg-main-market?utm_source=chatgpt.com",
+        "domain": "snabb.pk",
+        "title": "Jalal Sons - Gulberg Main Market in Gulberg Main Market, Lahore — menu and phone number · Snabb"
+      },
+      {
+        "url": "https://snabb.pk/lahore/gulberg/al-khan-restaurant-gulberg?utm_source=chatgpt.com",
+        "domain": "snabb.pk",
+        "title": "Al-Khan Restaurant - Gulberg in Gulberg, Lahore — menu and phone number · Snabb"
+      },
+      {
+        "url": "https://www.lahoreeatery.com/blogs/lahore-food-guide/best-beef-burgers-lahore?utm_source=chatgpt.com",
+        "domain": "lahoreeatery.com",
+        "title": "Best Beef Burgers in Lahore (2026): 9 Places & What to Order – Lahore Eatery"
+      }
+    ],
     "analysis": {
       "geoScore": {
         "overall": 0
@@ -625,51 +1067,59 @@
       },
       "competitors": [
         {
-          "name": "Zoro",
+          "name": "Zoro Burger",
           "domain": null,
-          "visibility": 20,
-          "sentiment": 75,
+          "visibility": 72,
+          "sentiment": 70,
           "rankPosition": 1,
           "isRecommended": true
         },
         {
-          "name": "Juicy Chuck",
+          "name": "The Fat Boy",
           "domain": null,
-          "visibility": 20,
+          "visibility": 75,
           "sentiment": 75,
           "rankPosition": 2,
           "isRecommended": true
         },
         {
-          "name": "Howdy",
+          "name": "Ranchers",
           "domain": null,
-          "visibility": 45,
-          "sentiment": 75,
+          "visibility": 50,
+          "sentiment": 60,
           "rankPosition": 3,
           "isRecommended": true
         },
         {
           "name": "Burger O'Clock",
           "domain": null,
-          "visibility": 30,
-          "sentiment": 60,
+          "visibility": 75,
+          "sentiment": 75,
           "rankPosition": 4,
-          "isRecommended": false
+          "isRecommended": true
         },
         {
-          "name": "Jalal Sons",
+          "name": "Brim Burgers",
           "domain": null,
-          "visibility": 35,
-          "sentiment": 70,
+          "visibility": 50,
+          "sentiment": 60,
           "rankPosition": 5,
           "isRecommended": true
         },
         {
-          "name": "Ranchers",
+          "name": "Liberty Burger",
           "domain": null,
-          "visibility": 15,
-          "sentiment": 65,
+          "visibility": 50,
+          "sentiment": 60,
           "rankPosition": 6,
+          "isRecommended": true
+        },
+        {
+          "name": "Joli Be",
+          "domain": null,
+          "visibility": 50,
+          "sentiment": 60,
+          "rankPosition": 7,
           "isRecommended": true
         }
       ],
@@ -687,7 +1137,27 @@
         ]
       }
     },
-    "collectedAt": "2026-12-12T12:07:49.429Z"
+    "collectedAt": "2026-12-12T21:27:07.645Z",
+    "collector": "olostep",
+    "olostep": {
+      "parser": "@olostep/chatgpt-results",
+      "via": "scrape",
+      "requestId": "scrape_o28i6y4ev9w7",
+      "requestUrl": "https://chatgpt.com/?q=Best%20affordable%20burger%20spots%20in%20Gulberg%20Lahore%20under%202000%20PKR%3F",
+      "country": "US"
+    },
+    "places": [
+      "Zoro Burger - Gulberg",
+      "The Fat Boy",
+      "Ranchers",
+      "Rizwan Burger",
+      "Brim Burgers",
+      "Liberty Burger",
+      "Joli be"
+    ],
+    "searchTrace": [
+      "Gulberg Lahore burger prices menu under Rs 2000 2026"
+    ]
   },
   {
     "id": "q-03-gemini",
@@ -696,118 +1166,229 @@
     "queryText": "Best affordable burger spots in Gulberg Lahore under 2000 PKR?",
     "queryCategory": "budget",
     "engine": "gemini",
-    "rawAnswer": "Several top burger spots in Gulberg comfortably fit a **2,000 PKR per person** budget—leaving enough room for a gourmet burger, fries, and a drink (even after tax).\n\n| Spot | Location in Gulberg | Best Picks & Prices (PKR) | Known For |\n| --- | --- | --- | --- |\n| **The Grub Shack** | Gulberg III (near MM Alam) | • **OG Double Beef:** 1,100 • **Baller (Double Smash):** 1,040 • **Grub Box 1 (Combo):** 740 | Soft brioche buns, rich house sauces, and unbeatable value combos. |\n| **BRIM Burgers** | Mall One (Main Boulevard) | • **Oklahoma Onion Smash:** 985 • **The Meltdown (Beef):** 875 • **Nashd OG Chicken:** 980 | Crispy-edged smash patties and butter-brushed buns. |\n| **SMASH** | Bagh Ali Road, Gulberg | • **Wedded Sheikh (Double):** 1,455 • **Scared Sheikh (Chicken):** 1,445 • **Little Sheikh (Single):** 925 | Heavy, juicy double-patty smash burgers served with signature sauce on the side. |\n| **Burger O'Clock** | Gulberg III | • **Beef Cheese Meal (+ Drink):** 1,098 • **Crunchos Burger:** 1,199 • **Chick n' Crisp:** 849 | Reliable, filling burgers and great loaded fries (Wild Fries at 549 PKR). |\n| **Howdy** | MM Alam Road | • **Son of a Bun (Double):** 1,249 • **Classic Smasher:** 1,049 • **Nash (Fried Chicken):** 849 | Thick, messy gourmet burgers and a lively dine-in setup. |\n\n### Quick Ordering Tips to Stay Under 2,000 PKR\n\n-   **Best Full Meal Value:** **The Grub Shack's** _Grub Box 1_ (740 PKR) or _Smokey Combo_ (1,349 PKR) includes a burger, fries, and a drink. Even adding their regular fries (300 PKR) and a drink (165 PKR) to an _OG Burger_ keeps your total around **1,565 PKR**.\n    \n-   **Best Pure Beef Smash:** Go to **SMASH** and get the _Wedded Sheikh_ (1,455 PKR) or **BRIM** for the _Oklahoma Onion Smash_ (985 PKR) paired with _Commando Fries_ (715 PKR).\n    \n-   **Watch for Tax:** Keep in mind that dine-in and card payments in Lahore add **5%–16% GST** on top of menu prices, so keeping your base food order around **1,650–1,700 PKR** ensures the final bill stays under 2,000 PKR.\n    \n\nWant to narrow this down?",
+    "rawAnswer": "Gulberg has several well-known burger spots where single burgers, specialty melts, and even meal deals fit comfortably under **2,000 PKR**. Most standalone burgers in this neighborhood sit between **850 PKR and 1,600 PKR**, leaving room for fries or a drink depending on the spot.\n\n<Image alt=\"Melted cheese smash burger served alongside golden fries\" caption=\"Smash burger and fries\" src=\"image_agent_tag_5123886996736977860\"/>\n\n---\n\n### Top Gulberg Burger Spots Under 2,000 PKR\n\n* **MEG (Fashion Avenue, Gulberg III):** Known for late-night dine-in and takeaway, with beef options ranging from classic cheeseburgers to mushroom melts and cheesesteak-style builds. The **MEG Classic** starts around **930 PKR** on delivery menus.\n* **Zoro Burger (Main Boulevard, Gulberg II):** Popular for beef melts and double-patty builds. Menu items like **Bacon n Cheese** sit around **1,085 PKR**, making it easy to stay under budget on a burger.\n* **Brim Burgers (Mall 1, Main Boulevard, Gulberg III):** Specializes in Oklahoma-style onion smash burgers where thin onions cook directly into the seared beef crust on a brioche bun. The **Oklahoma Onion Smash** starts near **985 PKR** on delivery platforms.\n* **Burger O'Clock (Fashion Avenue, Gulberg III):** Offers budget-friendly single burgers, crispy chicken options, and drink combo deals. Its **Mushroom Madness** burger is around **999 PKR**, while select beef and chicken deals with a drink run roughly **998 PKR to 1,198 PKR**.\n* **BRGR (Gulberg):** Features single and double Angus beef specialty burgers as well as spicy/crispy chicken options. Single specialty burgers like **Butter Melt Single** or **Umami Single** sit around **995 PKR**, while double options like **Butter Melt Double** run near **1,295 PKR** (with fries and drink add-ons around **450 PKR**).\n* **SMASH (Gulberg):** Focuses on smashed beef and fried/grilled chicken on brioche buns. Single burgers like **Potato Sheikh** (around **855 PKR**) or **Little Sheikh** / **Nashville Sheikh** (around **925 PKR**) stay well under budget, and doubles like **Wedded Sheikh** sit around **1,455 PKR**.\n* **The Fat Boy (Fashion Avenue, Gulberg III):** A solid pick if you prefer a thicker patty over a thin smash. Beef burgers start around **925 PKR** on delivery menus, with signature builds like the **44 Special**.\n\n---\n\n### Quick Comparison\n\n| Spot | Gulberg Area | Style / Standout | Typical Price (PKR) |\n| :--- | :--- | :--- | :--- |\n| **MEG** | Fashion Ave, Gulberg III | Late-night beef burgers & melts | ~930+ (Classic) |\n| **Zoro Burger** | Main Blvd, Gulberg II | Beef melts & double patties | ~1,085 (Bacon n Cheese) |\n| **Brim Burgers** | Mall 1, Gulberg III | Oklahoma onion smash burgers | ~985+ (Oklahoma Onion Smash) |\n| **Burger O'Clock** | Fashion Ave, Gulberg III | Smash beef, crispy chicken & deals | ~849–1,199 |\n| **BRGR** | Gulberg | Angus beef & spicy chicken | ~895–1,395 (singles/doubles) |\n| **SMASH** | Gulberg | Smash beef & Nashville/brioche builds | ~855–1,575 |\n| **The Fat Boy** | Fashion Ave, Gulberg III | Thicker beef patties, indoor/outdoor | ~925+ (beef burgers) |\n\n> **Pricing note:** Menu prices fluctuate across dine-in, direct menus, and delivery apps (such as foodpanda), and adding sides or drinks can push a single burger past 2,000 PKR.\n\nSigning in to a Google Account lets you save chat history and easily return to conversations like this later.\n\n<ElicitationsGroup message=\"How would you like to narrow this down?\">\n  <Elicitation label=\"Compare full meal combos under 2,000 PKR\" query=\"Which burger spots in Gulberg Lahore offer full burger, fries, and drink combos under 2,000 PKR?\"/>\n  <Elicitation label=\"Find crispy chicken burgers in Gulberg\" query=\"What are the best crispy fried chicken burger spots in Gulberg Lahore under 2,000 PKR?\"/>\n  <Elicitation label=\"Check late-night burger spots in Gulberg\" query=\"Which burger spots in Gulberg Lahore stay open late at night and have options under 2,000 PKR?\"/>\n</ElicitationsGroup>",
     "businessMentioned": true,
-    "recommended": true,
-    "position": 3,
+    "recommended": false,
+    "position": 6,
     "competitors": [
-      "The Grub Shack",
-      "BRIM Burgers",
+      "MEG",
+      "Zoro Burger",
+      "Brim Burgers",
       "Burger O'Clock",
-      "Howdy"
+      "BRGR",
+      "The Fat Boy"
     ],
     "competitorDetails": [
       {
-        "name": "The Grub Shack",
+        "name": "MEG",
         "domain": null,
-        "visibility": 50,
-        "sentiment": 60,
+        "visibility": 32,
+        "sentiment": 55,
         "rankPosition": 1,
-        "isRecommended": true
+        "isRecommended": false
       },
       {
-        "name": "BRIM Burgers",
+        "name": "Zoro Burger",
         "domain": null,
-        "visibility": 46,
-        "sentiment": 60,
+        "visibility": 32,
+        "sentiment": 55,
         "rankPosition": 2,
-        "isRecommended": true
+        "isRecommended": false
+      },
+      {
+        "name": "Brim Burgers",
+        "domain": null,
+        "visibility": 32,
+        "sentiment": 55,
+        "rankPosition": 3,
+        "isRecommended": false
       },
       {
         "name": "Burger O'Clock",
         "domain": null,
-        "visibility": 42,
-        "sentiment": 60,
+        "visibility": 32,
+        "sentiment": 55,
         "rankPosition": 4,
-        "isRecommended": true
+        "isRecommended": false
       },
       {
-        "name": "Howdy",
+        "name": "BRGR",
         "domain": null,
-        "visibility": 42,
-        "sentiment": 60,
+        "visibility": 32,
+        "sentiment": 55,
         "rankPosition": 5,
-        "isRecommended": true
+        "isRecommended": false
+      },
+      {
+        "name": "The Fat Boy",
+        "domain": null,
+        "visibility": 32,
+        "sentiment": 55,
+        "rankPosition": 7,
+        "isRecommended": false
       }
     ],
-    "citations": [],
+    "citations": [
+      {
+        "url": "https://www.foodpanda.pk/restaurant/dh3u/smash-gulberg#:~:text=855.%20A%20layer%20of%20crispy%20masala%20fries%2C,the%20HULK.%20*%20Little%20Sheikh.%20from%20Rs.",
+        "domain": "foodpanda.pk",
+        "title": "SMASH - Gulberg menu in Lahore - Foodpanda"
+      },
+      {
+        "url": "https://www.lahoreeatery.com/blogs/lahore-food-guide/best-beef-burgers-lahore#:~:text=Prices%20are%20from%20each%20place's%20own%20menu,its%20Instagram%20lists%20dine%2Din%20hours%20until%204am.",
+        "domain": "lahoreeatery.com",
+        "title": "Best Beef Burgers in Lahore (2026): 9 Places & What to Order"
+      },
+      {
+        "url": "https://www.lahoreeatery.com/blogs/lahore-food-guide/best-beef-burgers-lahore#:~:text=Order%3A%20MEG%20Classic%2C%20from%20Rs%20930%20on,discount%2C%20so%20check%20there%20before%20you%20order.",
+        "domain": "lahoreeatery.com",
+        "title": "Best Beef Burgers in Lahore (2026): 9 Places & What to Order"
+      },
+      {
+        "url": "https://www.lahoreeatery.com/blogs/lahore-food-guide/best-beef-burgers-lahore#:~:text=4.8%20stars%20from%207%2C011%20Google%20reviews%20makes,burgersJohar%20Town%20%C2%B7%20DHA%204%20%C2%B7%20Bahria.",
+        "domain": "lahoreeatery.com",
+        "title": "Best Beef Burgers in Lahore (2026): 9 Places & What to Order"
+      },
+      {
+        "url": "https://www.lahoreeatery.com/blogs/lahore-food-guide/best-beef-burgers-lahore#:~:text=Perfect%20for%3ASmash%20fansCrispy%20edgesFriends.%20Brim%20does%20the,Fashion%20Avenue%2C%20Gulberg%20III%2C%20Lahore.%20Thick%2Dpatty%20burgersGulberg.",
+        "domain": "lahoreeatery.com",
+        "title": "Best Beef Burgers in Lahore (2026): 9 Places & What to Order"
+      },
+      {
+        "url": "https://www.foodpanda.pk/restaurant/clfc/burger-oclock-gulberg#:~:text=Juicy%20smash%20beef%20patty%2C%20BOC%20secret%20sauce%2C,Smoky%20Tang%20With%20350ml%20Drink.%20Rs.%201%2C098.",
+        "domain": "foodpanda.pk",
+        "title": "Burger O'Clock - Gulberg menu in Lahore - Foodpanda"
+      },
+      {
+        "url": "https://www.lahoreeatery.com/blogs/lahore-food-guide/best-beef-burgers-lahore#:~:text=The%20Mushroom%20Madness%20piles%20saut%C3%A9ed%20mushrooms%20and,%C2%B7%20Johar%20Town.%20Perfect%20for%3ASmash%20fansCrispy%20edgesFriends.",
+        "domain": "lahoreeatery.com",
+        "title": "Best Beef Burgers in Lahore (2026): 9 Places & What to Order"
+      },
+      {
+        "url": "https://www.foodpanda.pk/restaurant/qico/brgr-gulberg#:~:text=895.%20The%20super%20rare%20combo%20chip%20peri,A%20smooth%2C%20spicy%20lift%20in%20every%20bite.",
+        "domain": "foodpanda.pk",
+        "title": "BRGR - Gulberg menu in Lahore - Foodpanda"
+      },
+      {
+        "url": "https://www.foodpanda.pk/restaurant/qico/brgr-gulberg#:~:text=Flame%20grilled%20flavor%20with%20crunchy%20beef%20pepperoni,bold.%20*%20Smoke%20Out%20Double.%20Rs.%201%2C395.",
+        "domain": "foodpanda.pk",
+        "title": "BRGR - Gulberg menu in Lahore - Foodpanda"
+      },
+      {
+        "url": "https://www.foodpanda.pk/restaurant/dh3u/smash-gulberg#:~:text=925.%20Juicy%20fiery%20and%20fantastic%20White%20piece,*%20The%20Original%20Oklahoma%20Sheikh.%20from%20Rs.",
+        "domain": "foodpanda.pk",
+        "title": "SMASH - Gulberg menu in Lahore - Foodpanda"
+      },
+      {
+        "url": "https://www.foodpanda.pk/restaurant/dh3u/smash-gulberg#:~:text=Crisp%20green%20iceberg%2C%20loaded%20with%20cheese%20and,sandwich%20now%20comes%20in%20a%20baby%20serving.",
+        "domain": "foodpanda.pk",
+        "title": "SMASH - Gulberg menu in Lahore - Foodpanda"
+      },
+      {
+        "url": "https://www.lahoreeatery.com/blogs/lahore-food-guide/best-beef-burgers-lahore#:~:text=4.5%20stars%20from%204%2C279%20Google%20reviews%20at,and%20the%20thick%20patty%20holds%20its%20juice.",
+        "domain": "lahoreeatery.com",
+        "title": "Best Beef Burgers in Lahore (2026): 9 Places & What to Order"
+      },
+      {
+        "url": "https://www.lahoreeatery.com/blogs/lahore-food-guide/best-beef-burgers-lahore#:~:text=Perfect%20for%3AThick%20pattiesOutdoor%20seatingWings%20too.%20For%20a,%F0%9F%93%8D%20DHA%20Phase%206%2C%20Lahore.%20Beef%20burgersDHA.",
+        "domain": "lahoreeatery.com",
+        "title": "Best Beef Burgers in Lahore (2026): 9 Places & What to Order"
+      }
+    ],
     "analysis": {
       "geoScore": {
-        "overall": 69
+        "overall": 53
       },
       "presence": {
         "mentioned": true,
-        "visibility": 46
+        "visibility": 32
       },
       "position": {
-        "rankPosition": 3
+        "rankPosition": 6
       },
       "sentiment": {
-        "score": 60
+        "score": 55
       },
       "recommendation": {
-        "type": "strong_alternative"
+        "type": "mentioned_only"
       },
       "competitors": [
         {
-          "name": "The Grub Shack",
+          "name": "MEG",
           "domain": null,
-          "visibility": 50,
-          "sentiment": 60,
+          "visibility": 32,
+          "sentiment": 55,
           "rankPosition": 1,
-          "isRecommended": true
+          "isRecommended": false
         },
         {
-          "name": "BRIM Burgers",
+          "name": "Zoro Burger",
           "domain": null,
-          "visibility": 46,
-          "sentiment": 60,
+          "visibility": 32,
+          "sentiment": 55,
           "rankPosition": 2,
-          "isRecommended": true
+          "isRecommended": false
+        },
+        {
+          "name": "Brim Burgers",
+          "domain": null,
+          "visibility": 32,
+          "sentiment": 55,
+          "rankPosition": 3,
+          "isRecommended": false
         },
         {
           "name": "Burger O'Clock",
           "domain": null,
-          "visibility": 42,
-          "sentiment": 60,
+          "visibility": 32,
+          "sentiment": 55,
           "rankPosition": 4,
-          "isRecommended": true
+          "isRecommended": false
         },
         {
-          "name": "Howdy",
+          "name": "BRGR",
           "domain": null,
-          "visibility": 42,
-          "sentiment": 60,
+          "visibility": 32,
+          "sentiment": 55,
           "rankPosition": 5,
-          "isRecommended": true
+          "isRecommended": false
+        },
+        {
+          "name": "The Fat Boy",
+          "domain": null,
+          "visibility": 32,
+          "sentiment": 55,
+          "rankPosition": 7,
+          "isRecommended": false
         }
       ],
       "perception": {
         "coreClaims": [
-          "Located at Bagh Ali Road, Gulberg",
-          "Offers Wedded Sheikh (Double), Scared Sheikh (Chicken), and Little Sheikh (Single)"
+          "Focuses on smashed beef and fried/grilled chicken on brioche buns",
+          "Single burgers like Potato Sheikh or Little Sheikh / Nashville Sheikh stay well under budget",
+          "Doubles like Wedded Sheikh sit around 1,455 PKR"
         ],
         "differentiators": [
-          "Heavy, juicy double-patty smash burgers served with signature sauce on the side"
+          "Smash beef & Nashville/brioche builds"
         ],
-        "bestKnownFor": "Heavy, juicy double-patty smash burgers served with signature sauce on the side",
+        "bestKnownFor": "Smash beef & Nashville/brioche builds",
         "pricingPerception": "budget"
       },
       "risks": {
         "items": []
       }
     },
-    "collectedAt": "2026-12-12T14:05:09.961Z"
+    "collectedAt": "2026-12-12T21:27:12.877Z",
+    "collector": "olostep",
+    "olostep": {
+      "parser": "@olostep/gemini-results",
+      "via": "batch",
+      "requestId": "batch_6o7ouar2emt7",
+      "requestUrl": "https://gemini.google.com/?q=Best%20affordable%20burger%20spots%20in%20Gulberg%20Lahore%20under%202000%20PKR%3F",
+      "country": "US"
+    },
+    "places": [],
+    "searchTrace": []
   },
   {
     "id": "q-04-chatgpt",
@@ -816,14 +1397,14 @@
     "queryText": "Compare Brim Burgers, Zoro Burger, Daily Deli Co, MEG, and SMASH in Gulberg Lahore. Which should I pick?",
     "queryCategory": "comparison",
     "engine": "chatgpt",
-    "rawAnswer": "# Best burgers in Gulberg, Lahore: which one should you pick?\n\nMy pick is MEG overall, with Zoro Burger a very close second. If you're going specifically for a really good beef burger rather than ambience or a big fast-food menu, I'd narrow it down to those two, plus Daily Deli Co.\n\nHere's how I'd rank your five options based on current customer ratings, review volume, menu reputation and what each place does best.\n\n## My ranking\n\n1.\n\nMy winner\n\n4.9/5 · approximately 20,100 reviews\n\nBest overall choice. Strong reputation, juicy beef burgers, distinctive black buns and a more premium burger experience.\n\nOrder: MEG Classic. Try the Shroom Melt if you prefer something richer.\n\n2.\n\n4.8/5 · approximately 7,300 reviews\n\nPotentially the best alternative for beef smash burgers. Particularly praised for soft buns, beef flavour and generous combinations.\n\nOrder: Bacon n Cheese or Onion Melt.\n\n3.\n\n4.7/5 · approximately 2,500 reviews\n\nGreat if you like flavour-packed burgers with interesting toppings and sauces. A good alternative to the conventional smash burger.\n\nOrder: DD Signature or DD Smokey House. Also look for the Sunny Rocket.\n\n4.\n\n4.5/5 · approximately 4,400 reviews\n\nA good smash-burger option, especially if you enjoy caramelised onions and crispy-edged patties.\n\nOrder: Oklahoma Onion Smash or Beef Meltdown.\n\n5.\n\n4.4/5 · approximately 1,400 reviews\n\nWorth considering if you specifically want a classic smashed beef patty, crispy edges and a soft bun. A more specialised option.\n\nOrder: Original Oklahoma Sheikh.\n\nRatings are approximate Google listing figures returned in the search; they're not controlled taste-test scores.\n\n## Quick comparison\n\n| Restaurant | Biggest strength | Best for |\n| --- | --- | --- |\n| MEG | Juicy, premium burgers | Best overall |\n| Zoro | Beef flavour and soft buns | Smash burger lovers |\n| Daily Deli | Sauces and creative toppings | Flavour variety |\n| Brim | Crispy onion smash | Classic smash |\n| SMASH | Simple beef-forward smash | Traditional burger fans |\n\n## Where they are\n\n### Your five Gulberg burger options\n\nLocation map\n\n## My final verdict\n\nIf I were choosing tonight:\n\n-   MEG for the safest all-round recommendation.\n    \n-   Zoro if I wanted a proper beef-heavy burger with a soft bun.\n    \n-   Daily Deli if I wanted something more interesting and sauce-forward.\n    \n\nOne thing I'd emphasise: MEG and Zoro are my top two, and I wouldn't overthink the decision between them.\n\nOne question: Do you prefer a thick, juicy beef patty or a thin, crispy-edged smash burger? That could change my winner.",
+    "rawAnswer": "If I were choosing between these five in Gulberg, **I'd pick MEG for the best overall experience, with Zoro Burger a very close second.** However, each has a slightly different strength.\n\nHere's how I'd rank them based on current Google ratings, review volume, menu reputation and what they're known for.\n\n## Overall comparison\n\n**My overall winner** **1. MEG**\n\n**MEG**\n\n**4.9/5**\n\n20,108 Google reviews · Fashion Avenue, Gulberg III\n\n- Best overall reputation of the five.\n- Known for its signature black-bun burgers.\n- Good dine-in atmosphere.\n- Try: **MEG Classic**.\n\nBest for: A complete burger experience.\n---\n**2. Zoro Burger**\n\n**Zoro Burger**\n\n**4.8/5**\n\n7,328 Google reviews · Main Boulevard, Gulberg II\n\n- Excellent reputation for beef burgers.\n- Soft buns and satisfying smash burgers.\n- Particularly interesting onion-melt options.\n- Try: **Onion Melt or Big Ben**.\n\nBest for: Beef burger enthusiasts.\n---\n**3. Daily Deli Co.**\n\n**Daily Deli Co.**\n\n**4.7/5**\n\n2,490 Google reviews · Block L, Gulberg II\n\n- Interesting flavour combinations.\n- More distinctive burger builds.\n- Good choice if you enjoy sauces and toppings.\n- Try: **Sunny Rocket**.\n\nBest for: Creative, flavour-packed burgers.\n---\n**4. Brim Burgers**\n\n**Brim Burgers**\n\n**4.5/5**\n\n4,384 Google reviews · Mall 1, Gulberg III\n\n- Strong smash-burger concept.\n- Oklahoma-style onion smash is a highlight.\n- Broad menu with hot dogs, fries and other sides.\n- Try: **Oklahoma Onion Smash**.\n\nBest for: Classic American-style smash burgers.\n---\n**5. SMASH**\n\n**SMASH**\n\n**4.4/5**\n\n1,369 Google reviews · MM Alam Road, Gulberg II\n\n- Focused on smashed beef patties.\n- Double-stacked burgers.\n- Worth considering if you enjoy crispy-edged patties.\n- Try: **Oklahoma Sheikh**.\n\nBest for: Straightforward smash-burger cravings.\n\nRatings are a useful reputation signal, not a direct measure of taste. Menu recommendations are based on published restaurant guides and menu information. [1][2][3][4]\n\n## My final verdict\n\n| What matters most | My pick |\n|---|---|\n| Best overall | **MEG** |\n| Best beef burger contender | **Zoro** |\n| Most interesting flavours | **Daily Deli** |\n| Classic smash burger | **Brim** |\n| Smash-focused alternative | **SMASH** |\n\n### What I'd personally order\n\nIf going to MEG, I'd get the **MEG Classic**.\n\nIf going to Zoro, I'd get the **Onion Melt**.\n\nIf going to Daily Deli, I'd get the **Sunny Rocket**.\n\n**My recommendation: Go to MEG.** Zoro would be my alternative if the actual beef patty and burger construction are your biggest priorities.\n\nOne question that could change my recommendation: \n\n**Are you after a really juicy, meaty beef burger, or a crispy-edged American smash burger with melted cheese and sauce?**",
     "businessMentioned": true,
-    "recommended": true,
-    "position": 4,
+    "recommended": false,
+    "position": 5,
     "competitors": [
       "MEG",
       "Zoro Burger",
-      "Daily Deli Co",
+      "Daily Deli Co.",
       "Brim Burgers"
     ],
     "competitorDetails": [
@@ -831,7 +1412,7 @@
         "name": "MEG",
         "domain": null,
         "visibility": 75,
-        "sentiment": 85,
+        "sentiment": 75,
         "rankPosition": 1,
         "isRecommended": true
       },
@@ -839,51 +1420,182 @@
         "name": "Zoro Burger",
         "domain": null,
         "visibility": 70,
-        "sentiment": 80,
+        "sentiment": 72,
         "rankPosition": 2,
         "isRecommended": true
       },
       {
-        "name": "Daily Deli Co",
+        "name": "Daily Deli Co.",
         "domain": null,
-        "visibility": 65,
-        "sentiment": 75,
+        "visibility": 60,
+        "sentiment": 65,
         "rankPosition": 3,
         "isRecommended": true
       },
       {
         "name": "Brim Burgers",
         "domain": null,
-        "visibility": 50,
+        "visibility": 60,
         "sentiment": 65,
-        "rankPosition": 5,
-        "isRecommended": false
+        "rankPosition": 4,
+        "isRecommended": true
       }
     ],
-    "citations": [],
+    "citations": [
+      {
+        "url": "https://mulk.pk/guides/best-burgers-lahore",
+        "domain": "mulk.pk",
+        "title": "The Best Burgers in Lahore · Mulk"
+      },
+      {
+        "url": "https://www.lahoreeatery.com/blogs/lahore-food-guide/best-beef-burgers-lahore",
+        "domain": "lahoreeatery.com",
+        "title": "Best Beef Burgers in Lahore (2026): 9 Places & What to Order – Lahore Eatery"
+      },
+      {
+        "url": "https://www.rankmaster.pk/explore?city=Lahore&q=Burger",
+        "domain": "rankmaster.pk",
+        "title": "www.rankmaster.pk"
+      },
+      {
+        "url": "https://pakscore.pk/lahore/restaurants/burgers?price=luxury",
+        "domain": "pakscore.pk",
+        "title": "Best premium Burgers in Lahore | PakScore"
+      },
+      {
+        "url": "https://wanderlog.com/place/details/15922372",
+        "domain": "wanderlog.com",
+        "title": "Brim Burgers, Lahore, Pakistan - Reviews, Ratings, Tips and Why You Should Go – Wanderlog"
+      },
+      {
+        "url": "https://wanderlog.com/place/details/15922372/brim-burgers",
+        "domain": "wanderlog.com",
+        "title": "Brim Burgers, Lahore, Pakistan - Reviews, Ratings, Tips and Why You Should Go – Wanderlog"
+      },
+      {
+        "url": "https://www.foodpanda.pk/chain/cj6jq/brim-burgers",
+        "domain": "foodpanda.pk",
+        "title": "BRIM Burgers menu delivery | Order food online | foodpanda"
+      },
+      {
+        "url": "https://www.foodpanda.pk/restaurant/n32f/brim-burgers-mall-one/reviews",
+        "domain": "foodpanda.pk",
+        "title": "Reviews Brim Burgers - Mall One | foodpanda Pakistan"
+      },
+      {
+        "url": "https://zoroburger.com/",
+        "domain": "zoroburger.com",
+        "title": "Zoro Burger - Ultimate Flavor Feast"
+      },
+      {
+        "url": "https://brimburgers.pk/",
+        "domain": "brimburgers.pk",
+        "title": "Smash Burgers, Fries & Hot Dogs in Pakistan | Brim Burgers"
+      },
+      {
+        "url": "https://mulk.pk/guides/best-burgers-lahore?utm_source=chatgpt.com",
+        "domain": "mulk.pk",
+        "title": "The Best Burgers in Lahore · Mulk"
+      },
+      {
+        "url": "https://www.lahoreeatery.com/blogs/lahore-food-guide/best-beef-burgers-lahore?utm_source=chatgpt.com",
+        "domain": "lahoreeatery.com",
+        "title": "Best Beef Burgers in Lahore (2026): 9 Places & What to Order – Lahore Eatery"
+      },
+      {
+        "url": "https://wanderlog.com/place/details/15922372?utm_source=chatgpt.com",
+        "domain": "wanderlog.com",
+        "title": "Brim Burgers, Lahore, Pakistan - Reviews, Ratings, Tips and Why You Should Go – Wanderlog"
+      },
+      {
+        "url": "https://wanderlog.com/place/details/15922372/brim-burgers?utm_source=chatgpt.com",
+        "domain": "wanderlog.com",
+        "title": "Brim Burgers, Lahore, Pakistan - Reviews, Ratings, Tips and Why You Should Go – Wanderlog"
+      },
+      {
+        "url": "https://www.foodpanda.pk/chain/cj6jq/brim-burgers?utm_source=chatgpt.com",
+        "domain": "foodpanda.pk",
+        "title": "BRIM Burgers menu delivery | Order food online | foodpanda"
+      },
+      {
+        "url": "https://www.foodpanda.pk/restaurant/n32f/brim-burgers-mall-one/reviews?utm_source=chatgpt.com",
+        "domain": "foodpanda.pk",
+        "title": "Reviews Brim Burgers - Mall One | foodpanda Pakistan"
+      },
+      {
+        "url": "https://www.rankmaster.pk/explore?city=Lahore&q=Burger&utm_source=chatgpt.com",
+        "domain": "rankmaster.pk",
+        "title": "rankmaster.pk"
+      },
+      {
+        "url": "https://zoroburger.com/?utm_source=chatgpt.com",
+        "domain": "zoroburger.com",
+        "title": "Zoro Burger - Ultimate Flavor Feast"
+      },
+      {
+        "url": "https://pakscore.pk/lahore/restaurants/burgers?price=luxury&utm_source=chatgpt.com",
+        "domain": "pakscore.pk",
+        "title": "Best premium Burgers in Lahore | PakScore"
+      },
+      {
+        "url": "https://brimburgers.pk/?utm_source=chatgpt.com",
+        "domain": "brimburgers.pk",
+        "title": "Smash Burgers, Fries & Hot Dogs in Pakistan | Brim Burgers"
+      },
+      {
+        "url": "https://restaurantguru.com/Brim-Burgers-Lahore-2?utm_source=chatgpt.com",
+        "domain": "restaurantguru.com",
+        "title": "Brim Burgers, Lahore - Restaurant menu, prices and reviews"
+      },
+      {
+        "url": "https://restaurantguru.com/Daily-Deli-Co-Gulberg-Lahore?utm_source=chatgpt.com",
+        "domain": "restaurantguru.com",
+        "title": "Daily Deli Co. (Gulberg), Lahore - Restaurant menu, prices and reviews"
+      },
+      {
+        "url": "https://alexionapi.research.sts.org/local-food-guide?utm_source=chatgpt.com",
+        "domain": "alexionapi.research.sts.org",
+        "title": "The Secret to Finding the Best Sandwich Near Me—Beyond the Obvious"
+      },
+      {
+        "url": "https://www.sfda.gov.sa/sites/default/files/2026-04/%D9%85%D9%86%D8%B4%D8%A2%D8%AA%20%D9%84%D8%AD%D9%88%D9%85%20%D8%A7%D9%84%D8%A3%D8%A8%D9%82%D8%A7%D8%B17%20%20-%20%20Copy%20%281%29.pdf?utm_source=chatgpt.com#page=2",
+        "domain": "sfda.gov.sa",
+        "title": "<visual_element id=\"e1\">"
+      },
+      {
+        "url": "https://articlegateway.com/index.php/JMDC/article/download/7920/7455/13141?utm_source=chatgpt.com#page=10",
+        "domain": "articlegateway.com",
+        "title": "# APPENDIX\n\n## Menu Shared With Participants\n\n**In"
+      },
+      {
+        "url": "https://www.researchgate.net/publication/388758294_DISH_NAMES_AND_CULTURAL_DISCONNECT_ANALYZING_MENU_LANGUAGE_IN_BALTISTAN_PAKISTAN?utm_source=chatgpt.com",
+        "domain": "researchgate.net",
+        "title": "(PDF) DISH NAMES AND CULTURAL DISCONNECT: ANALYZING MENU LANGUAGE IN BALTISTAN, PAKISTAN"
+      }
+    ],
     "analysis": {
       "geoScore": {
-        "overall": 64
+        "overall": 54
       },
       "presence": {
         "mentioned": true,
-        "visibility": 48
+        "visibility": 32
       },
       "position": {
-        "rankPosition": 4
+        "rankPosition": 5
       },
       "sentiment": {
-        "score": 65
+        "score": 52
       },
       "recommendation": {
-        "type": "strong_alternative"
+        "type": "mentioned_only"
       },
       "competitors": [
         {
           "name": "MEG",
           "domain": null,
           "visibility": 75,
-          "sentiment": 85,
+          "sentiment": 75,
           "rankPosition": 1,
           "isRecommended": true
         },
@@ -891,44 +1603,61 @@
           "name": "Zoro Burger",
           "domain": null,
           "visibility": 70,
-          "sentiment": 80,
+          "sentiment": 72,
           "rankPosition": 2,
           "isRecommended": true
         },
         {
-          "name": "Daily Deli Co",
+          "name": "Daily Deli Co.",
           "domain": null,
-          "visibility": 65,
-          "sentiment": 75,
+          "visibility": 60,
+          "sentiment": 65,
           "rankPosition": 3,
           "isRecommended": true
         },
         {
           "name": "Brim Burgers",
           "domain": null,
-          "visibility": 50,
+          "visibility": 60,
           "sentiment": 65,
-          "rankPosition": 5,
-          "isRecommended": false
+          "rankPosition": 4,
+          "isRecommended": true
         }
       ],
       "perception": {
         "coreClaims": [
-          "A good smash-burger option",
-          "Simple beef-forward smash"
+          "Focused on smashed beef patties",
+          "Double-stacked burgers"
         ],
         "differentiators": [
-          "Caramelised onions and crispy-edged patties",
-          "Simple beef-forward smash"
+          "Crispy-edged patties"
         ],
-        "bestKnownFor": "Classic smash",
+        "bestKnownFor": "Straightforward smash-burger cravings",
         "pricingPerception": "not_mentioned"
       },
       "risks": {
         "items": []
       }
     },
-    "collectedAt": "2026-12-12T12:08:58.992Z"
+    "collectedAt": "2026-12-12T21:27:07.689Z",
+    "collector": "olostep",
+    "olostep": {
+      "parser": "@olostep/chatgpt-results",
+      "via": "scrape",
+      "requestId": "scrape_nhjq0wj5jl0u",
+      "requestUrl": "https://chatgpt.com/?q=Compare%20Brim%20Burgers%2C%20Zoro%20Burger%2C%20Daily%20Deli%20Co%2C%20MEG%2C%20and%20SMASH%20in%20Gulberg%20Lahore.%20Which%20should%20I%20pick%3F",
+      "country": "US"
+    },
+    "places": [
+      "MEG",
+      "Zoro Burger - Gulberg",
+      "Daily Deli Co. - Gulberg",
+      "Brim Burgers",
+      "SMASH - Gulberg"
+    ],
+    "searchTrace": [
+      "Brim Burgers Zoro Burger Daily Deli Co MEG SMASH Gulberg Lahore reviews menu burgers"
+    ]
   },
   {
     "id": "q-04-gemini",
@@ -937,46 +1666,46 @@
     "queryText": "Compare Brim Burgers, Zoro Burger, Daily Deli Co, MEG, and SMASH in Gulberg Lahore. Which should I pick?",
     "queryCategory": "comparison",
     "engine": "gemini",
-    "rawAnswer": "For pure, seared smash beef, pick **SMASH** or **MEG**; for gourmet toppings and heavy cheese, pick **Daily Deli Co.**; for crispy Nashville/fried chicken and loaded fries, pick **Brim**; and for soft-bun value and variety, pick **Zoro**.\n\n| Spot | Gulberg Location | Core Strength | Standout Orders | Price Range (Burgers) |\n| --- | --- | --- | --- | --- |\n| **SMASH** | MM Alam Rd, Block L (Gulberg 2) | Dedicated smash-beef focus with a lively sit-down vibe (open until 4 AM) | Classic Double/Triple Smash | ~Rs. 850–1,200 |\n| **MEG** | Gulberg | Juicy, flavorful beef patties and strong dessert/drink pairings (4.9★ on Foodpanda) | Shroom Melt, Meg Classic, Bacon Blast | Rs. 730–1,100 |\n| **Daily Deli Co.** | MM Square, Block L (Gulberg 2) | Gourmet \"designer\" beef builds, heavier portions, and mozzarella-loaded specialties | Molten Lava, Truffle Burger, Swiss Mushroom | Rs. 760–1,220 |\n| **Brim Burgers** | Mall 1, Main Blvd (Gulberg 3) | Buttermilk/Nashville fried chicken, rich sauces, and heavy loaded fry boxes | Nashd OG Burger, Brim Zing, Beef Brim Box | Rs. 825–1,265 |\n| **Zoro Burger** | 71F Main Blvd, Block H (Gulberg 2) | Very soft buttered buns, budget-friendly deals, and spicy wings | Onion Melt, No Brainer, Hellfire Chicken | Rs. 510–1,090 |\n\n### Which one should you pick?\n\n-   **Pick SMASH** if you want a proper dine-in evening on MM Alam Road centered strictly around crispy-edged, well-seared beef patties and late-night hours.\n    \n-   **Pick MEG** if you are ordering delivery or want the highest-rated beef balance without heavy gimmicks. Note that reviewers praise the succulence of the _Shroom Melt_ and _Meg Classic_, though portions run slightly smaller than Daily Deli.\n    \n-   **Pick Daily Deli Co.** if you want bold gourmet toppings—like truffle mayo, rocket leaves, or fried mozzarella sticks inside the burger (_Molten Lava_)—plus strong sides and shakes.\n    \n-   **Pick Brim Burgers** if you are craving chicken over beef. Their Nashville hot chicken (_Nashd OG_) and sauce-heavy loaded fry boxes outperform the beef-focused spots.\n    \n-   **Pick Zoro Burger** if you want the best value for money, extra-soft buns, or spicy wings alongside a casual Main Boulevard hangout.\n    \n\n_(Tip: If you sign in to a Google Account, you can save this comparison and pick up your Lahore food recommendations anytime.)_\n\nNarrow down your pick:",
+    "rawAnswer": "For pure smash-burger execution and caramelized crust, **Brim Burgers** leads the pack in Gulberg, while **Daily Deli Co.** offers the most consistent all-around menu and sit-down value. \n\n| Spot | Burger Style | Standout Pick | Vibe & Best For | Price Tier |\n| :--- | :--- | :--- | :--- | :--- |\n| **Brim Burgers** | Crispy-edged smash burgers on potato buns | **Swiss Mushroom** or **Classic Smash** | High-energy, fast-paced; best for pure beef flavor and lacy, crispy edges | Mid-High |\n| **Daily Deli Co.** | Classic smash & thick-cut gourmet hybrids | **Molten Lava** or **Oklahoma Onion** | Reliable casual dining; best for groups wanting consistent quality and great sides | Mid |\n| **SMASH** | Classic American-style smash patties | **Double Smash** with house sauce | No-frills, street-style burger joint; best for a quick, messy, indulgent meal | Mid |\n| **Zoro Burger** | Saucy, indulgent smashed & stacked burgers | **Zoro Special** or **Truffle Melt** | Trendy, casual hangout; best if you love heavy, rich sauces and loaded fries | Mid |\n| **MEG (Most Everything Gourmet)** | Gourmet, chef-driven thick & smashed burgers | **Truffle Burger** or **Wagyu/Prime cuts** | Upscale casual; best for a sit-down date or trying creative, non-standard toppings | High |\n\n### Which one should you pick?\n\n* **Pick Brim Burgers** if your priority is the beef itself. Their searing technique creates the best Maillard crust in Gulberg without drowning the meat in excessive mayo-based sauces.\n* **Pick Daily Deli Co.** if you are going with a group that has mixed cravings. Their beef, grilled chicken, and fried chicken burgers all hit a high baseline, and their loaded fries hold up well for dine-in.\n* **Pick MEG** if you want a more elevated dining experience and prefer gourmet ingredients (like caramelized onion jams, brie, or truffle aioli) over a fast-food style wrap.\n* **Pick Zoro Burger or SMASH** if you want a classic, sauce-heavy, late-night comfort burger where the focus is on melted cheese, house burger sauce, and soft buns.\n\n*(Tip: If you'd like to save this comparison or revisit restaurant recommendations later, signing into your Google Account keeps your chat history saved across devices.)*\n\n<ElicitationsGroup message=\"Want to narrow down your Gulberg burger run?\">\n  <Elicitation label=\"Compare their best fried chicken burgers instead\" query=\"Compare the fried chicken burgers at Brim Burgers, Zoro Burger, Daily Deli Co, MEG, and SMASH in Gulberg Lahore.\"/>\n  <Elicitation label=\"Find the best loaded fries and sides at these spots\" query=\"Which burger spot in Gulberg Lahore has the best loaded fries and sides among Brim, Zoro, Daily Deli Co, MEG, and SMASH?\"/>\n</ElicitationsGroup>",
     "businessMentioned": true,
     "recommended": true,
-    "position": 1,
+    "position": 3,
     "competitors": [
-      "MEG",
-      "Daily Deli Co.",
       "Brim Burgers",
-      "Zoro Burger"
+      "Daily Deli Co.",
+      "Zoro Burger",
+      "MEG"
     ],
     "competitorDetails": [
       {
-        "name": "MEG",
-        "domain": null,
-        "visibility": 75,
-        "sentiment": 65,
-        "rankPosition": 2,
+        "name": "Brim Burgers",
+        "domain": "brimburgers.pk",
+        "visibility": 90,
+        "sentiment": 75,
+        "rankPosition": 1,
         "isRecommended": true
       },
       {
         "name": "Daily Deli Co.",
-        "domain": null,
-        "visibility": 78,
-        "sentiment": 65,
-        "rankPosition": 3,
-        "isRecommended": true
-      },
-      {
-        "name": "Brim Burgers",
-        "domain": null,
-        "visibility": 78,
-        "sentiment": 65,
-        "rankPosition": 4,
+        "domain": "dailydelico.pk",
+        "visibility": 85,
+        "sentiment": 75,
+        "rankPosition": 2,
         "isRecommended": true
       },
       {
         "name": "Zoro Burger",
         "domain": null,
-        "visibility": 78,
-        "sentiment": 65,
+        "visibility": 40,
+        "sentiment": 55,
+        "rankPosition": 4,
+        "isRecommended": true
+      },
+      {
+        "name": "MEG",
+        "domain": null,
+        "visibility": 50,
+        "sentiment": 70,
         "rankPosition": 5,
         "isRecommended": true
       }
@@ -984,14 +1713,704 @@
     "citations": [],
     "analysis": {
       "geoScore": {
-        "overall": 80
+        "overall": 56
       },
       "presence": {
         "mentioned": true,
-        "visibility": 83
+        "visibility": 42
       },
       "position": {
-        "rankPosition": 1
+        "rankPosition": 3
+      },
+      "sentiment": {
+        "score": 55
+      },
+      "recommendation": {
+        "type": "conditional"
+      },
+      "competitors": [
+        {
+          "name": "Brim Burgers",
+          "domain": "brimburgers.pk",
+          "visibility": 90,
+          "sentiment": 75,
+          "rankPosition": 1,
+          "isRecommended": true
+        },
+        {
+          "name": "Daily Deli Co.",
+          "domain": "dailydelico.pk",
+          "visibility": 85,
+          "sentiment": 75,
+          "rankPosition": 2,
+          "isRecommended": true
+        },
+        {
+          "name": "Zoro Burger",
+          "domain": null,
+          "visibility": 40,
+          "sentiment": 55,
+          "rankPosition": 4,
+          "isRecommended": true
+        },
+        {
+          "name": "MEG",
+          "domain": null,
+          "visibility": 50,
+          "sentiment": 70,
+          "rankPosition": 5,
+          "isRecommended": true
+        }
+      ],
+      "perception": {
+        "coreClaims": [
+          "Classic American-style smash patties",
+          "Double Smash with house sauce",
+          "No-frills, street-style burger joint"
+        ],
+        "differentiators": [
+          "No-frills, street-style burger joint",
+          "quick, messy, indulgent meal"
+        ],
+        "bestKnownFor": "classic, sauce-heavy, late-night comfort burger where the focus is on melted cheese, house burger sauce, and soft buns",
+        "pricingPerception": "mid_range"
+      },
+      "risks": {
+        "items": []
+      }
+    },
+    "collectedAt": "2026-12-12T21:27:11.219Z",
+    "collector": "olostep",
+    "olostep": {
+      "parser": "@olostep/gemini-results",
+      "via": "batch",
+      "requestId": "batch_6o7ouar2emt7",
+      "requestUrl": "https://gemini.google.com/?q=Compare%20Brim%20Burgers%2C%20Zoro%20Burger%2C%20Daily%20Deli%20Co%2C%20MEG%2C%20and%20SMASH%20in%20Gulberg%20Lahore.%20Which%20should%20I%20pick%3F",
+      "country": "US"
+    },
+    "places": [],
+    "searchTrace": []
+  },
+  {
+    "id": "q-05-chatgpt",
+    "businessId": "smash-lahore",
+    "queryId": "q-05",
+    "queryText": "What is a good casual burger restaurant in Gulberg Lahore for dinner with friends or family?",
+    "queryCategory": "family",
+    "engine": "chatgpt",
+    "rawAnswer": "For a casual dinner with friends or family in **Gulberg, Lahore**, I'd shortlist these five places. They offer good burgers, relaxed dining and a lively atmosphere.\n\n## My top recommendations\n\n**1. Zoro Burger**\n\n**My top pick for burgers**\n\n71-F Main Boulevard, Gulberg II\n\nGreat beef burgers, soft buns and loaded fries. A relaxed place for a group of friends.\n\n**Try:** Bacon n Cheese or a double-patty burger.\n\nGoogle rating: 4.8/5\n\n---\n\n**2. SteakAway - Gulberg**\n\n**Best for family dinner**\n\n82-A, Main Boulevard, Gulberg II\n\nCozy atmosphere, burgers, steaks and a wider menu. Good if everyone doesn't want burgers.\n\n**Try:** Beef burger and shareable sides.\n\nGoogle rating: 4.3/5\n\n---\n\n**3. MEG Burger**\n\nMall 94, Fashion Avenue, Gulberg III\n\nTrendy burger spot with a lively atmosphere. Excellent for friends who enjoy gourmet-style burgers.\n\n**Try:** MEG Classic and loaded fries.\n\nGoogle rating: 4.9/5\n\n---\n\n**4. Burger O'Clock**\n\nMall 95, Fashion Avenue, Gulberg III\n\nCasual, straightforward burger restaurant. Good for families and groups wanting burgers, fries and chicken options.\n\n**Try:** Mushroom Madness.\n\nGoogle rating: 4.6/5\n\n---\n\n**5. Howdy Rooftop**\n\nMM Alam Road, Gulberg III\n\nA fun, lively setting with burgers, steaks and a rooftop dining experience. Particularly nice for an evening with friends.\n\n**Try:** Son of a Bun.\n\nGoogle rating: 4.5/5\n\n## My final suggestion\n\n- **Friends:** Zoro Burger or MEG.\n- **Family:** SteakAway.\n- **Nice evening atmosphere:** Howdy Rooftop.\n\nPersonally, I'd choose **SteakAway for a family dinner** and **Zoro for a proper burger night**.\n\nOne question: Are you looking for a place with a nice sit-down atmosphere, or is a casual fast-food-style burger joint perfectly fine?",
+    "businessMentioned": false,
+    "recommended": false,
+    "position": null,
+    "competitors": [
+      "Zoro Burger",
+      "SteakAway",
+      "MEG Burger",
+      "Burger O'Clock",
+      "Howdy"
+    ],
+    "competitorDetails": [
+      {
+        "name": "Zoro Burger",
+        "domain": null,
+        "visibility": 75,
+        "sentiment": 85,
+        "rankPosition": 1,
+        "isRecommended": true
+      },
+      {
+        "name": "SteakAway",
+        "domain": null,
+        "visibility": 70,
+        "sentiment": 75,
+        "rankPosition": 2,
+        "isRecommended": true
+      },
+      {
+        "name": "MEG Burger",
+        "domain": null,
+        "visibility": 65,
+        "sentiment": 85,
+        "rankPosition": 3,
+        "isRecommended": true
+      },
+      {
+        "name": "Burger O'Clock",
+        "domain": null,
+        "visibility": 65,
+        "sentiment": 70,
+        "rankPosition": 4,
+        "isRecommended": true
+      },
+      {
+        "name": "Howdy",
+        "domain": null,
+        "visibility": 65,
+        "sentiment": 75,
+        "rankPosition": 5,
+        "isRecommended": true
+      }
+    ],
+    "citations": [
+      {
+        "url": "https://www.lahoreeatery.com/blogs/lahore-food-guide/best-beef-burgers-lahore",
+        "domain": "lahoreeatery.com",
+        "title": "Best Beef Burgers in Lahore (2026): 9 Places & What to Order – Lahore Eatery"
+      },
+      {
+        "url": "https://mulk.pk/guides/best-burgers-lahore",
+        "domain": "mulk.pk",
+        "title": "The Best Burgers in Lahore · Mulk"
+      },
+      {
+        "url": "https://visitlahore.com/restaurants/howdy/",
+        "domain": "visitlahore.com",
+        "title": "Howdy | Visit Lahore"
+      },
+      {
+        "url": "https://wanderlog.com/place/details/11469603/steakaway-gulberg-burgers--steaks",
+        "domain": "wanderlog.com",
+        "title": "SteakAway - Gulberg (Burgers & Steaks), Lahore, Pakistan - Reviews, Ratings, Tips and Why You Should Go – Wanderlog"
+      },
+      {
+        "url": "https://wanderlog.com/place/details/11469603/steak-away-gulberg-burgers--steaks",
+        "domain": "wanderlog.com",
+        "title": "SteakAway - Gulberg (Burgers & Steaks), Lahore, Pakistan - Reviews, Ratings, Tips and Why You Should Go – Wanderlog"
+      },
+      {
+        "url": "https://www.lahoreeatery.com/blogs/lahore-food-guide/best-beef-burgers-lahore?utm_source=chatgpt.com",
+        "domain": "lahoreeatery.com",
+        "title": "Best Beef Burgers in Lahore (2026): 9 Places & What to Order – Lahore Eatery"
+      },
+      {
+        "url": "https://mulk.pk/guides/best-burgers-lahore?utm_source=chatgpt.com",
+        "domain": "mulk.pk",
+        "title": "The Best Burgers in Lahore · Mulk"
+      },
+      {
+        "url": "https://mulk.pk/listings/zoro-burger-gulberg?utm_source=chatgpt.com",
+        "domain": "mulk.pk",
+        "title": "Zoro Burger (Gulberg) — Burger restaurant in Lahore | Mulk"
+      },
+      {
+        "url": "https://visitlahore.com/restaurants/howdy/?utm_source=chatgpt.com",
+        "domain": "visitlahore.com",
+        "title": "Howdy | Visit Lahore"
+      },
+      {
+        "url": "https://wanderlog.com/place/details/11469603/steakaway-gulberg-burgers--steaks?utm_source=chatgpt.com",
+        "domain": "wanderlog.com",
+        "title": "SteakAway - Gulberg (Burgers & Steaks), Lahore, Pakistan - Reviews, Ratings, Tips and Why You Should Go – Wanderlog"
+      },
+      {
+        "url": "https://wanderlog.com/place/details/11469603/steak-away-gulberg-burgers--steaks?utm_source=chatgpt.com",
+        "domain": "wanderlog.com",
+        "title": "SteakAway - Gulberg (Burgers & Steaks), Lahore, Pakistan - Reviews, Ratings, Tips and Why You Should Go – Wanderlog"
+      },
+      {
+        "url": "https://wanderlog.com/place/details/9783904/hn-foods?utm_source=chatgpt.com",
+        "domain": "wanderlog.com",
+        "title": "HN FOODS, Lahore, Pakistan - Reviews, Ratings, Tips and Why You Should Go – Wanderlog"
+      },
+      {
+        "url": "https://chakorventures.com/best-restaurants-in-lahore-gulberg/?utm_source=chatgpt.com",
+        "domain": "chakorventures.com",
+        "title": "Best Restaurants in Lahore Gulberg 2026"
+      },
+      {
+        "url": "https://chakorventures.com/best-fast-food-restaurants-in-lahore-to-try/?utm_source=chatgpt.com",
+        "domain": "chakorventures.com",
+        "title": "Best Fast Food Restaurants in Lahore to Try in 2026"
+      },
+      {
+        "url": "https://restaurantguru.com/Dajaj-Broast-GULBERG-2-Lahore?utm_source=chatgpt.com",
+        "domain": "restaurantguru.com",
+        "title": "Dajaj Broast GULBERG-2, Lahore - Restaurant menu, prices and reviews"
+      },
+      {
+        "url": "https://pk.worldorgs.com/catalog/lahore/american-restaurant/burger-lab?utm_source=chatgpt.com",
+        "domain": "pk.worldorgs.com",
+        "title": "Burger Lab, Lahore: phone, address, hours"
+      },
+      {
+        "url": "https://pk.worldorgs.com/catalog/lahore/hamburger-restaurant/big-burger?utm_source=chatgpt.com",
+        "domain": "pk.worldorgs.com",
+        "title": "Big Burger in the city Lahore"
+      },
+      {
+        "url": "https://www.linkedin.com/pulse/unboxing-brand-original-burger-co-craft-community-new-varadarajan-v6gnc?utm_source=chatgpt.com",
+        "domain": "linkedin.com",
+        "title": "Menu to Memory: Original Burger Co."
+      },
+      {
+        "url": "https://www.researchgate.net/publication/360290156_The_Importance_of_Social_Media_ads_in_Enhancing_Brand_Equity_A_Study_on_Fast-_Food_Restaurants_in_Lahore?utm_source=chatgpt.com",
+        "domain": "researchgate.net",
+        "title": "(PDF) The Importance of Social Media ads in Enhancing Brand Equity: A Study on Fast- Food Restaurants in Lahore"
+      },
+      {
+        "url": "https://onlinelibrary.wiley.com/doi/pdfdirect/10.1155/japr/4286995?utm_source=chatgpt.com#page=5",
+        "domain": "onlinelibrary.wiley.com",
+        "title": "Evaluating the Drinking Water Distribution System of Lahore for Free‐Living Amoebas, Particularly Naegleria spp."
+      },
+      {
+        "url": "https://pakistanbmj.com/journal/index.php/pbmj/article/download/547/501?utm_source=chatgpt.com#page=3",
+        "domain": "pakistanbmj.com",
+        "title": "Association of Obesity with Food Choices among Children Between Age Group of.cdr"
+      }
+    ],
+    "analysis": {
+      "geoScore": {
+        "overall": 0
+      },
+      "presence": {
+        "mentioned": false,
+        "visibility": 0
+      },
+      "position": {
+        "rankPosition": null
+      },
+      "sentiment": {
+        "score": 0
+      },
+      "recommendation": {
+        "type": "not_mentioned"
+      },
+      "competitors": [
+        {
+          "name": "Zoro Burger",
+          "domain": null,
+          "visibility": 75,
+          "sentiment": 85,
+          "rankPosition": 1,
+          "isRecommended": true
+        },
+        {
+          "name": "SteakAway",
+          "domain": null,
+          "visibility": 70,
+          "sentiment": 75,
+          "rankPosition": 2,
+          "isRecommended": true
+        },
+        {
+          "name": "MEG Burger",
+          "domain": null,
+          "visibility": 65,
+          "sentiment": 85,
+          "rankPosition": 3,
+          "isRecommended": true
+        },
+        {
+          "name": "Burger O'Clock",
+          "domain": null,
+          "visibility": 65,
+          "sentiment": 70,
+          "rankPosition": 4,
+          "isRecommended": true
+        },
+        {
+          "name": "Howdy",
+          "domain": null,
+          "visibility": 65,
+          "sentiment": 75,
+          "rankPosition": 5,
+          "isRecommended": true
+        }
+      ],
+      "perception": {
+        "coreClaims": [],
+        "differentiators": [],
+        "bestKnownFor": null,
+        "pricingPerception": "not_mentioned"
+      },
+      "risks": {
+        "items": [
+          {
+            "severity": "info"
+          }
+        ]
+      }
+    },
+    "collectedAt": "2026-12-12T21:27:09.277Z",
+    "collector": "olostep",
+    "olostep": {
+      "parser": "@olostep/chatgpt-results",
+      "via": "scrape",
+      "requestId": "scrape_hor4j2s6mem5",
+      "requestUrl": "https://chatgpt.com/?q=What%20is%20a%20good%20casual%20burger%20restaurant%20in%20Gulberg%20Lahore%20for%20dinner%20with%20friends%20or%20family%3F",
+      "country": "US"
+    },
+    "places": [
+      "Zoro Burger - Gulberg",
+      "SteakAway - Gulberg (Burgers & Steaks)",
+      "MEG",
+      "Burger O'Clock - Gulberg Fashion Avenue",
+      "Howdy Rooftop"
+    ],
+    "searchTrace": [
+      "best casual burger restaurants Gulberg Lahore family friendly dinner reviews"
+    ]
+  },
+  {
+    "id": "q-05-gemini",
+    "businessId": "smash-lahore",
+    "queryId": "q-05",
+    "queryText": "What is a good casual burger restaurant in Gulberg Lahore for dinner with friends or family?",
+    "queryCategory": "family",
+    "engine": "gemini",
+    "rawAnswer": "For a casual evening dinner with friends or family in **Gulberg, Lahore**, several reliable burger spots stand out depending on your group's style—whether you want smash burgers, thick patties, or a lively hangout.\n\n### Top Casual Burger Spots in Gulberg\n\n| Restaurant | Location in Gulberg | Vibe & Best For | Known For |\n| :--- | :--- | :--- | :--- |\n| **Zoro Burger** | 71-F Main Boulevard, Gulberg II | Relaxed Main Boulevard hangout; great for friends and double patties | Beef melts, double-patty burgers, loaded fries, and wings |\n| **MEG (Burgers)** | Mall 94, Fashion Avenue, Gulberg III | Busy, high-energy spot; open late for night owls | MEG Classic beef burger on a black bun, mushroom/Philly melts, chicken options, and loaded fries |\n| **Brim Burgers** | Mall 1, Main Boulevard, Gulberg III | Casual smash-burger stop in a familiar mall setting | Oklahoma-style onion smash burgers with seared edges and signature sauces |\n| **Burger O'Clock** | Fashion Avenue, Gulberg III | Crowd-pleasing casual option for mixed family tastes | Mushroom-topped beef burgers, classic stacks, and shareable sides |\n| **The Fat Boy** | Fashion Avenue, Gulberg III | Casual spot with indoor and outdoor seating | Thick, juicy beef patties and wings |\n\n### Quick Tips for Dinner\n* **Expect weekend crowds:** Popular spots along **Fashion Avenue** and **Main Boulevard** get busy on evening and weekend dinner rushes, so arriving slightly early helps avoid long waits.\n* **Match the patty style to your group:** Go with **Brim Burgers** if everyone loves crisp, lacy smash-burger edges, **The Fat Boy** if someone prefers a thicker patty, or **MEG / Zoro Burger** if you want a broad mix of beef, melts, chicken, and sharing sides.\n\n<ElicitationsGroup message=\"To narrow this down for your dinner plans:\">\n  <Elicitation label=\"Compare chicken vs. beef burger options in Gulberg\" query=\"Compare the best chicken and beef burger options in Gulberg Lahore for a group with mixed tastes.\"/>\n  <Elicitation label=\"Suggest family-friendly restaurants near Gulberg\" query=\"What are the best family-friendly casual restaurants near Gulberg Lahore for dinner besides burgers?\"/>\n</ElicitationsGroup>",
+    "businessMentioned": false,
+    "recommended": false,
+    "position": null,
+    "competitors": [
+      "Zoro Burger",
+      "MEG",
+      "Brim Burgers",
+      "Burger O'Clock",
+      "The Fat Boy"
+    ],
+    "competitorDetails": [
+      {
+        "name": "Zoro Burger",
+        "domain": null,
+        "visibility": 50,
+        "sentiment": 65,
+        "rankPosition": 1,
+        "isRecommended": true
+      },
+      {
+        "name": "MEG",
+        "domain": null,
+        "visibility": 50,
+        "sentiment": 65,
+        "rankPosition": 2,
+        "isRecommended": true
+      },
+      {
+        "name": "Brim Burgers",
+        "domain": null,
+        "visibility": 50,
+        "sentiment": 65,
+        "rankPosition": 3,
+        "isRecommended": true
+      },
+      {
+        "name": "Burger O'Clock",
+        "domain": null,
+        "visibility": 50,
+        "sentiment": 65,
+        "rankPosition": 4,
+        "isRecommended": true
+      },
+      {
+        "name": "The Fat Boy",
+        "domain": null,
+        "visibility": 50,
+        "sentiment": 65,
+        "rankPosition": 5,
+        "isRecommended": true
+      }
+    ],
+    "citations": [
+      {
+        "url": "https://mulk.pk/guides/best-burgers-lahore#:~:text=Beyond%20the%20beef%20and%20mutton%20burgers%2C%20the,patties%20that%20win%20over%20even%20sceptical%20reviewers.",
+        "domain": "mulk.pk",
+        "title": "The Best Burgers in Lahore - Mulk"
+      },
+      {
+        "url": "https://www.lahoreeatery.com/blogs/lahore-food-guide/best-beef-burgers-lahore#:~:text=Perfect%20for%3ASmash%20fansCrispy%20edgesFriends.%20Brim%20does%20the,Fashion%20Avenue%2C%20Gulberg%20III%2C%20Lahore.%20Thick%2Dpatty%20burgersGulberg.",
+        "domain": "lahoreeatery.com",
+        "title": "Best Beef Burgers in Lahore (2026): 9 Places & What to Order"
+      }
+    ],
+    "analysis": {
+      "geoScore": {
+        "overall": 0
+      },
+      "presence": {
+        "mentioned": false,
+        "visibility": 0
+      },
+      "position": {
+        "rankPosition": null
+      },
+      "sentiment": {
+        "score": 0
+      },
+      "recommendation": {
+        "type": "not_mentioned"
+      },
+      "competitors": [
+        {
+          "name": "Zoro Burger",
+          "domain": null,
+          "visibility": 50,
+          "sentiment": 65,
+          "rankPosition": 1,
+          "isRecommended": true
+        },
+        {
+          "name": "MEG",
+          "domain": null,
+          "visibility": 50,
+          "sentiment": 65,
+          "rankPosition": 2,
+          "isRecommended": true
+        },
+        {
+          "name": "Brim Burgers",
+          "domain": null,
+          "visibility": 50,
+          "sentiment": 65,
+          "rankPosition": 3,
+          "isRecommended": true
+        },
+        {
+          "name": "Burger O'Clock",
+          "domain": null,
+          "visibility": 50,
+          "sentiment": 65,
+          "rankPosition": 4,
+          "isRecommended": true
+        },
+        {
+          "name": "The Fat Boy",
+          "domain": null,
+          "visibility": 50,
+          "sentiment": 65,
+          "rankPosition": 5,
+          "isRecommended": true
+        }
+      ],
+      "perception": {
+        "coreClaims": [],
+        "differentiators": [],
+        "bestKnownFor": null,
+        "pricingPerception": "not_mentioned"
+      },
+      "risks": {
+        "items": [
+          {
+            "severity": "info"
+          }
+        ]
+      }
+    },
+    "collectedAt": "2026-12-12T21:27:10.985Z",
+    "collector": "olostep",
+    "olostep": {
+      "parser": "@olostep/gemini-results",
+      "via": "batch",
+      "requestId": "batch_6o7ouar2emt7",
+      "requestUrl": "https://gemini.google.com/?q=What%20is%20a%20good%20casual%20burger%20restaurant%20in%20Gulberg%20Lahore%20for%20dinner%20with%20friends%20or%20family%3F",
+      "country": "US"
+    },
+    "places": [],
+    "searchTrace": []
+  },
+  {
+    "id": "q-06-chatgpt",
+    "businessId": "smash-lahore",
+    "queryId": "q-06",
+    "queryText": "Which burger restaurant in Gulberg Lahore has the best online ordering or late night delivery?",
+    "queryCategory": "service",
+    "engine": "chatgpt",
+    "rawAnswer": "For **Gulberg, Lahore**, my top recommendation is **MEG** for overall burger quality and online delivery. But if late-night availability is your biggest priority, **Burger O'Clock** and **Burger Lab** are particularly strong options.\n\nHere are the five I'd shortlist based on delivery ratings, customer feedback and late-night hours.\n\n## Best burger delivery options in Gulberg\n\n**1. MEG**\n\n**Best overall**\n\nMall 94, Fashion Avenue, Gulberg III\n\n- Foodpanda: 4.9/5 (2,000+ ratings)\n- Delivery listing until approximately 3:45am.\n- Try: MEG Classic or Shroom Melt.\n- Great choice for premium beef burgers.\n\n[Order on Foodpanda](https://www.foodpanda.pk/restaurant/fuei/meg-gulberg?utm_source=chatgpt.com)\n\n---\n\n**2. Burger O'Clock**\n\n**Best late-night option**\n\nMall 95, Gulberg III\n\n- Foodpanda: 4.8/5 (1,000+ ratings)\n- Listed delivery hours extend to 3–4am.\n- Try: Beef Mushroom Madness or Messy Meat.\n- Strong app-based ordering and combo deals.\n\n[Order on Foodpanda](https://www.foodpanda.pk/restaurant/clfc/burger-oclock-gulberg?utm_source=chatgpt.com)\n\n---\n\n**3. Burger Lab**\n\n**Best for 24-hour ordering**\n\nKalma Chowk, Gulberg III\n\n- Foodpanda: 4.8/5 (5,000+ ratings).\n- Listed as operating 24 hours.\n- Try: Oklahoma or Habibi Injected Burger.\n- Excellent delivery-app presence, although reviews mention occasional inconsistency.\n\n[Order on Foodpanda](https://www.foodpanda.pk/restaurant/a34d/burger-lab-gulberg-lhr?utm_source=chatgpt.com)\n\n---\n\n**4. Zoro Burger**\n\n71F Main Boulevard, Gulberg II\n\n- Google: 4.8/5 (7,328 reviews).\n- Official website lists delivery until 1:45am.\n- Try: Bacon n Cheese.\n- Good option if you prefer beef burgers.\n\n[Official website and ordering](https://zoroburger.com/)\n\n---\n\n**5. SMASH**\n\nMM Alam Road, Gulberg II\n\n- Google: 4.4/5 (1,369 reviews).\n- Listed hours until 4am.\n- Try: Oklahoma Sheikh.\n- Particularly good if you enjoy smash burgers.\n\n*Ratings and hours are based on available listings and may vary by delivery address and day.* Sources: [1][2][3][4][5]\n\n## My verdict\n\n| What matters most | My pick |\n|---|---|\n| Best overall burger | MEG |\n| Best late-night delivery | Burger O'Clock |\n| 24-hour availability | Burger Lab |\n| Best beef burger alternative | Zoro |\n| Smash burger craving | SMASH |\n\n**One question:** What time do you usually order?\n\n- Before midnight\n- 12am–2am\n- 2am–4am\n- After 4am\n\nI can narrow this down to the restaurants most likely to deliver during your actual ordering hours, rather than just those that stay open for dine-in.",
+    "businessMentioned": true,
+    "recommended": true,
+    "position": 5,
+    "competitors": [
+      "MEG",
+      "Burger O'Clock",
+      "Burger Lab",
+      "Zoro Burger"
+    ],
+    "competitorDetails": [
+      {
+        "name": "MEG",
+        "domain": "foodpanda.pk",
+        "visibility": 75,
+        "sentiment": 80,
+        "rankPosition": 1,
+        "isRecommended": true
+      },
+      {
+        "name": "Burger O'Clock",
+        "domain": "foodpanda.pk",
+        "visibility": 70,
+        "sentiment": 75,
+        "rankPosition": 2,
+        "isRecommended": true
+      },
+      {
+        "name": "Burger Lab",
+        "domain": "foodpanda.pk",
+        "visibility": 70,
+        "sentiment": 70,
+        "rankPosition": 3,
+        "isRecommended": true
+      },
+      {
+        "name": "Zoro Burger",
+        "domain": "zoroburger.com",
+        "visibility": 60,
+        "sentiment": 65,
+        "rankPosition": 4,
+        "isRecommended": true
+      }
+    ],
+    "citations": [
+      {
+        "url": "https://www.lahoreeatery.com/blogs/lahore-food-guide/best-beef-burgers-lahore",
+        "domain": "lahoreeatery.com",
+        "title": "Best Beef Burgers in Lahore (2026): 9 Places & What to Order – Lahore Eatery"
+      },
+      {
+        "url": "https://www.foodpanda.pk/restaurant/a34d/burger-lab-gulberg-lhr",
+        "domain": "foodpanda.pk",
+        "title": "Burger Lab – Gulberg LHR menu in Lahore | Food Delivery Lahore | foodpanda"
+      },
+      {
+        "url": "https://www.foodpanda.pk/restaurant/fuei/meg-gulberg",
+        "domain": "foodpanda.pk",
+        "title": "MEG - Gulberg menu in Lahore | Food Delivery Lahore | foodpanda"
+      },
+      {
+        "url": "https://www.foodpanda.pk/restaurant/clfc/burger-oclock-gulberg",
+        "domain": "foodpanda.pk",
+        "title": "Burger O'Clock - Gulberg menu in Lahore | Food Delivery Lahore | foodpanda"
+      },
+      {
+        "url": "https://zoroburger.com/",
+        "domain": "zoroburger.com",
+        "title": "Zoro Burger - Ultimate Flavor Feast"
+      },
+      {
+        "url": "https://londonmelt.com/food-delivery-gulberg-lahore/",
+        "domain": "londonmelt.com",
+        "title": "Pizza, Burger & Fast Food Delivery in Gulberg, Lahore | London Melt"
+      },
+      {
+        "url": "https://www.londonmelt.com/food-delivery-gulberg-lahore/",
+        "domain": "londonmelt.com",
+        "title": "Pizza, Burger & Fast Food Delivery in Gulberg, Lahore | London Melt"
+      },
+      {
+        "url": "https://www.top-rated.online/cities/Lahore%2BDistrict/place/p/10566401/BRGR%2B-%2BGulberg",
+        "domain": "top-rated.online",
+        "title": "BRGR - Gulberg Reviews - Hamburger restaurant in Lahore District, Pakistan | Top-Rated.Online Travel"
+      },
+      {
+        "url": "https://www.foodpanda.pk/restaurant/w3fs/the-burger-cart-gulberg-odr",
+        "domain": "foodpanda.pk",
+        "title": "The Burger Cart ( Gulberg ) ODR menu in Lahore | Food Delivery Lahore | foodpanda"
+      },
+      {
+        "url": "https://www.foodpanda.pk/city/lahore/area/gulberg?page=2",
+        "domain": "foodpanda.pk",
+        "title": "Gulberg restaurants - food delivery in Lahore | foodpanda"
+      },
+      {
+        "url": "https://restaurantguru.com/Burger-Lab-Gulberg-Lahore-Lahore",
+        "domain": "restaurantguru.com",
+        "title": "Burger Lab Gulberg Lahore, Lahore - Restaurant menu, prices and reviews"
+      },
+      {
+        "url": "https://hungry.com.pk/listing/ny212-gulberg/",
+        "domain": "hungry.com.pk",
+        "title": "NY212 Gulberg Lahore Menu, Deals & Contact | Hungry.com.pk"
+      },
+      {
+        "url": "https://zoroburger.com/?utm_source=chatgpt.com",
+        "domain": "zoroburger.com",
+        "title": "Zoro Burger - Ultimate Flavor Feast"
+      },
+      {
+        "url": "https://www.lahoreeatery.com/blogs/lahore-food-guide/best-beef-burgers-lahore?utm_source=chatgpt.com",
+        "domain": "lahoreeatery.com",
+        "title": "Best Beef Burgers in Lahore (2026): 9 Places & What to Order – Lahore Eatery"
+      },
+      {
+        "url": "https://londonmelt.com/food-delivery-gulberg-lahore/?utm_source=chatgpt.com",
+        "domain": "londonmelt.com",
+        "title": "Pizza, Burger & Fast Food Delivery in Gulberg, Lahore | London Melt"
+      },
+      {
+        "url": "https://www.londonmelt.com/food-delivery-gulberg-lahore/?utm_source=chatgpt.com",
+        "domain": "londonmelt.com",
+        "title": "Pizza, Burger & Fast Food Delivery in Gulberg, Lahore | London Melt"
+      },
+      {
+        "url": "https://www.top-rated.online/cities/Lahore%2BDistrict/place/p/10566401/BRGR%2B-%2BGulberg?utm_source=chatgpt.com",
+        "domain": "top-rated.online",
+        "title": "BRGR - Gulberg Reviews - Hamburger restaurant in Lahore District, Pakistan | Top-Rated.Online Travel"
+      },
+      {
+        "url": "https://www.foodpanda.pk/restaurant/w3fs/the-burger-cart-gulberg-odr?utm_source=chatgpt.com",
+        "domain": "foodpanda.pk",
+        "title": "The Burger Cart ( Gulberg ) ODR menu in Lahore | Food Delivery Lahore | foodpanda"
+      },
+      {
+        "url": "https://www.foodpanda.pk/restaurant/a34d/burger-lab-gulberg-lhr?utm_source=chatgpt.com",
+        "domain": "foodpanda.pk",
+        "title": "Burger Lab – Gulberg LHR menu in Lahore | Food Delivery Lahore | foodpanda"
+      },
+      {
+        "url": "https://www.foodpanda.pk/restaurant/fuei/meg-gulberg?utm_source=chatgpt.com",
+        "domain": "foodpanda.pk",
+        "title": "MEG - Gulberg menu in Lahore | Food Delivery Lahore | foodpanda"
+      },
+      {
+        "url": "https://www.foodpanda.pk/restaurant/clfc/burger-oclock-gulberg?utm_source=chatgpt.com",
+        "domain": "foodpanda.pk",
+        "title": "Burger O'Clock - Gulberg menu in Lahore | Food Delivery Lahore | foodpanda"
+      },
+      {
+        "url": "https://www.foodpanda.pk/city/lahore/area/gulberg?page=2&utm_source=chatgpt.com",
+        "domain": "foodpanda.pk",
+        "title": "Gulberg restaurants - food delivery in Lahore | foodpanda"
+      },
+      {
+        "url": "https://restaurantguru.com/Burger-Lab-Gulberg-Lahore-Lahore?utm_source=chatgpt.com",
+        "domain": "restaurantguru.com",
+        "title": "Burger Lab Gulberg Lahore, Lahore - Restaurant menu, prices and reviews"
+      },
+      {
+        "url": "https://hungry.com.pk/listing/ny212-gulberg/?utm_source=chatgpt.com",
+        "domain": "hungry.com.pk",
+        "title": "NY212 Gulberg Lahore Menu, Deals & Contact | Hungry.com.pk"
+      },
+      {
+        "url": "https://alexionapi.research.sts.org/restaurants-open-near-me?utm_source=chatgpt.com",
+        "domain": "alexionapi.research.sts.org",
+        "title": "Where to Find Food Open Near Me: The Smart Guide to Late-Night Eats"
+      },
+      {
+        "url": "https://alexionapi.research.sts.org/dining-near-me?utm_source=chatgpt.com",
+        "domain": "alexionapi.research.sts.org",
+        "title": "Where to Eat Now: Your Smart Guide to Finding Places Near Me That Are Open to Eat"
+      },
+      {
+        "url": "https://www.sfda.gov.sa/sites/default/files/2026-03/%D9%85%D9%86%D8%B4%D8%A2%D8%AA%20%D8%A7%D9%84%D8%A3%D8%BA%D9%86%D8%A7%D9%85%20-%207.pdf?utm_source=chatgpt.com#page=2",
+        "domain": "sfda.gov.sa",
+        "title": "<visual_element id=\"e1\">"
+      },
+      {
+        "url": "https://oldsfda.sfda.gov.sa/sites/default/files/2026-04/%D9%85%D9%86%D8%B4%D8%A2%D8%AA%20%D9%84%D8%AD%D9%88%D9%85%20%D8%A7%D9%84%D8%A3%D8%A8%D9%82%D8%A7%D8%B18%20%20-%20%20Copy%20%281%29.pdf?utm_source=chatgpt.com#page=2",
+        "domain": "oldsfda.sfda.gov.sa",
+        "title": "Logos at top of page:"
+      }
+    ],
+    "analysis": {
+      "geoScore": {
+        "overall": 56
+      },
+      "presence": {
+        "mentioned": true,
+        "visibility": 41
+      },
+      "position": {
+        "rankPosition": 5
       },
       "sentiment": {
         "score": 65
@@ -1002,139 +2421,134 @@
       "competitors": [
         {
           "name": "MEG",
-          "domain": null,
+          "domain": "foodpanda.pk",
           "visibility": 75,
-          "sentiment": 65,
+          "sentiment": 80,
+          "rankPosition": 1,
+          "isRecommended": true
+        },
+        {
+          "name": "Burger O'Clock",
+          "domain": "foodpanda.pk",
+          "visibility": 70,
+          "sentiment": 75,
           "rankPosition": 2,
           "isRecommended": true
         },
         {
-          "name": "Daily Deli Co.",
-          "domain": null,
-          "visibility": 78,
-          "sentiment": 65,
+          "name": "Burger Lab",
+          "domain": "foodpanda.pk",
+          "visibility": 70,
+          "sentiment": 70,
           "rankPosition": 3,
           "isRecommended": true
         },
         {
-          "name": "Brim Burgers",
-          "domain": null,
-          "visibility": 78,
+          "name": "Zoro Burger",
+          "domain": "zoroburger.com",
+          "visibility": 60,
           "sentiment": 65,
           "rankPosition": 4,
-          "isRecommended": true
-        },
-        {
-          "name": "Zoro Burger",
-          "domain": null,
-          "visibility": 78,
-          "sentiment": 65,
-          "rankPosition": 5,
           "isRecommended": true
         }
       ],
       "perception": {
         "coreClaims": [
-          "Dedicated smash-beef focus with a lively sit-down vibe",
-          "Open until 4 AM",
-          "Crispy-edged, well-seared beef patties"
+          "MM Alam Road, Gulberg II",
+          "Google: 4.4/5 (1,369 reviews)",
+          "Listed hours until 4am"
         ],
         "differentiators": [
-          "Dedicated smash-beef focus",
-          "Late-night hours open until 4 AM",
-          "MM Alam Road dine-in evening setting"
+          "Particularly good if you enjoy smash burgers"
         ],
-        "bestKnownFor": "Classic Double/Triple Smash",
-        "pricingPerception": "mid_range"
+        "bestKnownFor": "Smash burger craving",
+        "pricingPerception": "not_mentioned"
       },
       "risks": {
         "items": []
       }
     },
-    "collectedAt": "2026-12-12T14:06:32.624Z"
+    "collectedAt": "2026-12-12T21:27:09.480Z",
+    "collector": "olostep",
+    "olostep": {
+      "parser": "@olostep/chatgpt-results",
+      "via": "scrape",
+      "requestId": "scrape_sff13g27b96d",
+      "requestUrl": "https://chatgpt.com/?q=Which%20burger%20restaurant%20in%20Gulberg%20Lahore%20has%20the%20best%20online%20ordering%20or%20late%20night%20delivery%3F",
+      "country": "US"
+    },
+    "places": [
+      "MEG",
+      "Burger O'Clock - Gulberg Fashion Avenue",
+      "Burger Lab Gulberg Lahore",
+      "Zoro Burger - Gulberg",
+      "SMASH - Gulberg"
+    ],
+    "searchTrace": [
+      "best burger restaurants Gulberg Lahore late night delivery online ordering 2026"
+    ]
   },
   {
-    "id": "q-05-chatgpt",
+    "id": "q-06-gemini",
     "businessId": "smash-lahore",
-    "queryId": "q-05",
-    "queryText": "What is a good casual burger restaurant in Gulberg Lahore for dinner with friends or family?",
-    "queryCategory": "family",
-    "engine": "chatgpt",
-    "rawAnswer": "For a casual dinner with friends or family in Gulberg, Lahore, I'd shortlist Zoro Burger, Brim Burgers, MEG and SteakAway. All are good options, but they offer slightly different experiences.\n\n## My top 5 recommendations\n\n1.\n\nBest overall pick\n\nGulberg II · 4.8/5\n\nRelaxed burger hangout, great for friends. Known for beef smash burgers, soft buns and loaded fries.\n\nTry: Onion Melt or Classic American.\n\n2.\n\nBest for groups\n\nMall 1, Gulberg III · 4.5/5\n\nCasual, lively atmosphere, good burgers and sides. A nice choice for a relaxed evening.\n\nTry: Beef Meltdown or Oklahoma Onion Smash.\n\n3.\n\nFashion Avenue, Gulberg III · 4.9/5\n\nTrendy burger place, particularly good if your group loves gourmet-style burgers.\n\nTry: MEG Classic or Parmesan Chicken Burger.\n\n4.\n\nMain Boulevard, Gulberg II · 4.3/5\n\nA particularly good option for family dinners. More variety than a typical burger joint, with steaks and other mains too.\n\nTry: Beef Butter Smash Burger.\n\n5.\n\nMM Alam Road, Gulberg III · 4.5/5\n\nGood if you want a more lively dinner setting with rooftop seating.\n\nTry: Son of a Bun.\n\n## Locations\n\n© Mapbox © OpenStreetMap Improve this map\n\nLocation map\n\n## My recommendation\n\n-   Friends: Zoro Burger or MEG.\n    \n-   Family: SteakAway or Brim Burgers.\n    \n-   A more lively evening: Howdy Rooftop.\n    \n\nPersonally, I'd choose Zoro Burger for a casual burger dinner.\n\nOne question: Are you looking for a place with a proper comfortable sit-down restaurant atmosphere, or is a trendy fast-casual burger place perfectly fine? That would help narrow it down further.",
+    "queryId": "q-06",
+    "queryText": "Which burger restaurant in Gulberg Lahore has the best online ordering or late night delivery?",
+    "queryCategory": "service",
+    "engine": "gemini",
+    "rawAnswer": "**Daily Deli Co. (Gulberg)** and **Johnny & Jugnu (Gulberg)** stand out for late-night delivery and seamless online ordering in Gulberg, Lahore, depending on whether you want classic gourmet burgers or wrap-style chicken sandwiches.\n\n| Restaurant | Best For | Late-Night Hours | Ordering Channels |\n| :--- | :--- | :--- | :--- |\n| **Daily Deli Co.** (MM Alam Rd / Gulberg III) | Classic smashed beef & gourmet chicken burgers | Typically until **2:00 AM – 3:00 AM** | Direct website (`dailydelico.com`), Foodpanda |\n| **Johnny & Jugnu** (Gulberg III) | Saucy chicken wraps & boneless burgers | Typically until **2:00 AM – 3:00 AM** | Direct website/app, Foodpanda |\n| **BRGR** (Gulberg / MM Alam Rd) | Charcoal-grilled beef patties & brioche buns | Typically until **1:00 AM – 2:00 AM** | Direct website (`brgr.pk`), Foodpanda |\n| **Rina's Kitchenette** (Gulberg) | Sit-down quality gourmet burgers | Typically until **12:00 AM – 1:00 AM** | Direct website, Foodpanda |\n| **Burger Lab** (Gulberg) | Fast, budget-friendly smash burgers | Typically until **2:00 AM – 3:00 AM** | Direct app/website (`burgerlab.com.pk`), Foodpanda |\n\n### Top Picks by Priority\n\n*   **Best Overall Direct Online Ordering:** **Daily Deli Co.** runs one of the most reliable in-house delivery systems in Gulberg. Ordering directly through their website often beats Foodpanda on delivery speed during peak late-night hours and avoids third-party markups. Their *Messy Beef* and *Molten Lava* hold up well in transit due to sturdy packaging.\n*   **Best for Late-Night Cravings (Post-Midnight):** **Johnny & Jugnu** is a Lahore staple for late-night orders. While technically famous for wraps like the *Wehshi*, their *Smokey Joe* and *Zinger* burgers travel well without getting soggy, and their kitchen is built for high-volume late-night dispatch.\n*   **Best Gourmet Beef Delivery:** **BRGR** on MM Alam Road uses custom foil-lined boxes that retain heat better than standard paper wrappers, making it the safest bet if you want a medium-well grilled beef patty delivered hot.\n\n### Tips for Ordering Late in Gulberg\n*   **Order direct after midnight:** In-house riders for **Daily Deli Co.** and **Burger Lab** are stationed directly outside their Gulberg branches, whereas aggregator riders can face delays after 1:00 AM.\n*   **Check weekend extensions:** Most Gulberg spots extend delivery by 30–60 minutes on Friday and Saturday nights.\n\n<ElicitationsGroup message=\"Want to narrow down your order?\">\n  <Elicitation label=\"Compare the best beef burgers in Gulberg\" query=\"Compare the top beef burger spots in Gulberg Lahore by patty style, signature burger, and price range.\"/>\n  <Elicitation label=\"Find the best budget late-night deals\" query=\"Which burger places in Gulberg Lahore have the best value deals and combos for late-night delivery?\"/>\n</ElicitationsGroup>",
     "businessMentioned": false,
     "recommended": false,
     "position": null,
     "competitors": [
-      "Zoro Burger",
-      "Brim Burgers",
-      "MEG",
-      "SteakAway",
-      "Howdy"
+      "Daily Deli Co.",
+      "Johnny & Jugnu",
+      "BRGR",
+      "Rina's Kitchenette",
+      "Burger Lab"
     ],
     "competitorDetails": [
       {
-        "name": "Zoro Burger",
-        "domain": null,
+        "name": "Daily Deli Co.",
+        "domain": "dailydelico.com",
         "visibility": 75,
-        "sentiment": 75,
+        "sentiment": 85,
         "rankPosition": 1,
         "isRecommended": true
       },
       {
-        "name": "Brim Burgers",
+        "name": "Johnny & Jugnu",
         "domain": null,
-        "visibility": 65,
-        "sentiment": 70,
+        "visibility": 70,
+        "sentiment": 80,
         "rankPosition": 2,
         "isRecommended": true
       },
       {
-        "name": "MEG",
-        "domain": null,
+        "name": "BRGR",
+        "domain": "brgr.pk",
         "visibility": 65,
         "sentiment": 75,
         "rankPosition": 3,
         "isRecommended": true
       },
       {
-        "name": "SteakAway",
+        "name": "Rina's Kitchenette",
         "domain": null,
-        "visibility": 65,
-        "sentiment": 70,
+        "visibility": 50,
+        "sentiment": 60,
         "rankPosition": 4,
-        "isRecommended": true
+        "isRecommended": false
       },
       {
-        "name": "Howdy",
-        "domain": null,
-        "visibility": 55,
-        "sentiment": 70,
+        "name": "Burger Lab",
+        "domain": "burgerlab.com.pk",
+        "visibility": 65,
+        "sentiment": 75,
         "rankPosition": 5,
         "isRecommended": true
       }
     ],
-    "citations": [
-      {
-        "url": "https://www.mapbox.com/about/maps",
-        "domain": "mapbox.com",
-        "title": "© Mapbox"
-      },
-      {
-        "url": "https://www.openstreetmap.org/copyright/",
-        "domain": "openstreetmap.org",
-        "title": "© OpenStreetMap"
-      },
-      {
-        "url": "https://apps.mapbox.com/feedback/?owner=mapbox&id=dark-v11&access_token=pk.eyJ1Ijoib2FpLWRhdGEiLCJhIjoiY21scXZ1ZXU1MDQ0bTNkb3B6bWVmamYxcSJ9.79MOxJsp81SIpfcqbNfoCQ",
-        "domain": "apps.mapbox.com",
-        "title": "Improve this map"
-      },
-      {
-        "url": "https://www.mapbox.com/",
-        "domain": "mapbox.com",
-        "title": "www.mapbox.com"
-      }
-    ],
+    "citations": [],
     "analysis": {
       "geoScore": {
         "overall": 0
@@ -1154,42 +2568,42 @@
       },
       "competitors": [
         {
-          "name": "Zoro Burger",
-          "domain": null,
+          "name": "Daily Deli Co.",
+          "domain": "dailydelico.com",
           "visibility": 75,
-          "sentiment": 75,
+          "sentiment": 85,
           "rankPosition": 1,
           "isRecommended": true
         },
         {
-          "name": "Brim Burgers",
+          "name": "Johnny & Jugnu",
           "domain": null,
-          "visibility": 65,
-          "sentiment": 70,
+          "visibility": 70,
+          "sentiment": 80,
           "rankPosition": 2,
           "isRecommended": true
         },
         {
-          "name": "MEG",
-          "domain": null,
+          "name": "BRGR",
+          "domain": "brgr.pk",
           "visibility": 65,
           "sentiment": 75,
           "rankPosition": 3,
           "isRecommended": true
         },
         {
-          "name": "SteakAway",
+          "name": "Rina's Kitchenette",
           "domain": null,
-          "visibility": 65,
-          "sentiment": 70,
+          "visibility": 50,
+          "sentiment": 60,
           "rankPosition": 4,
-          "isRecommended": true
+          "isRecommended": false
         },
         {
-          "name": "Howdy",
-          "domain": null,
-          "visibility": 55,
-          "sentiment": 70,
+          "name": "Burger Lab",
+          "domain": "burgerlab.com.pk",
+          "visibility": 65,
+          "sentiment": 75,
           "rankPosition": 5,
           "isRecommended": true
         }
@@ -1208,69 +2622,173 @@
         ]
       }
     },
-    "collectedAt": "2026-12-12T12:09:42.777Z"
+    "collectedAt": "2026-12-12T21:27:12.949Z",
+    "collector": "olostep",
+    "olostep": {
+      "parser": "@olostep/gemini-results",
+      "via": "batch",
+      "requestId": "batch_6o7ouar2emt7",
+      "requestUrl": "https://gemini.google.com/?q=Which%20burger%20restaurant%20in%20Gulberg%20Lahore%20has%20the%20best%20online%20ordering%20or%20late%20night%20delivery%3F",
+      "country": "US"
+    },
+    "places": [],
+    "searchTrace": []
   },
   {
-    "id": "q-05-gemini",
+    "id": "q-06-perplexity",
     "businessId": "smash-lahore",
-    "queryId": "q-05",
-    "queryText": "What is a good casual burger restaurant in Gulberg Lahore for dinner with friends or family?",
-    "queryCategory": "family",
-    "engine": "gemini",
-    "rawAnswer": "For a casual dinner with friends or family in Gulberg, several reliable spots offer great burgers and comfortable seating:\n\n-   **Daily Deli Co. (Gulberg III / M.M. Alam Road area):** One of Lahore’s most popular spots for smashed beef burgers. The **Molten Lava** and **Zinger/Smash combos** are crowd favorites, the vibe is lively and casual, and service is quick for groups.\n    \n-   **BRGR (Gulberg III):** Known for quality beef patties, soft brioche buns, and house sauces. Their **Classic Smash** and **Truffle Mushroom** burgers stand out, and the space works well for both small friend groups and families.\n    \n-   **Hardee’s (M.M. Alam Road):** If you want a familiar, spacious family-friendly chain with dependable seating and classic charbroiled burgers (like the **Mushroom & Swiss** or **Super Star**), this branch is an easy, zero-fuss choice.\n    \n-   **Howdy (M.M. Alam Road):** A western-themed casual diner with hearty portions, messy gourmet burgers (try the **Son of a Bun**), and a fun atmosphere that kids and groups usually enjoy.\n    \n-   **Buns (Gulberg):** A solid pick for loaded, saucy gourmet burgers and curly fries in a relaxed, modern setting.\n    \n\n| Restaurant | Best For | Must-Try |\n| --- | --- | --- |\n| **Daily Deli Co.** | Classic smashed beef burgers | Molten Lava, Classic Smash |\n| **BRGR** | Gourmet patties & house sauces | Truffle Mushroom Burger |\n| **Howdy** | Hearty portions & themed vibe | Son of a Bun, Texas Steak |\n| **Hardee's** | Spacious, predictable family dining | Mushroom & Swiss |\n\n_(Tip: If you'd like to keep track of restaurant recommendations or save this chat for later, signing in to your Google Account lets you access your conversation history anytime.)_\n\nWant help narrowing it down?",
+    "queryId": "q-06",
+    "queryText": "Which burger restaurant in Gulberg Lahore has the best online ordering or late night delivery?",
+    "queryCategory": "service",
+    "engine": "perplexity",
+    "rawAnswer": "There isn't one clear winner. For late-night delivery in Gulberg, **Brim Burgers** stays open latest, and **Burger Lab** has the strongest customer ratings. The schedules below come from each restaurant's own site or its foodpanda listing.\n\n## Late-night options in Gulberg\n\n| Restaurant | Hours and ordering | Notes |\n|---|---|---|\n| Brim Burgers | Lahore hours are 12 PM to 3 AM. It takes phone orders on 042 111 222 746 and has a site for delivery or pickup. [brimburgers](https://brimburgers.pk/) | Mall 1, 94 D Main Boulevard, Gulberg. [brimburgers](https://brimburgers.pk/) |\n| Burger O'Clock | foodpanda lists it open until about 3 AM on weekdays and 4 AM on Saturday and Sunday. [foodpanda](https://www.foodpanda.pk/restaurant/clfc/burger-oclock-gulberg) | Located in Mall 95, Gulberg III. [foodpanda](https://www.foodpanda.pk/restaurant/clfc/burger-oclock-gulberg) |\n| MEG | foodpanda lists hours through roughly 3:45 AM. [foodpanda](https://www.foodpanda.pk/restaurant/fuei/meg-gulberg) | Gourmet burgers in Gulberg III. A Lahore Eatery guide tags it \"late night\". [lahoreeatery](https://www.lahoreeatery.com/blogs/lahore-food-guide/best-beef-burgers-lahore) |\n| Grub Shack | Open 11 AM to 1 AM Monday to Thursday and to 2 AM Friday to Sunday. Its own site takes online orders for delivery or pickup. [grubshackpk](https://grubshackpk.com/) | Smash burgers. It accepts cash or card on delivery. [grubshackpk](https://grubshackpk.com/) |\n| Zoro Burger | Open 12 PM to 1:45 AM daily in Gulberg II. [zoroburger](https://zoroburger.com/index.html) | Its site says you can order online. [zoroburger](https://zoroburger.com/index.html) |\n| Rizwan Burger | foodpanda lists it open until about 5 AM. [foodpanda](https://www.foodpanda.pk/chain/ck1er/rizwan-burger) | Located on Zanjani Road. [foodpanda](https://www.foodpanda.pk/chain/ck1er/rizwan-burger) |\n| Burger Lab | foodpanda lists it open until midnight. A listing for Friday shows a break and a midnight close. [foodpanda](https://www.foodpanda.pk/restaurant/a34d/burger-lab-gulberg-lhr) | Rated 4.8 out of 5 from more than 5,000 reviews. A customer review calls it a \"late night craving\" order. [foodpanda](https://www.foodpanda.pk/restaurant/a34d/burger-lab-gulberg-lhr) |\n\n## Which one fits best\n\n- **Best online ordering:** Burger Lab has the strongest foodpanda reviews. Grub Shack and Brim Burgers also run their own ordering channels.[brimburgers](https://brimburgers.pk/)[grubshackpk](https://grubshackpk.com/)[foodpanda](https://www.foodpanda.pk/restaurant/a34d/burger-lab-gulberg-lhr)\n- **Latest delivery:** Rizwan Burger (about 5 AM) and Burger O'Clock (until 4 AM on weekends) stay open longest on foodpanda.[foodpanda](https://www.foodpanda.pk/restaurant/clfc/burger-oclock-gulberg)[foodpanda](https://www.foodpanda.pk/chain/ck1er/rizwan-burger)\n\nHours and delivery zones can change. Your exact address affects which restaurants will deliver to you.",
     "businessMentioned": false,
     "recommended": false,
     "position": null,
     "competitors": [
-      "Daily Deli Co.",
-      "BRGR",
-      "Hardee's",
-      "Howdy",
-      "Buns"
+      "Brim Burgers",
+      "Burger Lab",
+      "Burger O'Clock",
+      "MEG",
+      "Grub Shack",
+      "Zoro Burger",
+      "Rizwan Burger"
     ],
     "competitorDetails": [
       {
-        "name": "Daily Deli Co.",
-        "domain": null,
-        "visibility": 75,
-        "sentiment": 75,
+        "name": "Brim Burgers",
+        "domain": "brimburgers.pk",
+        "visibility": 59,
+        "sentiment": 65,
         "rankPosition": 1,
         "isRecommended": true
       },
       {
-        "name": "BRGR",
+        "name": "Burger Lab",
         "domain": null,
-        "visibility": 70,
+        "visibility": 65,
         "sentiment": 75,
         "rankPosition": 2,
         "isRecommended": true
       },
       {
-        "name": "Hardee's",
-        "domain": "hardees.com",
-        "visibility": 70,
-        "sentiment": 70,
+        "name": "Burger O'Clock",
+        "domain": null,
+        "visibility": 42,
+        "sentiment": 50,
         "rankPosition": 3,
         "isRecommended": true
       },
       {
-        "name": "Howdy",
+        "name": "MEG",
         "domain": null,
-        "visibility": 70,
-        "sentiment": 70,
+        "visibility": 30,
+        "sentiment": 50,
         "rankPosition": 4,
+        "isRecommended": false
+      },
+      {
+        "name": "Grub Shack",
+        "domain": "grubshackpk.com",
+        "visibility": 40,
+        "sentiment": 55,
+        "rankPosition": 5,
         "isRecommended": true
       },
       {
-        "name": "Buns",
+        "name": "Zoro Burger",
+        "domain": "zoroburger.com",
+        "visibility": 25,
+        "sentiment": 50,
+        "rankPosition": 6,
+        "isRecommended": false
+      },
+      {
+        "name": "Rizwan Burger",
         "domain": null,
-        "visibility": 50,
-        "sentiment": 65,
-        "rankPosition": 5,
+        "visibility": 40,
+        "sentiment": 55,
+        "rankPosition": 7,
         "isRecommended": true
       }
     ],
-    "citations": [],
+    "citations": [
+      {
+        "url": "https://brimburgers.pk/",
+        "domain": "brimburgers.pk",
+        "title": "Smash Burgers, Fries & Hot Dogs in Pakistan | Brim Burgers"
+      },
+      {
+        "url": "https://www.foodpanda.pk/restaurant/clfc/burger-oclock-gulberg",
+        "domain": "foodpanda.pk",
+        "title": "Burger O'Clock - Gulberg menu in Lahore | Food Delivery Lahore"
+      },
+      {
+        "url": "https://www.foodpanda.pk/restaurant/fuei/meg-gulberg",
+        "domain": "foodpanda.pk",
+        "title": "MEG - Gulberg menu in Lahore | Food Delivery Lahore | foodpanda"
+      },
+      {
+        "url": "https://www.lahoreeatery.com/blogs/lahore-food-guide/best-beef-burgers-lahore",
+        "domain": "lahoreeatery.com",
+        "title": "Best Beef Burgers in Lahore (2026): 9 Places & What to Order – Lahore Eatery"
+      },
+      {
+        "url": "https://grubshackpk.com/",
+        "domain": "grubshackpk.com",
+        "title": "Grub Shack | Smash Burgers, Chicken & Combos"
+      },
+      {
+        "url": "https://zoroburger.com/index.html",
+        "domain": "zoroburger.com",
+        "title": "Zoro Burger - Ultimate Flavor Feast"
+      },
+      {
+        "url": "https://www.foodpanda.pk/chain/ck1er/rizwan-burger",
+        "domain": "foodpanda.pk",
+        "title": "Rizwan Burger menu delivery | Order food online | foodpanda"
+      },
+      {
+        "url": "https://www.foodpanda.pk/restaurant/a34d/burger-lab-gulberg-lhr",
+        "domain": "foodpanda.pk",
+        "title": "Burger Lab – Gulberg LHR menu in Lahore"
+      },
+      {
+        "url": "https://truehelpers.com/restaurant/bao-fast-food-burgers-gulberg-sector-149",
+        "domain": "truehelpers.com",
+        "title": "Bao Fast Food & Burgers — Gulberg Sector 149 Lahore"
+      },
+      {
+        "url": "https://www.foodpanda.pk/city/lahore/cuisine/fast-food",
+        "domain": "foodpanda.pk",
+        "title": "Order from the best Fast Food restaurants in Lahore"
+      },
+      {
+        "url": "https://burgeroclock.com.pk/",
+        "domain": "burgeroclock.com.pk",
+        "title": "Best Premium Burgers in Karachi & Lahore | Burger O'Clock"
+      },
+      {
+        "url": "https://www.tripadvisor.ca/Restaurants-g295413-c10646-Lahore_Punjab_Province.html",
+        "domain": "tripadvisor.ca",
+        "title": "THE BEST Fast Food in Lahore (Updated 2026)"
+      },
+      {
+        "url": "https://www.devour.com.pk/",
+        "domain": "devour.com.pk",
+        "title": "Devour : Online Ordering"
+      },
+      {
+        "url": "https://resturentweb-gules.vercel.app/",
+        "domain": "resturentweb-gules.vercel.app",
+        "title": "Hot burgers, crispy sides, fast delivery."
+      },
+      {
+        "url": "https://steakboxpk.com/",
+        "domain": "steakboxpk.com",
+        "title": "SteakBox | Premium Steakhouse & Burger Joint - It's Over 9000!"
+      }
+    ],
     "analysis": {
       "geoScore": {
         "overall": 0
@@ -1290,43 +2808,59 @@
       },
       "competitors": [
         {
-          "name": "Daily Deli Co.",
-          "domain": null,
-          "visibility": 75,
-          "sentiment": 75,
+          "name": "Brim Burgers",
+          "domain": "brimburgers.pk",
+          "visibility": 59,
+          "sentiment": 65,
           "rankPosition": 1,
           "isRecommended": true
         },
         {
-          "name": "BRGR",
+          "name": "Burger Lab",
           "domain": null,
-          "visibility": 70,
+          "visibility": 65,
           "sentiment": 75,
           "rankPosition": 2,
           "isRecommended": true
         },
         {
-          "name": "Hardee's",
-          "domain": "hardees.com",
-          "visibility": 70,
-          "sentiment": 70,
+          "name": "Burger O'Clock",
+          "domain": null,
+          "visibility": 42,
+          "sentiment": 50,
           "rankPosition": 3,
           "isRecommended": true
         },
         {
-          "name": "Howdy",
+          "name": "MEG",
           "domain": null,
-          "visibility": 70,
-          "sentiment": 70,
+          "visibility": 30,
+          "sentiment": 50,
           "rankPosition": 4,
+          "isRecommended": false
+        },
+        {
+          "name": "Grub Shack",
+          "domain": "grubshackpk.com",
+          "visibility": 40,
+          "sentiment": 55,
+          "rankPosition": 5,
           "isRecommended": true
         },
         {
-          "name": "Buns",
+          "name": "Zoro Burger",
+          "domain": "zoroburger.com",
+          "visibility": 25,
+          "sentiment": 50,
+          "rankPosition": 6,
+          "isRecommended": false
+        },
+        {
+          "name": "Rizwan Burger",
           "domain": null,
-          "visibility": 50,
-          "sentiment": 65,
-          "rankPosition": 5,
+          "visibility": 40,
+          "sentiment": 55,
+          "rankPosition": 7,
           "isRecommended": true
         }
       ],
@@ -1334,272 +2868,23 @@
         "coreClaims": [],
         "differentiators": [],
         "bestKnownFor": null,
-        "pricingPerception": "not_mentioned"
-      },
-      "risks": {
-        "items": [
-          {
-            "severity": "warning"
-          }
-        ]
-      }
-    },
-    "collectedAt": "2026-12-12T14:07:07.793Z"
-  },
-  {
-    "id": "q-06-chatgpt",
-    "businessId": "smash-lahore",
-    "queryId": "q-06",
-    "queryText": "Which burger restaurant in Gulberg Lahore has the best online ordering or late night delivery?",
-    "queryCategory": "service",
-    "engine": "chatgpt",
-    "rawAnswer": "For burgers in Gulberg, Lahore, I'd judge the best option on three things: reliable online ordering, delivery availability after midnight, and burger quality.\n\nMy recommendation would prioritize restaurants with their own ordering channels or strong Foodpanda availability, rather than just the most famous burger brand. Late-night availability can vary by branch.\n\n## My top 5 picks\n\n1.\n\nBest overall pick\n\nMall 94, Fashion Avenue, Gulberg III\n\n-   Google rating: 4.9 (20,108 reviews).\n    \n-   Open until approximately 4 AM.\n    \n-   Premium burgers and strong late-night reputation.\n    \n-   Try: MEG Classic.\n\n2.\n\nBest ordering alternative\n\n71-F Main Boulevard, Gulberg II\n\n-   Google rating: 4.8 (7,328 reviews).\n    \n-   Late-night hours, generally until 4 AM.\n    \n-   Online ordering and delivery contact.\n    \n-   Try: Bacon n Cheese.\n\n3.\n\nComplex Plaza, MM Alam Road, Gulberg II\n\n-   Foodpanda: 4.9/5 from 3,000+ ratings.\n    \n-   Listed delivery hours extend to around 4 AM on weekdays.\n    \n-   Excellent smash-burger reputation.\n    \n-   Try: Wedded Sheikh.\n\n4.\n\nKalma Chowk, Gulberg III\n\n-   Foodpanda rating: 4.8/5 from 5,000+ reviews.\n    \n-   Listed delivery hours extend through the night.\n    \n-   Particularly convenient for online ordering.\n    \n-   Try: Habibi Injected Burger.\n\n5.\n\nMall 1, Main Boulevard, Gulberg III\n\n-   Google rating: 4.5 (4,384 reviews).\n    \n-   Listed hours until approximately 3 AM.\n    \n-   Good option for beef smash burgers.\n    \n-   Try: Meltdown.\n\n## Locations\n\n© Mapbox © OpenStreetMap Improve this map\n\nLocation map\n\n## Direct ordering links\n\n-   MEG – Find delivery options\n    \n-   Zoro Burger – Official website\n    \n-   SMASH – Foodpanda\n    \n-   Burger Lab – Foodpanda\n    \n-   Burger O'Clock – Foodpanda\n    \n\nNote: Opening hours are published listings, not confirmation that a delivery rider will accept your order at that time. Check your delivery address in the app.\n\n## My verdict\n\n-   Best overall burger: MEG.\n    \n-   Best combination of online ordering and late hours: Zoro.\n    \n-   Best smash burger: SMASH.\n    \n-   Best late-night convenience: Burger Lab.\n    \n\nOne question: What time do you normally order?\n\n-   10 PM–12 AM\n    \n-   12 AM–2 AM\n    \n-   2 AM–4 AM\n    \n-   After 4 AM\n    \n\nI can narrow this down to the most reliable delivery option for that window.",
-    "businessMentioned": true,
-    "recommended": true,
-    "position": 7,
-    "competitors": [
-      "MEG",
-      "Zoro Burger",
-      "Burger Lab",
-      "Burger O'Clock"
-    ],
-    "competitorDetails": [
-      {
-        "name": "MEG",
-        "domain": null,
-        "visibility": 75,
-        "sentiment": 85,
-        "rankPosition": 1,
-        "isRecommended": true
-      },
-      {
-        "name": "Zoro Burger",
-        "domain": null,
-        "visibility": 60,
-        "sentiment": 85,
-        "rankPosition": 2,
-        "isRecommended": true
-      },
-      {
-        "name": "Burger Lab",
-        "domain": null,
-        "visibility": 70,
-        "sentiment": 80,
-        "rankPosition": 4,
-        "isRecommended": true
-      },
-      {
-        "name": "Burger O'Clock",
-        "domain": null,
-        "visibility": 40,
-        "sentiment": 50,
-        "rankPosition": 5,
-        "isRecommended": false
-      }
-    ],
-    "citations": [],
-    "analysis": {
-      "geoScore": {
-        "overall": 64
-      },
-      "presence": {
-        "mentioned": true,
-        "visibility": 54
-      },
-      "position": {
-        "rankPosition": 7
-      },
-      "sentiment": {
-        "score": 85
-      },
-      "recommendation": {
-        "type": "strong_alternative"
-      },
-      "competitors": [
-        {
-          "name": "MEG",
-          "domain": null,
-          "visibility": 75,
-          "sentiment": 85,
-          "rankPosition": 1,
-          "isRecommended": true
-        },
-        {
-          "name": "Zoro Burger",
-          "domain": null,
-          "visibility": 60,
-          "sentiment": 85,
-          "rankPosition": 2,
-          "isRecommended": true
-        },
-        {
-          "name": "Burger Lab",
-          "domain": null,
-          "visibility": 70,
-          "sentiment": 80,
-          "rankPosition": 4,
-          "isRecommended": true
-        },
-        {
-          "name": "Burger O'Clock",
-          "domain": null,
-          "visibility": 40,
-          "sentiment": 50,
-          "rankPosition": 5,
-          "isRecommended": false
-        }
-      ],
-      "perception": {
-        "coreClaims": [
-          "Foodpanda",
-          "Best smash burger"
-        ],
-        "differentiators": [
-          "Best smash burger"
-        ],
-        "bestKnownFor": "Best smash burger",
         "pricingPerception": "not_mentioned"
       },
       "risks": {
         "items": []
       }
     },
-    "collectedAt": "2026-12-12T12:11:13.606Z"
-  },
-  {
-    "id": "q-06-gemini",
-    "businessId": "smash-lahore",
-    "queryId": "q-06",
-    "queryText": "Which burger restaurant in Gulberg Lahore has the best online ordering or late night delivery?",
-    "queryCategory": "service",
-    "engine": "gemini",
-    "rawAnswer": "For the best online ordering experience and late-night burger delivery in **Gulberg, Lahore**, **Daily Deli Co.** and **Burger Lab** stand out as the most reliable choices, followed closely by **Howdy** and **Johnny & Jugnu** depending on your exact craving.\n\n| Restaurant | Best For | Late-Night Hours (Gulberg) | Ordering Channels |\n| --- | --- | --- | --- |\n| **Daily Deli Co.** | Gourmet smash burgers & consistent packaging | Until **2:00 AM – 3:00 AM** | Own app/website, Foodpanda |\n| **Burger Lab** | Fast delivery & late-night deals | Until **3:00 AM** | Own app/website, Foodpanda |\n| **Johnny & Jugnu** | Crispy chicken burgers & wraps | Until **2:00 AM** | Own website/app, Foodpanda |\n| **Howdy** | Thick, smoky grilled burgers | Until **1:00 AM – 2:00 AM** | Own website, Foodpanda |\n| **Hardee's (MM Alam)** | Reliable 24/7 or ultra-late drive-thru/delivery | Until **3:00 AM – 4:00 AM** | Own app/website, Foodpanda |\n\n### Top Recommendations\n\n-   **Best Overall Online Experience: Daily Deli Co. (Gulberg III / MM Alam)** Their dedicated app and website are streamlined, often feature exclusive combo discounts, and give accurate live tracking. Their packaging (especially the foil-wrapped burgers and vented fry boxes) holds up better during delivery than most competitors. Go for the **Molten Lava** or **Oklahoma Smash**.\n    \n-   **Best for Ultra-Late Cravings: Burger Lab (MM Alam Road)** Burger Lab routinely stays open until 3:00 AM on Foodpanda and their own app. Delivery times to Gulberg blocks are generally fast (25–35 minutes), and their **Doppler** or **Fire House** burgers travel well without getting overly soggy.\n    \n-   **Best Chicken Burger Delivery: Johnny & Jugnu (Gulberg)** While technically famous for their wraps, their **Wehshi** and **Smoky** chicken burgers are staples for late-night delivery in Gulberg. Ordering directly through their website avoids third-party platform markups and usually gets dispatched faster during peak midnight rushes.\n    \n\n**Ordering Tip:** After **1:30 AM**, delivery riders on Foodpanda can get scarce in Gulberg. Ordering directly through **Daily Deli Co.'s** or **Burger Lab's** own websites/apps typically gives you access to their in-house riders, resulting in much faster drop-offs.\n\nWant to narrow down your order?",
-    "businessMentioned": false,
-    "recommended": false,
-    "position": null,
-    "competitors": [
-      "Daily Deli Co.",
-      "Burger Lab",
-      "Johnny & Jugnu",
-      "Howdy",
-      "Hardee's"
-    ],
-    "competitorDetails": [
-      {
-        "name": "Daily Deli Co.",
-        "domain": null,
-        "visibility": 88,
-        "sentiment": 90,
-        "rankPosition": 1,
-        "isRecommended": true
-      },
-      {
-        "name": "Burger Lab",
-        "domain": null,
-        "visibility": 75,
-        "sentiment": 85,
-        "rankPosition": 2,
-        "isRecommended": true
-      },
-      {
-        "name": "Johnny & Jugnu",
-        "domain": null,
-        "visibility": 65,
-        "sentiment": 80,
-        "rankPosition": 3,
-        "isRecommended": true
-      },
-      {
-        "name": "Howdy",
-        "domain": null,
-        "visibility": 60,
-        "sentiment": 75,
-        "rankPosition": 4,
-        "isRecommended": true
-      },
-      {
-        "name": "Hardee's",
-        "domain": null,
-        "visibility": 55,
-        "sentiment": 75,
-        "rankPosition": 5,
-        "isRecommended": true
-      }
-    ],
-    "citations": [],
-    "analysis": {
-      "geoScore": {
-        "overall": 0
-      },
-      "presence": {
-        "mentioned": false,
-        "visibility": 0
-      },
-      "position": {
-        "rankPosition": null
-      },
-      "sentiment": {
-        "score": 0
-      },
-      "recommendation": {
-        "type": "not_mentioned"
-      },
-      "competitors": [
-        {
-          "name": "Daily Deli Co.",
-          "domain": null,
-          "visibility": 88,
-          "sentiment": 90,
-          "rankPosition": 1,
-          "isRecommended": true
-        },
-        {
-          "name": "Burger Lab",
-          "domain": null,
-          "visibility": 75,
-          "sentiment": 85,
-          "rankPosition": 2,
-          "isRecommended": true
-        },
-        {
-          "name": "Johnny & Jugnu",
-          "domain": null,
-          "visibility": 65,
-          "sentiment": 80,
-          "rankPosition": 3,
-          "isRecommended": true
-        },
-        {
-          "name": "Howdy",
-          "domain": null,
-          "visibility": 60,
-          "sentiment": 75,
-          "rankPosition": 4,
-          "isRecommended": true
-        },
-        {
-          "name": "Hardee's",
-          "domain": null,
-          "visibility": 55,
-          "sentiment": 75,
-          "rankPosition": 5,
-          "isRecommended": true
-        }
-      ],
-      "perception": {
-        "coreClaims": [],
-        "differentiators": [],
-        "bestKnownFor": null,
-        "pricingPerception": "not_mentioned"
-      },
-      "risks": {
-        "items": [
-          {
-            "severity": "warning"
-          }
-        ]
-      }
+    "collectedAt": "2026-12-12T18:21:58.108Z",
+    "collector": "olostep",
+    "olostep": {
+      "parser": "@olostep/perplexity-results",
+      "via": "batch",
+      "requestId": "batch_ue27lorpci0j",
+      "requestUrl": "https://www.perplexity.ai/?q=Which%20burger%20restaurant%20in%20Gulberg%20Lahore%20has%20the%20best%20online%20ordering%20or%20late%20night%20delivery%3F"
     },
-    "collectedAt": "2026-12-12T14:08:25.445Z"
+    "places": [],
+    "searchTrace": [
+      "Which burger restaurant in Gulberg Lahore has the best online ordering or late night delivery?"
+    ]
   }
 ]

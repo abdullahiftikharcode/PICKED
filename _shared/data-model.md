@@ -12,6 +12,7 @@ Business {
   category: string
   city: string
   neighborhood?: string
+  countryCode?: string // ISO 3166-1 alpha-2; Olostep asks the AI apps from this country (default US)
   description?: string
   competitors: string[]
 }
@@ -85,6 +86,36 @@ Action {
   reason: string
   evidence: Evidence[]
   expectedImpact: string
+}
+
+// Stage 03 olostep-cache.json → bundle.olostep.platformComparisons
+PlatformComparison {
+  domain: string            // a site AI cites, e.g. foodpanda.pk
+  aiCitations: number       // links AI answers gave to pages on it
+  aiAnswers: number         // distinct AI answers that used it as a source
+  business: ListingSide     // the business's own listing there (Olostep /scrapes)
+  competitor: ListingSide   // the top rival's listing on the same site
+  collectedAt: string
+}
+
+ListingSide {
+  name: string; url?: string; id?: string // id = Olostep scrape id
+  rating: number | null
+  reviews: number | null
+  reviewsSource?: "platform" | "Google" | "page" // "Google" = Google reviews quoted on that page
+  pricesVisible: number     // menu items with a price (services/menu_parse.py; deals and "similar restaurants" excluded)
+  priceRange: [number, number] | null
+}
+
+// Stage 05 fix-kit.json → bundle.fixKit (services/build_fix_kit.py)
+FixKit {
+  source: { url: string; domain: string; rating: number | null; reviews: number | null; scrapeId?: string }
+  ownSite: { url: string; pagesMapped: number; productPages: number; productPagesChecked: number;
+             productPagesWithPrices: number; itemsLinkedToProductPages: number; checks: object[] }
+  menu: { section: string; items: { name: string; description?: string; price: number | null; url?: string }[] }[]
+  files: { id: "jsonld" | "llms" | "menu-html"; filename: string; title: string; description: string;
+           language: string; content: string; whereToPut: string }[]
+  notes: string[]
 }
 ```
 

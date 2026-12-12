@@ -1,7 +1,7 @@
 "use client";
 
 import { Button, Card } from "@picked/ui";
-import { ArrowRight, Compass, Globe2, Route, SearchCheck, Sparkles } from "lucide-react";
+import { Compass, Globe2, Route, SearchCheck, Sparkles } from "lucide-react";
 import Link from "next/link";
 
 export type EmptyResearchKind =
@@ -55,7 +55,7 @@ export function EmptyResearchState({
 	title,
 	description,
 	ctaHref = "/monitoring",
-	ctaLabel = "Configure & Run Audit",
+	ctaLabel = "Set up and run an audit",
 }: {
 	kind: EmptyResearchKind;
 	businessName?: string;
@@ -110,7 +110,6 @@ export function EmptyResearchState({
 					<Button asChild size="sm">
 						<Link href={ctaHref}>
 							{ctaLabel}
-							<ArrowRight className="ml-1.5 h-3.5 w-3.5" />
 						</Link>
 					</Button>
 				</div>

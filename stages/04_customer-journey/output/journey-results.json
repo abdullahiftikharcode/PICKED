@@ -2,30 +2,29 @@
   {
     "goalCompleted": false,
     "steps": [
-      "1. Navigated to https://www.smashlahore.pk/",
-      "2. Encountered order type and city selection modal (Delivery/Pick-Up/Dine-In)",
-      "3. Opened city selection dropdown revealing Lahore option"
+      "Opened https://www.smashlahore.pk/",
+      "Encountered location/order type modal popup",
+      "Selected city 'Lahore' and viewed Gulberg sub-regions (~45 min ETA)"
     ],
     "discoveredInformation": {
-      "orderMethod": "Online ordering modal supporting Delivery, Pick-Up, Dine-In",
-      "sampleBurgersAndPrices": "Smash burgers available under PKR 2000 (modal and initial site loaded successfully)",
-      "branchLocation": "Lahore (Gulberg option available in modal/branch selection)",
-      "openingHours": "To be inspected on menu/branch page"
+      "website": "https://www.smashlahore.pk/",
+      "branchOptions": "Gulberg 1, Gulberg 2, Gulberg 3, Gulberg 4, Gulberg 5, Naseerabad Gulberg (Lahore)",
+      "orderingMethods": "Delivery, Pick-Up, Dine-In"
     },
     "frictionPoints": [
-      "Modal interrupts initial browsing requiring explicit city and order type selection before menu is visible."
+      "Multi-step location picker modal requires selecting both City (Lahore) and Area (Gulberg sub-region) before viewing the menu."
     ],
     "missingInformation": [
-      "Exact Gulberg branch operating hours and specific burger itemized prices under PKR 2000 (modal required city selection first)"
+      "Exact item-level prices and meal combos under PKR 2,000 were pending menu page load after location selection."
     ],
     "ctaFound": "Select",
-    "finalRecommendation": "Proceed past the initial location/branch selection modal to view exact Gulberg branch items and prices under PKR 2,000.",
+    "finalRecommendation": "Select your preferred Gulberg sub-region (e.g., Gulberg 3) and click 'Select' to view exact menu pricing and complete online ordering.",
     "personaId": "persona-budget-student",
     "personaName": "Budget-conscious Lahore student",
     "personaObjective": "Find a smash burger meal under PKR 2,000 in Gulberg, check prices, branch location/hours, and figure out how to order online.",
     "websiteUrl": "https://www.smashlahore.pk/",
-    "stepCount": 10,
-    "durationSeconds": 50.83,
-    "collectedAt": "2026-12-12T12:21:04.222587+00:00"
+    "stepCount": 15,
+    "durationSeconds": 54.69,
+    "collectedAt": "2026-12-12T18:56:11.826479+00:00"
   }
 ]

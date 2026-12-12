@@ -1,17 +1,9 @@
-import { ProvidersScreen } from "@/components/providers-screen";
 import { env } from "@/env";
 import { resolveAppMode } from "@picked/types";
 import { redirect } from "next/navigation";
 
+// In local mode, PICKED signs in to the AI apps from Setup & monitoring ("AI assistants").
+// The old provider screen needs the database and a query provider, which local mode does not run.
 export default function LocalProvidersPage() {
-	if (resolveAppMode(env.NEXT_PUBLIC_PICKED_APP_MODE) !== "local") {
-		redirect("/providers");
-	}
-
-	return (
-		<ProvidersScreen
-			title="Provider Access"
-			description="Sign in to any provider below on this machine. Close each provider window after the login finishes. Saved sessions stay local until you choose to upload them."
-		/>
-	);
+	redirect(resolveAppMode(env.NEXT_PUBLIC_PICKED_APP_MODE) === "local" ? "/monitoring" : "/providers");
 }

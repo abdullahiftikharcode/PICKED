@@ -33,42 +33,76 @@ def normalize_chat_id(phone: str) -> str:
     return f"{digits}@c.us"
 
 
-def build_alert_text(bundle: dict[str, Any]) -> str:
+ENGINE_LABELS = {"chatgpt": "ChatGPT", "perplexity": "Perplexity", "gemini": "Gemini"}
+
+
+def build_alert_text(bundle: dict[str, Any], language: str = "en") -> str:
+    """WhatsApp alert text. Keep in step with buildAlertPreview in app/apps/web/src/app/api/picked/waha/route.ts.
+
+    language "ur" is Roman Urdu, the way most Lahore owners text.
+    """
     biz = bundle["business"]
     ov = bundle["overview"]
     top_comp = ov.get("topCompetitor")
     actions = bundle.get("actions", [])
     top_action = actions[0] if actions else None
-    journey = (bundle.get("customerJourneys") or [None])[0]
+    # Sites AI used in the most answers (a link count would favour one long answer).
+    cited = sorted(
+        bundle.get("olostep", {}).get("aiCitedDomains") or [],
+        key=lambda d: (d.get("answers") or 0, d.get("citations") or 0),
+        reverse=True,
+    )
+    cited_sites = [d["domain"] for d in cited[:3]]
+    engine_names = [ENGINE_LABELS.get(e, e) for e in ov.get("enginesTested") or []]
+    joiner = " aur " if language == "ur" else " and "
+    engines = (", ".join(engine_names[:-1]) + joiner + engine_names[-1]) if len(engine_names) > 1 else "".join(engine_names)
+    questions = ov.get("questionsCount") or len(bundle.get("queries", []))
+    place = biz.get("neighborhood") or biz["city"]
+
+    rival_picks = (top_comp or {}).get("recommendedCount") or (top_comp or {}).get("beatTargetCount")
+    picked = f"{ov['recommendedCount']} of {ov['totalQueries']}"
+
+    if language == "ur":
+        lines = [
+            f"*PICKED AI report: {biz['name']}* ({place})",
+            "",
+            f"Humne {engines or 'AI apps'} se wohi {questions} sawal pooche jo aap ke customers poochte hain.",
+            "",
+            f"• AI ne {ov['totalQueries']} jawabon mein se {ov['recommendedCount']} mein {biz['name']} ko chuna.",
+        ]
+        if top_comp and rival_picks:
+            lines.append(f"• {top_comp['name']} ko {rival_picks} mein chuna.")
+        if cited_sites:
+            lines.append(f"• AI ne sab se zyada yeh sites parhi: {', '.join(cited_sites)}")
+        if top_action:
+            lines.append(f"• Sab se pehle yeh karein: {top_action['title']}")
+        lines += ["", "PICKED kholein aur \"What to fix\" mein tayyar files dekhein."]
+        return "\n".join(lines)
 
     lines = [
-        f"*PICKED AI Visibility Alert — {biz['name']}* ({biz.get('neighborhood') or biz['city']})",
+        f"*PICKED AI report: {biz['name']}* ({place})",
         "",
-        f"• *AI Pick Rate:* {ov['aiVisibilityPct']}% ({ov['recommendedCount']}/{ov['totalQueries']} customer searches)",
+        f"We asked {engines or 'AI apps'} the {questions} questions your customers ask.",
+        "",
+        f"• AI picked {biz['name']} in {picked} answers.",
     ]
-    if ov.get("averagePosition"):
-        lines.append(f"• *Avg Position:* #{ov['averagePosition']}")
-    if top_comp:
-        lines.append(
-            f"• *Top Competitor:* {top_comp['name']} (appeared {top_comp['appearances']}/{ov['totalQueries']}×, beat {biz['name']} {top_comp['beatTargetCount']}×)"
-        )
-    if journey and journey.get("frictionPoints"):
-        lines.append(f"• *Website Friction:* {journey['frictionPoints'][0]}")
+    if top_comp and rival_picks:
+        lines.append(f"• {top_comp['name']} was picked in {rival_picks}.")
+    if cited_sites:
+        lines.append(f"• AI read these sites most: {', '.join(cited_sites)}")
     if top_action:
-        lines.append(f"• *#1 Priority Fix:* {top_action['title']}")
-
-    lines.append("")
-    lines.append("_Open PICKED -> Why You Lost to inspect verified web sources._")
+        lines.append(f"• Fix this first: {top_action['title']}")
+    lines += ["", "Open PICKED and go to \"What to fix\" for the ready files."]
     return "\n".join(lines)
 
 
-def send_waha_alert(recipient_phone: str, session: str = "default") -> dict[str, Any]:
+def send_waha_alert(recipient_phone: str, session: str = "default", language: str = "en") -> dict[str, Any]:
     waha_url = os.environ.get("WAHA_URL", "http://localhost:3001").rstrip("/")
     waha_key = os.environ.get("WAHA_API_KEY", "").strip()
 
     bundle = json.loads((STAGE_05_OUT / "demo-bundle.json").read_text(encoding="utf-8"))
     chat_id = normalize_chat_id(recipient_phone)
-    text = build_alert_text(bundle)
+    text = build_alert_text(bundle, language)
 
     payload = {
         "session": session,
@@ -124,8 +158,10 @@ def send_waha_alert(recipient_phone: str, session: str = "default") -> dict[str,
 
 
 if __name__ == "__main__":
-    if len(sys.argv) < 2:
-        print("Usage: python services/send_whatsapp_alert.py <phone_digits>", file=sys.stderr)
+    args = [a for a in sys.argv[1:] if not a.startswith("--")]
+    lang = "ur" if "--lang=ur" in sys.argv else "en"
+    if not args:
+        print("Usage: python services/send_whatsapp_alert.py <phone_digits> [--lang=ur]", file=sys.stderr)
         raise SystemExit(1)
-    res = send_waha_alert(sys.argv[1])
+    res = send_waha_alert(args[0], language=lang)
     print("Stage 06 complete ->", json.dumps(res))

@@ -7,9 +7,8 @@
 		"noEmit": false,
 		"isolatedModules": true,
 		"composite": true,
-		"baseUrl": "../../",
 		"paths": {
-			"@picked/utils": ["packages/utils/src/index.ts", "packages/utils/dist/index.d.ts"]
+			"@picked/utils": ["../../packages/utils/src/index.ts", "../../packages/utils/dist/index.d.ts"]
 		},
 
 		/* Output */

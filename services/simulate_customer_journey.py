@@ -17,6 +17,7 @@ from typing import Any
 
 from browser_use import Agent, Browser, ChatGoogle
 from dotenv import load_dotenv
+from llm_fallback import DEFAULT_MODEL, ModelUnavailable, model_chain, with_model_fallback_async
 from pydantic import BaseModel, Field
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
@@ -28,14 +29,14 @@ STAGE_04_OUT = REPO_ROOT / "stages" / "04_customer-journey" / "output"
 
 class JourneyOutputModel(BaseModel):
     goalCompleted: bool = Field(
-        description="True if menu, prices under PKR 2000, Gulberg location/hours, and clear order path were all found smoothly."
+        description="True if everything the persona's objective needs (menu, prices within budget, location/hours, a clear order path) was found smoothly."
     )
     steps: list[str] = Field(
         description="Chronological short checklist of observed navigation steps (prefix findings clearly)."
     )
     discoveredInformation: dict[str, Any] = Field(
         default_factory=dict,
-        description="Concrete facts found: sample burger items & PKR prices, Gulberg location/branch options, opening hours if shown, ordering method.",
+        description="Concrete facts found: sample menu items & prices, location/branch options, opening hours if shown, ordering method.",
     )
     frictionPoints: list[str] = Field(
         description="Specific UX or conversion friction points encountered on the website."
@@ -50,6 +51,45 @@ class JourneyOutputModel(BaseModel):
     finalRecommendation: str = Field(
         description="One concise actionable recommendation to reduce conversion friction on the website."
     )
+
+
+def settle_goal(payload: dict[str, Any]) -> dict[str, Any]:
+    """The agent sometimes reports success while also listing what it never found.
+    The goal counts as completed only when nothing the persona needed is missing."""
+    if payload.get("missingInformation"):
+        payload["goalCompleted"] = False
+    return payload
+
+
+def write_check(business: dict[str, Any], persona: dict[str, Any], result: dict[str, Any]) -> None:
+    check_lines = [
+        "pass",
+        f"Stage 04 Browser Use journey verified for {business['name']} ({business['websiteUrl']}):",
+        f"- Persona: {persona['name']} ({result['stepCount']} steps, {result['durationSeconds']}s)",
+        f"- Goal completed: {result['goalCompleted']}",
+        f"- Friction points recorded: {len(result['frictionPoints'])}",
+        f"- Missing information recorded: {len(result['missingInformation'])}",
+        "- Observer-only compliance: confirmed (no real orders or submissions performed)",
+    ]
+    (STAGE_04_OUT / "check.md").write_text("\n".join(check_lines) + "\n", encoding="utf-8")
+
+
+def journey_models() -> list[str]:
+    """The configured model chain (llm_fallback), Gemini models only: Browser Use talks to Gemini directly."""
+    return [m for m in model_chain() if m.startswith("gemini-")] or [DEFAULT_MODEL]
+
+
+def unavailable_status(errors: list[str | None]) -> int | None:
+    """Browser Use catches model errors and records them as text; map them back to an HTTP status."""
+    text = " ".join(e for e in errors if e)
+    for status, markers in (
+        (429, ("429", "RESOURCE_EXHAUSTED", "quota")),
+        (404, ("404", "NOT_FOUND", "no longer available")),
+        (503, ("503", "UNAVAILABLE", "overloaded")),
+    ):
+        if any(m in text for m in markers):
+            return status
+    return None
 
 
 def ensure_stage_01_passed() -> None:
@@ -73,6 +113,7 @@ async def simulate_customer_journey(
     if not api_key:
         raise RuntimeError("Missing GEMINI_API_KEY / GOOGLE_API_KEY for Browser Use")
 
+    area = ", ".join(p for p in [business.get("neighborhood"), business.get("city")] if p)
     task = f"""
 You are simulating a real prospective customer visiting {business['name']} ({business['websiteUrl']}).
 Persona: {persona['name']}
@@ -80,30 +121,31 @@ Objective: {persona['objective']}
 Constraints: {', '.join(persona.get('constraints', []))}
 
 STRICT OBSERVER-ONLY SAFETY RULES:
-- ALLOWED: browse, scroll, click tabs/menus, select a branch/area (Gulberg / MM Alam Road, Lahore) if prompted to view the menu, inspect burger items, prices, opening hours, branch address, and locate the ordering button/checkout path.
+- ALLOWED: browse, scroll, click tabs/menus, select a branch/area ({area}) if prompted to view the menu, inspect menu items, prices, opening hours, branch address, and locate the ordering button/checkout path.
 - FORBIDDEN: NEVER place an actual order, submit a checkout form, enter fake phone/payment details, send messages, or create an account.
-- Stop immediately once you have inspected the menu, prices under PKR 2,000, Gulberg location/hours, and ordering flow (or identified where the journey gets confusing or blocked).
+- Stop immediately once you have inspected what the objective needs (menu, prices against the constraints, location/hours, and ordering flow) or identified where the journey gets confusing or blocked.
 
 Return the final structured summary accurately reflecting ONLY what you directly observed on {business['websiteUrl']}.
 """.strip()
 
-    browser = Browser(
-        kind="chromium",
-        headless=True,
-    )
-    llm = ChatGoogle(
-        model="gemini-2.5-flash",
-        api_key=api_key,
-    )
-    agent = Agent(
-        task=task,
-        llm=llm,
-        browser=browser,
-        output_model_schema=JourneyOutputModel,
-        judge=False,
-    )
+    async def attempt(model: str) -> tuple[str, Any]:
+        agent = Agent(
+            task=task,
+            llm=ChatGoogle(model=model, api_key=api_key),
+            browser=Browser(kind="chromium", headless=True),
+            output_model_schema=JourneyOutputModel,
+            judge=False,
+        )
+        print(f"[browser-use] model: {model}")
+        # 10 steps ran out at SMASH's city/order-type pop-up; 15 leaves room to reach the menu.
+        run = await agent.run(max_steps=15)
+        if run.structured_output is None and not (run.final_result() or "").strip():
+            status = unavailable_status(run.errors())
+            if status:
+                raise ModelUnavailable(status, f"{model} could not run the journey")
+        return model, run
 
-    history = await agent.run(max_steps=10)
+    model_used, history = await with_model_fallback_async(attempt, journey_models())
     structured = history.structured_output
     if structured is None:
         raw_final = history.final_result()
@@ -112,11 +154,12 @@ Return the final structured summary accurately reflecting ONLY what you directly
         else:
             raise RuntimeError(f"Browser Use produced no structured output (errors={history.errors()})")
 
-    payload = structured.model_dump()
+    payload = settle_goal(structured.model_dump())
     payload["personaId"] = persona["id"]
     payload["personaName"] = persona["name"]
     payload["personaObjective"] = persona["objective"]
     payload["websiteUrl"] = business["websiteUrl"]
+    payload["model"] = model_used
     payload["stepCount"] = history.number_of_steps()
     payload["durationSeconds"] = round(history.total_duration_seconds(), 2)
     payload["collectedAt"] = datetime.now(timezone.utc).isoformat()
@@ -150,16 +193,7 @@ async def main() -> None:
         )
         raise RuntimeError("Stage 04 check failed")
 
-    check_lines = [
-        "pass",
-        f"Stage 04 Browser Use journey verified for {business['name']} ({business['websiteUrl']}):",
-        f"- Persona: {primary_persona['name']} ({result['stepCount']} steps, {result['durationSeconds']}s)",
-        f"- Goal completed: {result['goalCompleted']}",
-        f"- Friction points recorded: {len(result['frictionPoints'])}",
-        f"- Missing information recorded: {len(result['missingInformation'])}",
-        "- Observer-only compliance: confirmed (no real orders or submissions performed)",
-    ]
-    (STAGE_04_OUT / "check.md").write_text("\n".join(check_lines) + "\n", encoding="utf-8")
+    write_check(business, primary_persona, result)
     print("Stage 04 complete -> check.md = pass")
 
 

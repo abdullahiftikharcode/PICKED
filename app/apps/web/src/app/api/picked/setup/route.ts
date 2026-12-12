@@ -7,6 +7,7 @@ import {
 	resolvePickedRoot,
 	resolveStagesRoot,
 } from "@/lib/picked/load-bundle";
+import { isModelUnavailableStatus, modelChain } from "@/lib/picked/model-chain";
 import { NextResponse } from "next/server";
 
 export const dynamic = "force-dynamic";
@@ -77,31 +78,42 @@ export async function POST(request: Request) {
 				process.env.OPENAI_BASE_URL ||
 				"https://generativelanguage.googleapis.com/v1beta/openai"
 			).replace(/\/$/, "");
-			const model = process.env.ANALYSIS_OPENAI_MODEL || "gemini-2.5-flash";
-
-			const llmResp = await fetch(`${baseUrl}/chat/completions`, {
-				method: "POST",
-				headers: {
-					Authorization: `Bearer ${apiKey}`,
-					"Content-Type": "application/json",
-				},
-				body: JSON.stringify({
-					model,
-					temperature: 0.4,
-					response_format: { type: "json_object" },
-					messages: [
-						{
-							role: "system",
-							content:
-								"Return strict valid JSON with a 'queries' array of 6 realistic local customer-intent search questions (no generic SEO keywords).",
-						},
-						{
-							role: "user",
-							content: `Generate 6 realistic local customer-intent queries someone in ${biz.neighborhood || ""}, ${biz.city} would ask ChatGPT/Perplexity/Gemini when looking for ${biz.category} like ${biz.name} (competitors: ${biz.competitors.join(", ")}). Categories: recommendation, nearby, budget, comparison, family, service. Format: {"queries":[{"text":"...","category":"recommendation"}]}.`,
-						},
-					],
-				}),
-			});
+			// Same model chain as answer scoring: a model out of quota (429), retired (404)
+			// or overloaded (503) hands the request to the next one.
+			const models = modelChain();
+			let llmResp: Response | null = null;
+			for (const model of models) {
+				llmResp = await fetch(`${baseUrl}/chat/completions`, {
+					method: "POST",
+					headers: {
+						Authorization: `Bearer ${apiKey}`,
+						"Content-Type": "application/json",
+					},
+					body: JSON.stringify({
+						model,
+						temperature: 0.4,
+						response_format: { type: "json_object" },
+						messages: [
+							{
+								role: "system",
+								content:
+									"Return strict valid JSON with a 'queries' array of 6 realistic local customer-intent search questions (no generic SEO keywords).",
+							},
+							{
+								role: "user",
+								content: `Generate 6 realistic local customer-intent queries someone in ${biz.neighborhood || ""}, ${biz.city} would ask ChatGPT/Perplexity/Gemini when looking for ${biz.category} like ${biz.name} (competitors: ${biz.competitors.join(", ")}). Categories: recommendation, nearby, budget, comparison, family, service. Format: {"queries":[{"text":"...","category":"recommendation"}]}.`,
+							},
+						],
+					}),
+				});
+				if (!isModelUnavailableStatus(llmResp.status)) break;
+			}
+			if (!llmResp?.ok) {
+				return NextResponse.json(
+					{ error: `Query generation failed (HTTP ${llmResp?.status ?? "no response"})` },
+					{ status: 502 },
+				);
+			}
 			const llmData = (await llmResp.json()) as {
 				choices?: Array<{ message?: { content?: string } }>;
 			};

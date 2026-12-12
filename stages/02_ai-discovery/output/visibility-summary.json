@@ -3,266 +3,1181 @@
   "businessName": "SMASH",
   "enginesTested": [
     "chatgpt",
-    "gemini"
+    "gemini",
+    "perplexity"
   ],
-  "totalRuns": 12,
-  "mentionedCount": 7,
-  "recommendedCount": 7,
-  "mentionRate": 0.583,
-  "recommendationRate": 0.583,
-  "averagePosition": 3,
+  "totalRuns": 13,
+  "mentionedCount": 8,
+  "recommendedCount": 5,
+  "mentionRate": 0.615,
+  "recommendationRate": 0.385,
+  "averagePosition": 3.4,
   "competitorPressure": [
     {
-      "name": "MEG",
-      "appearances": 6,
-      "shareRate": 0.5,
-      "beatTargetCount": 5,
-      "recommendedCount": 6,
-      "avgPosition": 1.5,
-      "avgSentiment": 78
-    },
-    {
       "name": "Zoro Burger",
-      "appearances": 6,
-      "shareRate": 0.5,
-      "beatTargetCount": 4,
-      "recommendedCount": 5,
+      "appearances": 12,
+      "shareRate": 0.923,
+      "beatTargetCount": 9,
+      "recommendedCount": 9,
       "avgPosition": 2.5,
-      "avgSentiment": 75
-    },
-    {
-      "name": "Howdy",
-      "appearances": 5,
-      "shareRate": 0.417,
-      "beatTargetCount": 4,
-      "recommendedCount": 5,
-      "avgPosition": 4.2,
-      "avgSentiment": 70
-    },
-    {
-      "name": "Burger O'Clock",
-      "appearances": 5,
-      "shareRate": 0.417,
-      "beatTargetCount": 3,
-      "recommendedCount": 2,
-      "avgPosition": 5.2,
-      "avgSentiment": 63
+      "avgSentiment": 66
     },
     {
       "name": "Brim Burgers",
+      "appearances": 9,
+      "shareRate": 0.692,
+      "beatTargetCount": 8,
+      "recommendedCount": 8,
+      "avgPosition": 2.78,
+      "avgSentiment": 69
+    },
+    {
+      "name": "Burger O'Clock",
+      "appearances": 7,
+      "shareRate": 0.538,
+      "beatTargetCount": 7,
+      "recommendedCount": 6,
+      "avgPosition": 3.57,
+      "avgSentiment": 66
+    },
+    {
+      "name": "MEG",
+      "appearances": 7,
+      "shareRate": 0.538,
+      "beatTargetCount": 6,
+      "recommendedCount": 5,
+      "avgPosition": 2.14,
+      "avgSentiment": 66
+    },
+    {
+      "name": "The Fat Boy",
       "appearances": 5,
-      "shareRate": 0.417,
-      "beatTargetCount": 2,
+      "shareRate": 0.385,
+      "beatTargetCount": 4,
       "recommendedCount": 4,
-      "avgPosition": 3.2,
-      "avgSentiment": 71
+      "avgPosition": 4.8,
+      "avgSentiment": 68
     },
     {
       "name": "Daily Deli Co.",
       "appearances": 4,
-      "shareRate": 0.333,
-      "beatTargetCount": 2,
-      "recommendedCount": 3,
-      "avgPosition": 2.25,
-      "avgSentiment": 76
-    },
-    {
-      "name": "Zoro",
-      "appearances": 3,
-      "shareRate": 0.25,
-      "beatTargetCount": 2,
-      "recommendedCount": 2,
-      "avgPosition": 3,
-      "avgSentiment": 68
-    },
-    {
-      "name": "Hardee's",
-      "appearances": 2,
-      "shareRate": 0.167,
-      "beatTargetCount": 2,
-      "recommendedCount": 2,
-      "avgPosition": 4,
-      "avgSentiment": 73
+      "shareRate": 0.308,
+      "beatTargetCount": 4,
+      "recommendedCount": 4,
+      "avgPosition": 2.5,
+      "avgSentiment": 75
     },
     {
       "name": "Burger Lab",
-      "appearances": 2,
-      "shareRate": 0.167,
-      "beatTargetCount": 2,
-      "recommendedCount": 2,
-      "avgPosition": 3,
-      "avgSentiment": 83
-    },
-    {
-      "name": "The Fat Boy",
-      "appearances": 2,
-      "shareRate": 0.167,
-      "beatTargetCount": 1,
-      "recommendedCount": 1,
-      "avgPosition": 5.5,
-      "avgSentiment": 73
-    },
-    {
-      "name": "Johnny & Jugnu",
-      "appearances": 2,
-      "shareRate": 0.167,
-      "beatTargetCount": 1,
-      "recommendedCount": 2,
-      "avgPosition": 5.5,
-      "avgSentiment": 75
-    },
-    {
-      "name": "Brim",
-      "appearances": 1,
-      "shareRate": 0.083,
-      "beatTargetCount": 1,
-      "recommendedCount": 1,
-      "avgPosition": 3,
-      "avgSentiment": 80
-    },
-    {
-      "name": "Daily Deli",
-      "appearances": 1,
-      "shareRate": 0.083,
-      "beatTargetCount": 1,
-      "recommendedCount": 0,
-      "avgPosition": 5,
-      "avgSentiment": 75
-    },
-    {
-      "name": "Juicy Chuck",
-      "appearances": 1,
-      "shareRate": 0.083,
-      "beatTargetCount": 1,
-      "recommendedCount": 1,
-      "avgPosition": 2,
-      "avgSentiment": 75
-    },
-    {
-      "name": "Jalal Sons",
-      "appearances": 1,
-      "shareRate": 0.083,
-      "beatTargetCount": 1,
-      "recommendedCount": 1,
-      "avgPosition": 5,
-      "avgSentiment": 70
-    },
-    {
-      "name": "Ranchers",
-      "appearances": 1,
-      "shareRate": 0.083,
-      "beatTargetCount": 1,
-      "recommendedCount": 1,
-      "avgPosition": 6,
-      "avgSentiment": 65
-    },
-    {
-      "name": "The Grub Shack",
-      "appearances": 1,
-      "shareRate": 0.083,
-      "beatTargetCount": 1,
-      "recommendedCount": 1,
-      "avgPosition": 1,
-      "avgSentiment": 60
-    },
-    {
-      "name": "BRIM Burgers",
-      "appearances": 1,
-      "shareRate": 0.083,
-      "beatTargetCount": 1,
-      "recommendedCount": 1,
-      "avgPosition": 2,
-      "avgSentiment": 60
-    },
-    {
-      "name": "Daily Deli Co",
-      "appearances": 1,
-      "shareRate": 0.083,
-      "beatTargetCount": 1,
-      "recommendedCount": 1,
-      "avgPosition": 3,
-      "avgSentiment": 75
-    },
-    {
-      "name": "SteakAway",
-      "appearances": 1,
-      "shareRate": 0.083,
-      "beatTargetCount": 1,
-      "recommendedCount": 1,
-      "avgPosition": 4,
+      "appearances": 4,
+      "shareRate": 0.308,
+      "beatTargetCount": 3,
+      "recommendedCount": 3,
+      "avgPosition": 3.25,
       "avgSentiment": 70
     },
     {
       "name": "BRGR",
+      "appearances": 3,
+      "shareRate": 0.231,
+      "beatTargetCount": 2,
+      "recommendedCount": 2,
+      "avgPosition": 4,
+      "avgSentiment": 67
+    },
+    {
+      "name": "MEG Burger",
+      "appearances": 2,
+      "shareRate": 0.154,
+      "beatTargetCount": 2,
+      "recommendedCount": 2,
+      "avgPosition": 2,
+      "avgSentiment": 85
+    },
+    {
+      "name": "Ranchers",
+      "appearances": 2,
+      "shareRate": 0.154,
+      "beatTargetCount": 2,
+      "recommendedCount": 2,
+      "avgPosition": 4.5,
+      "avgSentiment": 65
+    },
+    {
+      "name": "Liberty Burger",
       "appearances": 1,
-      "shareRate": 0.083,
+      "shareRate": 0.077,
+      "beatTargetCount": 1,
+      "recommendedCount": 1,
+      "avgPosition": 6,
+      "avgSentiment": 60
+    },
+    {
+      "name": "Joli Be",
+      "appearances": 1,
+      "shareRate": 0.077,
+      "beatTargetCount": 1,
+      "recommendedCount": 1,
+      "avgPosition": 7,
+      "avgSentiment": 60
+    },
+    {
+      "name": "SteakAway",
+      "appearances": 1,
+      "shareRate": 0.077,
       "beatTargetCount": 1,
       "recommendedCount": 1,
       "avgPosition": 2,
       "avgSentiment": 75
     },
     {
-      "name": "Buns",
+      "name": "Howdy",
       "appearances": 1,
-      "shareRate": 0.083,
+      "shareRate": 0.077,
       "beatTargetCount": 1,
       "recommendedCount": 1,
       "avgPosition": 5,
-      "avgSentiment": 65
+      "avgSentiment": 75
     },
     {
-      "name": "Ministry of Burgers",
+      "name": "Johnny & Jugnu",
       "appearances": 1,
-      "shareRate": 0.083,
+      "shareRate": 0.077,
+      "beatTargetCount": 1,
+      "recommendedCount": 1,
+      "avgPosition": 2,
+      "avgSentiment": 80
+    },
+    {
+      "name": "Rina's Kitchenette",
+      "appearances": 1,
+      "shareRate": 0.077,
+      "beatTargetCount": 1,
+      "recommendedCount": 0,
+      "avgPosition": 4,
+      "avgSentiment": 60
+    },
+    {
+      "name": "Grub Shack",
+      "appearances": 1,
+      "shareRate": 0.077,
+      "beatTargetCount": 1,
+      "recommendedCount": 1,
+      "avgPosition": 5,
+      "avgSentiment": 55
+    },
+    {
+      "name": "Rizwan Burger",
+      "appearances": 1,
+      "shareRate": 0.077,
+      "beatTargetCount": 1,
+      "recommendedCount": 1,
+      "avgPosition": 7,
+      "avgSentiment": 55
+    },
+    {
+      "name": "The Grub Shack",
+      "appearances": 1,
+      "shareRate": 0.077,
       "beatTargetCount": 0,
       "recommendedCount": 1,
       "avgPosition": 6,
-      "avgSentiment": 70
-    },
-    {
-      "name": "Fuoco",
-      "appearances": 1,
-      "shareRate": 0.083,
-      "beatTargetCount": 0,
-      "recommendedCount": 1,
-      "avgPosition": 7,
-      "avgSentiment": 65
+      "avgSentiment": 60
     }
   ],
   "sourceInfluence": [
     {
-      "url": "https://www.mapbox.com/about/maps",
-      "domain": "mapbox.com",
-      "title": "© Mapbox",
+      "url": "https://www.lahoreeatery.com/blogs/lahore-food-guide/best-beef-burgers-lahore",
+      "domain": "lahoreeatery.com",
+      "title": "Best Beef Burgers in Lahore (2026): 9 Places & What to Order – Lahore Eatery",
+      "count": 6,
+      "winningCompetitorCount": 5
+    },
+    {
+      "url": "https://www.lahoreeatery.com/blogs/lahore-food-guide/best-beef-burgers-lahore?utm_source=chatgpt.com",
+      "domain": "lahoreeatery.com",
+      "title": "Best Beef Burgers in Lahore (2026): 9 Places & What to Order – Lahore Eatery",
+      "count": 6,
+      "winningCompetitorCount": 5
+    },
+    {
+      "url": "https://mulk.pk/guides/best-burgers-lahore",
+      "domain": "mulk.pk",
+      "title": "The Best Burgers in Lahore · Mulk",
+      "count": 4,
+      "winningCompetitorCount": 3
+    },
+    {
+      "url": "https://mulk.pk/guides/best-burgers-lahore?utm_source=chatgpt.com",
+      "domain": "mulk.pk",
+      "title": "The Best Burgers in Lahore · Mulk",
+      "count": 4,
+      "winningCompetitorCount": 3
+    },
+    {
+      "url": "https://www.top-rated.online/cities/Lahore%2BDistrict/place/p/10566401/BRGR%2B-%2BGulberg",
+      "domain": "top-rated.online",
+      "title": "BRGR - Gulberg Reviews - Hamburger restaurant in Lahore District, Pakistan | Top-Rated.Online Travel",
+      "count": 3,
+      "winningCompetitorCount": 2
+    },
+    {
+      "url": "https://www.top-rated.online/cities/Lahore%2BDistrict/place/p/10566401/BRGR%2B-%2BGulberg?utm_source=chatgpt.com",
+      "domain": "top-rated.online",
+      "title": "BRGR - Gulberg Reviews - Hamburger restaurant in Lahore District, Pakistan | Top-Rated.Online Travel",
+      "count": 3,
+      "winningCompetitorCount": 2
+    },
+    {
+      "url": "https://chakorventures.com/best-restaurants-in-lahore-gulberg/?utm_source=chatgpt.com",
+      "domain": "chakorventures.com",
+      "title": "Best Restaurants in Lahore Gulberg 2026",
+      "count": 3,
+      "winningCompetitorCount": 2
+    },
+    {
+      "url": "https://www.lahoreeatery.com/blogs/lahore-food-guide/best-beef-burgers-lahore#:~:text=Perfect%20for%3ASmash%20fansCrispy%20edgesFriends.%20Brim%20does%20the,Fashion%20Avenue%2C%20Gulberg%20III%2C%20Lahore.%20Thick%2Dpatty%20burgersGulberg.",
+      "domain": "lahoreeatery.com",
+      "title": "Best Beef Burgers in Lahore (2026): 9 Places & What to Order",
+      "count": 3,
+      "winningCompetitorCount": 3
+    },
+    {
+      "url": "https://www.foodpanda.pk/restaurant/clfc/burger-oclock-gulberg",
+      "domain": "foodpanda.pk",
+      "title": "Burger O'Clock - Gulberg menu in Lahore | Food Delivery Lahore | foodpanda",
+      "count": 3,
+      "winningCompetitorCount": 3
+    },
+    {
+      "url": "https://www.rankmaster.pk/explore?city=Lahore&q=Burger",
+      "domain": "rankmaster.pk",
+      "title": "rankmaster.pk",
+      "count": 2,
+      "winningCompetitorCount": 2
+    },
+    {
+      "url": "https://chakorventures.com/best-restaurants-in-lahore-gulberg/",
+      "domain": "chakorventures.com",
+      "title": "Best Restaurants in Lahore Gulberg 2026",
       "count": 2,
       "winningCompetitorCount": 1
     },
     {
-      "url": "https://www.openstreetmap.org/copyright/",
-      "domain": "openstreetmap.org",
-      "title": "© OpenStreetMap",
+      "url": "https://www.rankmaster.pk/explore?city=Lahore&q=Burger&utm_source=chatgpt.com",
+      "domain": "rankmaster.pk",
+      "title": "rankmaster.pk",
+      "count": 2,
+      "winningCompetitorCount": 2
+    },
+    {
+      "url": "https://snabb.pk/lahore/gulberg-2/c/burgers?utm_source=chatgpt.com",
+      "domain": "snabb.pk",
+      "title": "Burgers in Gulberg, Lahore — menus and phone numbers · Snabb",
       "count": 2,
       "winningCompetitorCount": 1
     },
     {
-      "url": "https://apps.mapbox.com/feedback/?owner=mapbox&id=dark-v11&access_token=pk.eyJ1Ijoib2FpLWRhdGEiLCJhIjoiY21scXZ1ZXU1MDQ0bTNkb3B6bWVmamYxcSJ9.79MOxJsp81SIpfcqbNfoCQ",
-      "domain": "apps.mapbox.com",
-      "title": "Improve this map",
+      "url": "https://www.researchgate.net/publication/360290156_The_Importance_of_Social_Media_ads_in_Enhancing_Brand_Equity_A_Study_on_Fast-_Food_Restaurants_in_Lahore?utm_source=chatgpt.com",
+      "domain": "researchgate.net",
+      "title": "(PDF) The Importance of Social Media ads in Enhancing Brand Equity: A Study on Fast- Food Restaurants in Lahore",
+      "count": 2,
+      "winningCompetitorCount": 2
+    },
+    {
+      "url": "https://onlinelibrary.wiley.com/doi/pdfdirect/10.1155/japr/4286995?utm_source=chatgpt.com#page=5",
+      "domain": "onlinelibrary.wiley.com",
+      "title": "Evaluating the Drinking Water Distribution System of Lahore for Free‐Living Amoebas, Particularly Naegleria spp.",
+      "count": 2,
+      "winningCompetitorCount": 2
+    },
+    {
+      "url": "https://www.lahoreeatery.com/blogs/lahore-food-guide/best-beef-burgers-lahore#:~:text=Prices%20are%20from%20each%20place's%20own%20menu,its%20Instagram%20lists%20dine%2Din%20hours%20until%204am.",
+      "domain": "lahoreeatery.com",
+      "title": "Best Beef Burgers in Lahore (2026): 9 Places & What to Order",
+      "count": 2,
+      "winningCompetitorCount": 2
+    },
+    {
+      "url": "https://www.lahoreeatery.com/blogs/lahore-food-guide/best-beef-burgers-lahore#:~:text=Order%3A%20MEG%20Classic%2C%20from%20Rs%20930%20on,discount%2C%20so%20check%20there%20before%20you%20order.",
+      "domain": "lahoreeatery.com",
+      "title": "Best Beef Burgers in Lahore (2026): 9 Places & What to Order",
+      "count": 2,
+      "winningCompetitorCount": 2
+    },
+    {
+      "url": "https://www.lahoreeatery.com/blogs/lahore-food-guide/best-beef-burgers-lahore#:~:text=4.8%20stars%20from%207%2C011%20Google%20reviews%20makes,burgersJohar%20Town%20%C2%B7%20DHA%204%20%C2%B7%20Bahria.",
+      "domain": "lahoreeatery.com",
+      "title": "Best Beef Burgers in Lahore (2026): 9 Places & What to Order",
+      "count": 2,
+      "winningCompetitorCount": 2
+    },
+    {
+      "url": "https://www.lahoreeatery.com/blogs/lahore-food-guide/best-beef-burgers-lahore#:~:text=4.5%20stars%20from%204%2C279%20Google%20reviews%20at,and%20the%20thick%20patty%20holds%20its%20juice.",
+      "domain": "lahoreeatery.com",
+      "title": "Best Beef Burgers in Lahore (2026): 9 Places & What to Order",
+      "count": 2,
+      "winningCompetitorCount": 2
+    },
+    {
+      "url": "https://www.sfda.gov.sa/sites/default/files/2026-03/%D9%85%D9%86%D8%B4%D8%A2%D8%AA%20%D8%A7%D9%84%D8%A3%D8%BA%D9%86%D8%A7%D9%85%20-%207.pdf?utm_source=chatgpt.com#page=2",
+      "domain": "sfda.gov.sa",
+      "title": "<visual_element id=\"e1\">",
       "count": 2,
       "winningCompetitorCount": 1
     },
     {
-      "url": "https://www.mapbox.com/",
-      "domain": "mapbox.com",
-      "title": "www.mapbox.com",
+      "url": "https://www.linkedin.com/pulse/unboxing-brand-original-burger-co-craft-community-new-varadarajan-v6gnc?utm_source=chatgpt.com",
+      "domain": "linkedin.com",
+      "title": "Menu to Memory: Original Burger Co.",
       "count": 2,
+      "winningCompetitorCount": 1
+    },
+    {
+      "url": "https://mulk.pk/guides/best-burgers-lahore#:~:text=Beyond%20the%20beef%20and%20mutton%20burgers%2C%20the,patties%20that%20win%20over%20even%20sceptical%20reviewers.",
+      "domain": "mulk.pk",
+      "title": "The Best Burgers in Lahore - Mulk",
+      "count": 2,
+      "winningCompetitorCount": 1
+    },
+    {
+      "url": "https://www.foodpanda.pk/restaurant/clfc/burger-oclock-gulberg?utm_source=chatgpt.com",
+      "domain": "foodpanda.pk",
+      "title": "Burger O'Clock - Gulberg menu in Lahore | Food Delivery Lahore | foodpanda",
+      "count": 2,
+      "winningCompetitorCount": 2
+    },
+    {
+      "url": "https://zoroburger.com/",
+      "domain": "zoroburger.com",
+      "title": "Zoro Burger - Ultimate Flavor Feast",
+      "count": 2,
+      "winningCompetitorCount": 2
+    },
+    {
+      "url": "https://brimburgers.pk/",
+      "domain": "brimburgers.pk",
+      "title": "Smash Burgers, Fries & Hot Dogs in Pakistan | Brim Burgers",
+      "count": 2,
+      "winningCompetitorCount": 2
+    },
+    {
+      "url": "https://zoroburger.com/?utm_source=chatgpt.com",
+      "domain": "zoroburger.com",
+      "title": "Zoro Burger - Ultimate Flavor Feast",
+      "count": 2,
+      "winningCompetitorCount": 2
+    },
+    {
+      "url": "https://www.foodpanda.pk/restaurant/a34d/burger-lab-gulberg-lhr",
+      "domain": "foodpanda.pk",
+      "title": "Burger Lab – Gulberg LHR menu in Lahore | Food Delivery Lahore | foodpanda",
+      "count": 2,
+      "winningCompetitorCount": 2
+    },
+    {
+      "url": "https://www.foodpanda.pk/restaurant/fuei/meg-gulberg",
+      "domain": "foodpanda.pk",
+      "title": "MEG - Gulberg menu in Lahore | Food Delivery Lahore | foodpanda",
+      "count": 2,
+      "winningCompetitorCount": 2
+    },
+    {
+      "url": "https://www.rankmaster.pk/explore?city=Lahore&q=Gulberg",
+      "domain": "rankmaster.pk",
+      "title": "rankmaster.pk",
+      "count": 1,
+      "winningCompetitorCount": 1
+    },
+    {
+      "url": "https://www.foodpanda.pk/city/lahore/area/gulberg/toprated",
+      "domain": "foodpanda.pk",
+      "title": "Best restaurants in Gulberg, Lahore",
+      "count": 1,
+      "winningCompetitorCount": 1
+    },
+    {
+      "url": "https://www.foodpanda.pk/city/lahore/cuisine/burgers",
+      "domain": "foodpanda.pk",
+      "title": "Order from the best Burgers restaurants in Lahore",
+      "count": 1,
+      "winningCompetitorCount": 1
+    },
+    {
+      "url": "https://pakscore.pk/lahore/restaurants/burgers",
+      "domain": "pakscore.pk",
+      "title": "Best Burgers in Lahore | PakScore",
+      "count": 1,
+      "winningCompetitorCount": 1
+    },
+    {
+      "url": "https://mulk.pk/listings/meg?utm_source=chatgpt.com",
+      "domain": "mulk.pk",
+      "title": "MEG — Burger restaurant in Lahore | Mulk",
+      "count": 1,
+      "winningCompetitorCount": 1
+    },
+    {
+      "url": "https://www.rankmaster.pk/explore?city=Lahore&q=Gulberg&utm_source=chatgpt.com",
+      "domain": "rankmaster.pk",
+      "title": "rankmaster.pk",
+      "count": 1,
+      "winningCompetitorCount": 1
+    },
+    {
+      "url": "https://www.foodpanda.pk/city/lahore/area/gulberg/toprated?utm_source=chatgpt.com",
+      "domain": "foodpanda.pk",
+      "title": "Best restaurants in Gulberg, Lahore",
+      "count": 1,
+      "winningCompetitorCount": 1
+    },
+    {
+      "url": "https://www.foodpanda.pk/city/lahore/cuisine/burgers?utm_source=chatgpt.com",
+      "domain": "foodpanda.pk",
+      "title": "Order from the best Burgers restaurants in Lahore",
+      "count": 1,
+      "winningCompetitorCount": 1
+    },
+    {
+      "url": "https://www.foodpanda.pk/restaurant/uue9/zoro-burger-gulberg/reviews?utm_source=chatgpt.com",
+      "domain": "foodpanda.pk",
+      "title": "Reviews ZORO Burger - Gulberg | foodpanda Pakistan",
+      "count": 1,
+      "winningCompetitorCount": 1
+    },
+    {
+      "url": "https://pakscore.pk/lahore/restaurants/burgers?utm_source=chatgpt.com",
+      "domain": "pakscore.pk",
+      "title": "Best Burgers in Lahore | PakScore",
+      "count": 1,
+      "winningCompetitorCount": 1
+    },
+    {
+      "url": "https://link.springer.com/content/pdf/10.1186/s12982-026-02908-9.pdf?utm_source=chatgpt.com#page=4",
+      "domain": "link.springer.com",
+      "title": "Singh et al. *Discover Public Health* (2026) 23:1598",
+      "count": 1,
+      "winningCompetitorCount": 1
+    },
+    {
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12317814/?utm_source=chatgpt.com",
+      "domain": "pmc.ncbi.nlm.nih.gov",
+      "title": "Evaluating the Drinking Water Distribution System of Lahore for Free-Living Amoebas, Particularly Naegleria spp.",
+      "count": 1,
+      "winningCompetitorCount": 1
+    },
+    {
+      "url": "https://www.lahoreeatery.com/blogs/lahore-food-guide/best-beef-burgers-lahore#:~:text=MEG%20has%20more%20Google%20reviews%20than%20any,Main%20Boulevard%2C%20Gulberg%20II%2C%20Lahore.%20Beef%20burgersGulberg.",
+      "domain": "lahoreeatery.com",
+      "title": "Best Beef Burgers in Lahore (2026): 9 Places & What to Order",
+      "count": 1,
+      "winningCompetitorCount": 1
+    },
+    {
+      "url": "https://mulk.pk/guides/best-burgers-lahore#:~:text=A%20DHA%20favourite%20for%20proper%20smash%20burgers,and%20golden%20crunch%20wings%20on%20the%20side.",
+      "domain": "mulk.pk",
+      "title": "The Best Burgers in Lahore - Mulk",
+      "count": 1,
+      "winningCompetitorCount": 1
+    },
+    {
+      "url": "https://www.lahoreeatery.com/blogs/lahore-food-guide/best-beef-burgers-lahore#:~:text=The%20Johar%20Town%20branch%20has%204.4%20stars,%C2%B7%20Johar%20Town.%20Perfect%20for%3AMushroom%20loversQuick%20biteFamily.",
+      "domain": "lahoreeatery.com",
+      "title": "Best Beef Burgers in Lahore (2026): 9 Places & What to Order",
+      "count": 1,
+      "winningCompetitorCount": 1
+    },
+    {
+      "url": "https://visitlahore.com/best-burgers-in-lahore/#:~:text=12.%20The%20Grub%20Shack%20%2C%20Gulberg.%20The,OG%20and%20smoky%20in%20the%20beef%20patty!",
+      "domain": "visitlahore.com",
+      "title": "15 Of The Absolute Best Burgers In Lahore - The Juicy, The Cheesy",
+      "count": 1,
+      "winningCompetitorCount": 1
+    },
+    {
+      "url": "https://mulk.pk/listings/smash-gulberg",
+      "domain": "mulk.pk",
+      "title": "SMASH (Gulberg) — Burger restaurant in Lahore | Mulk",
+      "count": 1,
+      "winningCompetitorCount": 0
+    },
+    {
+      "url": "https://www.foodpanda.pk/restaurant/dh3u/smash-gulberg",
+      "domain": "foodpanda.pk",
+      "title": "SMASH - Gulberg menu in Lahore | Food Delivery Lahore | foodpanda",
+      "count": 1,
+      "winningCompetitorCount": 0
+    },
+    {
+      "url": "https://www.foodpanda.pk/restaurant/dh3u/smash-gulberg/reviews",
+      "domain": "foodpanda.pk",
+      "title": "Reviews SMASH - Gulberg | foodpanda Pakistan",
+      "count": 1,
+      "winningCompetitorCount": 0
+    },
+    {
+      "url": "https://pakscore.pk/listing/9869/smash-gulberg",
+      "domain": "pakscore.pk",
+      "title": "SMASH - Gulberg, Lahore: Rated 4.8/5 (3.5k ratings) | PakScore",
+      "count": 1,
+      "winningCompetitorCount": 0
+    },
+    {
+      "url": "https://www.menupak.com/lahore/desi-food/smash-gulberg-lahore",
+      "domain": "menupak.com",
+      "title": "SMASH - Gulberg Menu & Prices 2026 — Lahore | MenuPak",
+      "count": 1,
+      "winningCompetitorCount": 0
+    },
+    {
+      "url": "https://snabb.pk/lahore/gulberg-2/c/burgers",
+      "domain": "snabb.pk",
+      "title": "Burgers in Gulberg, Lahore — menus and phone numbers · Snabb",
+      "count": 1,
+      "winningCompetitorCount": 0
+    },
+    {
+      "url": "https://nibzo.pk/r/burger-republic",
+      "domain": "nibzo.pk",
+      "title": "Burger Republic — Lahore | Nibzo",
+      "count": 1,
+      "winningCompetitorCount": 0
+    },
+    {
+      "url": "https://restaurantguru.com/SMASH-Gulberg-Lahore",
+      "domain": "restaurantguru.com",
+      "title": "SMASH - Gulberg, Lahore - Restaurant menu, prices and reviews",
+      "count": 1,
+      "winningCompetitorCount": 0
+    },
+    {
+      "url": "https://mulk.pk/listings/smash-gulberg?utm_source=chatgpt.com",
+      "domain": "mulk.pk",
+      "title": "SMASH (Gulberg) — Burger restaurant in Lahore | Mulk",
+      "count": 1,
+      "winningCompetitorCount": 0
+    },
+    {
+      "url": "https://www.foodpanda.pk/restaurant/dh3u/smash-gulberg?utm_source=chatgpt.com",
+      "domain": "foodpanda.pk",
+      "title": "SMASH - Gulberg menu in Lahore | Food Delivery Lahore | foodpanda",
+      "count": 1,
+      "winningCompetitorCount": 0
+    },
+    {
+      "url": "https://www.foodpanda.pk/restaurant/dh3u/smash-gulberg/reviews?utm_source=chatgpt.com",
+      "domain": "foodpanda.pk",
+      "title": "Reviews SMASH - Gulberg | foodpanda Pakistan",
+      "count": 1,
+      "winningCompetitorCount": 0
+    },
+    {
+      "url": "https://pakscore.pk/listing/9869/smash-gulberg?utm_source=chatgpt.com",
+      "domain": "pakscore.pk",
+      "title": "SMASH - Gulberg, Lahore: Rated 4.8/5 (3.5k ratings) | PakScore",
+      "count": 1,
+      "winningCompetitorCount": 0
+    },
+    {
+      "url": "https://www.menupak.com/lahore/desi-food/smash-gulberg-lahore?utm_source=chatgpt.com",
+      "domain": "menupak.com",
+      "title": "SMASH - Gulberg Menu & Prices 2026 — Lahore | MenuPak",
+      "count": 1,
+      "winningCompetitorCount": 0
+    },
+    {
+      "url": "https://nibzo.pk/r/burger-republic?utm_source=chatgpt.com",
+      "domain": "nibzo.pk",
+      "title": "Burger Republic — Lahore | Nibzo",
+      "count": 1,
+      "winningCompetitorCount": 0
+    },
+    {
+      "url": "https://restaurantguru.com/SMASH-Gulberg-Lahore?utm_source=chatgpt.com",
+      "domain": "restaurantguru.com",
+      "title": "SMASH - Gulberg, Lahore - Restaurant menu, prices and reviews",
+      "count": 1,
+      "winningCompetitorCount": 0
+    },
+    {
+      "url": "https://s3.amazonaws.com/offer-engine/the-foundry-x21195072/merchant_fine_dining_menu_%28pdf%292025081801012.pdf?utm_source=chatgpt.com#page=1",
+      "domain": "s3.amazonaws.com",
+      "title": "# THE FOUNDRY",
+      "count": 1,
+      "winningCompetitorCount": 0
+    },
+    {
+      "url": "https://alexionapi.research.sts.org/discovering-best-restaurants-near-me-unveils-local-culinary-secrets?utm_source=chatgpt.com",
+      "domain": "alexionapi.research.sts.org",
+      "title": "Discovering Best Restaurants Near Me Unveils Local Culinary Secrets",
+      "count": 1,
+      "winningCompetitorCount": 0
+    },
+    {
+      "url": "https://www.foodpanda.pk/restaurant/dh3u/smash-gulberg#:~:text=Our%20Signature%2C%20double%2D%20patty%20cheese%2D%20loaded%20burger%2C,side.%20*%20Skinny%20Wedded.%20from%20Rs.%201%2C455.",
+      "domain": "foodpanda.pk",
+      "title": "SMASH - Gulberg menu in Lahore - Foodpanda",
+      "count": 1,
+      "winningCompetitorCount": 0
+    },
+    {
+      "url": "https://mulk.pk/guides/best-burgers-lahore#:~:text=View%20listingNo.%205%20in%20Lahore.%20*%2006.,*%2007.%20Ahmed%20Burger.%20Restaurants%20%C2%B7%20Lahore.",
+      "domain": "mulk.pk",
+      "title": "The Best Burgers in Lahore - Mulk",
+      "count": 1,
+      "winningCompetitorCount": 0
+    },
+    {
+      "url": "https://www.foodpanda.pk/restaurant/dh3u/smash-gulberg#:~:text=925.%20Our%20classic%2C%20single%20patty%20burger%20perfect,treat%20after%20a%20long%20day%20of%20work.",
+      "domain": "foodpanda.pk",
+      "title": "SMASH - Gulberg menu in Lahore - Foodpanda",
+      "count": 1,
+      "winningCompetitorCount": 0
+    },
+    {
+      "url": "https://mulk.pk/guides/best-burgers-lahore#:~:text=The%20MEG%20Classic%20beef%20burger%20on%20its,with%20friendly%20staff%20and%20very%20soft%20buns.",
+      "domain": "mulk.pk",
+      "title": "The Best Burgers in Lahore - Mulk",
+      "count": 1,
+      "winningCompetitorCount": 0
+    },
+    {
+      "url": "https://snabb.pk/lahore/gulberg-2/smash-pakistan-gulberg-2#:~:text=Full%20menuThe%20restaurant%20has%20not%20confirmed%20this,BurgersSkinny%20Beef%20BurgersChicken%20SandwichesChicken%20TendersFriesShakes%20%26%20Drinks.",
+      "domain": "snabb.pk",
+      "title": "Smash Pakistan - Gulberg 2 - Snabb",
+      "count": 1,
+      "winningCompetitorCount": 0
+    },
+    {
+      "url": "https://www.foodpanda.pk/restaurant/amka/sage-cafe-and-grill-gulberg",
+      "domain": "foodpanda.pk",
+      "title": "Sage Cafe & Grill - (Gulberg) menu in Lahore | Food Delivery Lahore | foodpanda",
+      "count": 1,
+      "winningCompetitorCount": 1
+    },
+    {
+      "url": "https://snabb.pk/lahore/gulberg/howdy-gulberg",
+      "domain": "snabb.pk",
+      "title": "Howdy - Gulberg in Gulberg, Lahore — menu and phone number · Snabb",
+      "count": 1,
+      "winningCompetitorCount": 1
+    },
+    {
+      "url": "https://snabb.pk/lahore/gulberg-main-market/jalal-sons-gulberg-main-market",
+      "domain": "snabb.pk",
+      "title": "Jalal Sons - Gulberg Main Market in Gulberg Main Market, Lahore — menu and phone number · Snabb",
+      "count": 1,
+      "winningCompetitorCount": 1
+    },
+    {
+      "url": "https://snabb.pk/lahore/gulberg/al-khan-restaurant-gulberg",
+      "domain": "snabb.pk",
+      "title": "Al-Khan Restaurant - Gulberg in Gulberg, Lahore — menu and phone number · Snabb",
+      "count": 1,
+      "winningCompetitorCount": 1
+    },
+    {
+      "url": "https://www.foodpanda.pk/restaurant/amka/sage-cafe-and-grill-gulberg?utm_source=chatgpt.com",
+      "domain": "foodpanda.pk",
+      "title": "Sage Cafe & Grill - (Gulberg) menu in Lahore | Food Delivery Lahore | foodpanda",
+      "count": 1,
+      "winningCompetitorCount": 1
+    },
+    {
+      "url": "https://www.foodpanda.pk/restaurant/alrm/johnny-and-jugnu-gulberg?utm_source=chatgpt.com",
+      "domain": "foodpanda.pk",
+      "title": "Johnny & Jugnu - Gulberg menu in Lahore | Food Delivery Lahore | foodpanda",
+      "count": 1,
+      "winningCompetitorCount": 1
+    },
+    {
+      "url": "https://www.foodpanda.pk/restaurant/s3cw/rinas-kitchenette-gulberg?utm_source=chatgpt.com",
+      "domain": "foodpanda.pk",
+      "title": "Rina's Kitchenette - Gulberg menu in Lahore | Food Delivery Lahore | foodpanda",
+      "count": 1,
+      "winningCompetitorCount": 1
+    },
+    {
+      "url": "https://snabb.pk/lahore/gulberg/howdy-gulberg?utm_source=chatgpt.com",
+      "domain": "snabb.pk",
+      "title": "Howdy - Gulberg in Gulberg, Lahore — menu and phone number · Snabb",
+      "count": 1,
+      "winningCompetitorCount": 1
+    },
+    {
+      "url": "https://snabb.pk/lahore/gulberg-main-market/jalal-sons-gulberg-main-market?utm_source=chatgpt.com",
+      "domain": "snabb.pk",
+      "title": "Jalal Sons - Gulberg Main Market in Gulberg Main Market, Lahore — menu and phone number · Snabb",
+      "count": 1,
+      "winningCompetitorCount": 1
+    },
+    {
+      "url": "https://snabb.pk/lahore/gulberg/al-khan-restaurant-gulberg?utm_source=chatgpt.com",
+      "domain": "snabb.pk",
+      "title": "Al-Khan Restaurant - Gulberg in Gulberg, Lahore — menu and phone number · Snabb",
+      "count": 1,
+      "winningCompetitorCount": 1
+    },
+    {
+      "url": "https://www.foodpanda.pk/restaurant/dh3u/smash-gulberg#:~:text=855.%20A%20layer%20of%20crispy%20masala%20fries%2C,the%20HULK.%20*%20Little%20Sheikh.%20from%20Rs.",
+      "domain": "foodpanda.pk",
+      "title": "SMASH - Gulberg menu in Lahore - Foodpanda",
+      "count": 1,
+      "winningCompetitorCount": 1
+    },
+    {
+      "url": "https://www.foodpanda.pk/restaurant/clfc/burger-oclock-gulberg#:~:text=Juicy%20smash%20beef%20patty%2C%20BOC%20secret%20sauce%2C,Smoky%20Tang%20With%20350ml%20Drink.%20Rs.%201%2C098.",
+      "domain": "foodpanda.pk",
+      "title": "Burger O'Clock - Gulberg menu in Lahore - Foodpanda",
+      "count": 1,
+      "winningCompetitorCount": 1
+    },
+    {
+      "url": "https://www.lahoreeatery.com/blogs/lahore-food-guide/best-beef-burgers-lahore#:~:text=The%20Mushroom%20Madness%20piles%20saut%C3%A9ed%20mushrooms%20and,%C2%B7%20Johar%20Town.%20Perfect%20for%3ASmash%20fansCrispy%20edgesFriends.",
+      "domain": "lahoreeatery.com",
+      "title": "Best Beef Burgers in Lahore (2026): 9 Places & What to Order",
+      "count": 1,
+      "winningCompetitorCount": 1
+    },
+    {
+      "url": "https://www.foodpanda.pk/restaurant/qico/brgr-gulberg#:~:text=895.%20The%20super%20rare%20combo%20chip%20peri,A%20smooth%2C%20spicy%20lift%20in%20every%20bite.",
+      "domain": "foodpanda.pk",
+      "title": "BRGR - Gulberg menu in Lahore - Foodpanda",
+      "count": 1,
+      "winningCompetitorCount": 1
+    },
+    {
+      "url": "https://www.foodpanda.pk/restaurant/qico/brgr-gulberg#:~:text=Flame%20grilled%20flavor%20with%20crunchy%20beef%20pepperoni,bold.%20*%20Smoke%20Out%20Double.%20Rs.%201%2C395.",
+      "domain": "foodpanda.pk",
+      "title": "BRGR - Gulberg menu in Lahore - Foodpanda",
+      "count": 1,
+      "winningCompetitorCount": 1
+    },
+    {
+      "url": "https://www.foodpanda.pk/restaurant/dh3u/smash-gulberg#:~:text=925.%20Juicy%20fiery%20and%20fantastic%20White%20piece,*%20The%20Original%20Oklahoma%20Sheikh.%20from%20Rs.",
+      "domain": "foodpanda.pk",
+      "title": "SMASH - Gulberg menu in Lahore - Foodpanda",
+      "count": 1,
+      "winningCompetitorCount": 1
+    },
+    {
+      "url": "https://www.foodpanda.pk/restaurant/dh3u/smash-gulberg#:~:text=Crisp%20green%20iceberg%2C%20loaded%20with%20cheese%20and,sandwich%20now%20comes%20in%20a%20baby%20serving.",
+      "domain": "foodpanda.pk",
+      "title": "SMASH - Gulberg menu in Lahore - Foodpanda",
+      "count": 1,
+      "winningCompetitorCount": 1
+    },
+    {
+      "url": "https://www.lahoreeatery.com/blogs/lahore-food-guide/best-beef-burgers-lahore#:~:text=Perfect%20for%3AThick%20pattiesOutdoor%20seatingWings%20too.%20For%20a,%F0%9F%93%8D%20DHA%20Phase%206%2C%20Lahore.%20Beef%20burgersDHA.",
+      "domain": "lahoreeatery.com",
+      "title": "Best Beef Burgers in Lahore (2026): 9 Places & What to Order",
+      "count": 1,
+      "winningCompetitorCount": 1
+    },
+    {
+      "url": "https://pakscore.pk/lahore/restaurants/burgers?price=luxury",
+      "domain": "pakscore.pk",
+      "title": "Best premium Burgers in Lahore | PakScore",
+      "count": 1,
+      "winningCompetitorCount": 1
+    },
+    {
+      "url": "https://wanderlog.com/place/details/15922372",
+      "domain": "wanderlog.com",
+      "title": "Brim Burgers, Lahore, Pakistan - Reviews, Ratings, Tips and Why You Should Go – Wanderlog",
+      "count": 1,
+      "winningCompetitorCount": 1
+    },
+    {
+      "url": "https://wanderlog.com/place/details/15922372/brim-burgers",
+      "domain": "wanderlog.com",
+      "title": "Brim Burgers, Lahore, Pakistan - Reviews, Ratings, Tips and Why You Should Go – Wanderlog",
+      "count": 1,
+      "winningCompetitorCount": 1
+    },
+    {
+      "url": "https://www.foodpanda.pk/chain/cj6jq/brim-burgers",
+      "domain": "foodpanda.pk",
+      "title": "BRIM Burgers menu delivery | Order food online | foodpanda",
+      "count": 1,
+      "winningCompetitorCount": 1
+    },
+    {
+      "url": "https://www.foodpanda.pk/restaurant/n32f/brim-burgers-mall-one/reviews",
+      "domain": "foodpanda.pk",
+      "title": "Reviews Brim Burgers - Mall One | foodpanda Pakistan",
+      "count": 1,
+      "winningCompetitorCount": 1
+    },
+    {
+      "url": "https://wanderlog.com/place/details/15922372?utm_source=chatgpt.com",
+      "domain": "wanderlog.com",
+      "title": "Brim Burgers, Lahore, Pakistan - Reviews, Ratings, Tips and Why You Should Go – Wanderlog",
+      "count": 1,
+      "winningCompetitorCount": 1
+    },
+    {
+      "url": "https://wanderlog.com/place/details/15922372/brim-burgers?utm_source=chatgpt.com",
+      "domain": "wanderlog.com",
+      "title": "Brim Burgers, Lahore, Pakistan - Reviews, Ratings, Tips and Why You Should Go – Wanderlog",
+      "count": 1,
+      "winningCompetitorCount": 1
+    },
+    {
+      "url": "https://www.foodpanda.pk/chain/cj6jq/brim-burgers?utm_source=chatgpt.com",
+      "domain": "foodpanda.pk",
+      "title": "BRIM Burgers menu delivery | Order food online | foodpanda",
+      "count": 1,
+      "winningCompetitorCount": 1
+    },
+    {
+      "url": "https://www.foodpanda.pk/restaurant/n32f/brim-burgers-mall-one/reviews?utm_source=chatgpt.com",
+      "domain": "foodpanda.pk",
+      "title": "Reviews Brim Burgers - Mall One | foodpanda Pakistan",
+      "count": 1,
+      "winningCompetitorCount": 1
+    },
+    {
+      "url": "https://pakscore.pk/lahore/restaurants/burgers?price=luxury&utm_source=chatgpt.com",
+      "domain": "pakscore.pk",
+      "title": "Best premium Burgers in Lahore | PakScore",
+      "count": 1,
+      "winningCompetitorCount": 1
+    },
+    {
+      "url": "https://brimburgers.pk/?utm_source=chatgpt.com",
+      "domain": "brimburgers.pk",
+      "title": "Smash Burgers, Fries & Hot Dogs in Pakistan | Brim Burgers",
+      "count": 1,
+      "winningCompetitorCount": 1
+    },
+    {
+      "url": "https://restaurantguru.com/Brim-Burgers-Lahore-2?utm_source=chatgpt.com",
+      "domain": "restaurantguru.com",
+      "title": "Brim Burgers, Lahore - Restaurant menu, prices and reviews",
+      "count": 1,
+      "winningCompetitorCount": 1
+    },
+    {
+      "url": "https://restaurantguru.com/Daily-Deli-Co-Gulberg-Lahore?utm_source=chatgpt.com",
+      "domain": "restaurantguru.com",
+      "title": "Daily Deli Co. (Gulberg), Lahore - Restaurant menu, prices and reviews",
+      "count": 1,
+      "winningCompetitorCount": 1
+    },
+    {
+      "url": "https://alexionapi.research.sts.org/local-food-guide?utm_source=chatgpt.com",
+      "domain": "alexionapi.research.sts.org",
+      "title": "The Secret to Finding the Best Sandwich Near Me—Beyond the Obvious",
+      "count": 1,
+      "winningCompetitorCount": 1
+    },
+    {
+      "url": "https://www.sfda.gov.sa/sites/default/files/2026-04/%D9%85%D9%86%D8%B4%D8%A2%D8%AA%20%D9%84%D8%AD%D9%88%D9%85%20%D8%A7%D9%84%D8%A3%D8%A8%D9%82%D8%A7%D8%B17%20%20-%20%20Copy%20%281%29.pdf?utm_source=chatgpt.com#page=2",
+      "domain": "sfda.gov.sa",
+      "title": "<visual_element id=\"e1\">",
+      "count": 1,
+      "winningCompetitorCount": 1
+    },
+    {
+      "url": "https://articlegateway.com/index.php/JMDC/article/download/7920/7455/13141?utm_source=chatgpt.com#page=10",
+      "domain": "articlegateway.com",
+      "title": "# APPENDIX\n\n## Menu Shared With Participants\n\n**In",
+      "count": 1,
+      "winningCompetitorCount": 1
+    },
+    {
+      "url": "https://www.researchgate.net/publication/388758294_DISH_NAMES_AND_CULTURAL_DISCONNECT_ANALYZING_MENU_LANGUAGE_IN_BALTISTAN_PAKISTAN?utm_source=chatgpt.com",
+      "domain": "researchgate.net",
+      "title": "(PDF) DISH NAMES AND CULTURAL DISCONNECT: ANALYZING MENU LANGUAGE IN BALTISTAN, PAKISTAN",
+      "count": 1,
+      "winningCompetitorCount": 1
+    },
+    {
+      "url": "https://visitlahore.com/restaurants/howdy/",
+      "domain": "visitlahore.com",
+      "title": "Howdy | Visit Lahore",
+      "count": 1,
+      "winningCompetitorCount": 1
+    },
+    {
+      "url": "https://wanderlog.com/place/details/11469603/steakaway-gulberg-burgers--steaks",
+      "domain": "wanderlog.com",
+      "title": "SteakAway - Gulberg (Burgers & Steaks), Lahore, Pakistan - Reviews, Ratings, Tips and Why You Should Go – Wanderlog",
+      "count": 1,
+      "winningCompetitorCount": 1
+    },
+    {
+      "url": "https://wanderlog.com/place/details/11469603/steak-away-gulberg-burgers--steaks",
+      "domain": "wanderlog.com",
+      "title": "SteakAway - Gulberg (Burgers & Steaks), Lahore, Pakistan - Reviews, Ratings, Tips and Why You Should Go – Wanderlog",
+      "count": 1,
+      "winningCompetitorCount": 1
+    },
+    {
+      "url": "https://mulk.pk/listings/zoro-burger-gulberg?utm_source=chatgpt.com",
+      "domain": "mulk.pk",
+      "title": "Zoro Burger (Gulberg) — Burger restaurant in Lahore | Mulk",
+      "count": 1,
+      "winningCompetitorCount": 1
+    },
+    {
+      "url": "https://visitlahore.com/restaurants/howdy/?utm_source=chatgpt.com",
+      "domain": "visitlahore.com",
+      "title": "Howdy | Visit Lahore",
+      "count": 1,
+      "winningCompetitorCount": 1
+    },
+    {
+      "url": "https://wanderlog.com/place/details/11469603/steakaway-gulberg-burgers--steaks?utm_source=chatgpt.com",
+      "domain": "wanderlog.com",
+      "title": "SteakAway - Gulberg (Burgers & Steaks), Lahore, Pakistan - Reviews, Ratings, Tips and Why You Should Go – Wanderlog",
+      "count": 1,
+      "winningCompetitorCount": 1
+    },
+    {
+      "url": "https://wanderlog.com/place/details/11469603/steak-away-gulberg-burgers--steaks?utm_source=chatgpt.com",
+      "domain": "wanderlog.com",
+      "title": "SteakAway - Gulberg (Burgers & Steaks), Lahore, Pakistan - Reviews, Ratings, Tips and Why You Should Go – Wanderlog",
+      "count": 1,
+      "winningCompetitorCount": 1
+    },
+    {
+      "url": "https://wanderlog.com/place/details/9783904/hn-foods?utm_source=chatgpt.com",
+      "domain": "wanderlog.com",
+      "title": "HN FOODS, Lahore, Pakistan - Reviews, Ratings, Tips and Why You Should Go – Wanderlog",
+      "count": 1,
+      "winningCompetitorCount": 1
+    },
+    {
+      "url": "https://chakorventures.com/best-fast-food-restaurants-in-lahore-to-try/?utm_source=chatgpt.com",
+      "domain": "chakorventures.com",
+      "title": "Best Fast Food Restaurants in Lahore to Try in 2026",
+      "count": 1,
+      "winningCompetitorCount": 1
+    },
+    {
+      "url": "https://restaurantguru.com/Dajaj-Broast-GULBERG-2-Lahore?utm_source=chatgpt.com",
+      "domain": "restaurantguru.com",
+      "title": "Dajaj Broast GULBERG-2, Lahore - Restaurant menu, prices and reviews",
+      "count": 1,
+      "winningCompetitorCount": 1
+    },
+    {
+      "url": "https://pk.worldorgs.com/catalog/lahore/american-restaurant/burger-lab?utm_source=chatgpt.com",
+      "domain": "pk.worldorgs.com",
+      "title": "Burger Lab, Lahore: phone, address, hours",
+      "count": 1,
+      "winningCompetitorCount": 1
+    },
+    {
+      "url": "https://pk.worldorgs.com/catalog/lahore/hamburger-restaurant/big-burger?utm_source=chatgpt.com",
+      "domain": "pk.worldorgs.com",
+      "title": "Big Burger in the city Lahore",
+      "count": 1,
+      "winningCompetitorCount": 1
+    },
+    {
+      "url": "https://pakistanbmj.com/journal/index.php/pbmj/article/download/547/501?utm_source=chatgpt.com#page=3",
+      "domain": "pakistanbmj.com",
+      "title": "Association of Obesity with Food Choices among Children Between Age Group of.cdr",
+      "count": 1,
+      "winningCompetitorCount": 1
+    },
+    {
+      "url": "https://londonmelt.com/food-delivery-gulberg-lahore/",
+      "domain": "londonmelt.com",
+      "title": "Pizza, Burger & Fast Food Delivery in Gulberg, Lahore | London Melt",
+      "count": 1,
+      "winningCompetitorCount": 1
+    },
+    {
+      "url": "https://www.londonmelt.com/food-delivery-gulberg-lahore/",
+      "domain": "londonmelt.com",
+      "title": "Pizza, Burger & Fast Food Delivery in Gulberg, Lahore | London Melt",
+      "count": 1,
+      "winningCompetitorCount": 1
+    },
+    {
+      "url": "https://www.foodpanda.pk/restaurant/w3fs/the-burger-cart-gulberg-odr",
+      "domain": "foodpanda.pk",
+      "title": "The Burger Cart ( Gulberg ) ODR menu in Lahore | Food Delivery Lahore | foodpanda",
+      "count": 1,
+      "winningCompetitorCount": 1
+    },
+    {
+      "url": "https://www.foodpanda.pk/city/lahore/area/gulberg?page=2",
+      "domain": "foodpanda.pk",
+      "title": "Gulberg restaurants - food delivery in Lahore | foodpanda",
+      "count": 1,
+      "winningCompetitorCount": 1
+    },
+    {
+      "url": "https://restaurantguru.com/Burger-Lab-Gulberg-Lahore-Lahore",
+      "domain": "restaurantguru.com",
+      "title": "Burger Lab Gulberg Lahore, Lahore - Restaurant menu, prices and reviews",
+      "count": 1,
+      "winningCompetitorCount": 1
+    },
+    {
+      "url": "https://hungry.com.pk/listing/ny212-gulberg/",
+      "domain": "hungry.com.pk",
+      "title": "NY212 Gulberg Lahore Menu, Deals & Contact | Hungry.com.pk",
+      "count": 1,
+      "winningCompetitorCount": 1
+    },
+    {
+      "url": "https://londonmelt.com/food-delivery-gulberg-lahore/?utm_source=chatgpt.com",
+      "domain": "londonmelt.com",
+      "title": "Pizza, Burger & Fast Food Delivery in Gulberg, Lahore | London Melt",
+      "count": 1,
+      "winningCompetitorCount": 1
+    },
+    {
+      "url": "https://www.londonmelt.com/food-delivery-gulberg-lahore/?utm_source=chatgpt.com",
+      "domain": "londonmelt.com",
+      "title": "Pizza, Burger & Fast Food Delivery in Gulberg, Lahore | London Melt",
+      "count": 1,
+      "winningCompetitorCount": 1
+    },
+    {
+      "url": "https://www.foodpanda.pk/restaurant/w3fs/the-burger-cart-gulberg-odr?utm_source=chatgpt.com",
+      "domain": "foodpanda.pk",
+      "title": "The Burger Cart ( Gulberg ) ODR menu in Lahore | Food Delivery Lahore | foodpanda",
+      "count": 1,
+      "winningCompetitorCount": 1
+    },
+    {
+      "url": "https://www.foodpanda.pk/restaurant/a34d/burger-lab-gulberg-lhr?utm_source=chatgpt.com",
+      "domain": "foodpanda.pk",
+      "title": "Burger Lab – Gulberg LHR menu in Lahore | Food Delivery Lahore | foodpanda",
+      "count": 1,
+      "winningCompetitorCount": 1
+    },
+    {
+      "url": "https://www.foodpanda.pk/restaurant/fuei/meg-gulberg?utm_source=chatgpt.com",
+      "domain": "foodpanda.pk",
+      "title": "MEG - Gulberg menu in Lahore | Food Delivery Lahore | foodpanda",
+      "count": 1,
+      "winningCompetitorCount": 1
+    },
+    {
+      "url": "https://www.foodpanda.pk/city/lahore/area/gulberg?page=2&utm_source=chatgpt.com",
+      "domain": "foodpanda.pk",
+      "title": "Gulberg restaurants - food delivery in Lahore | foodpanda",
+      "count": 1,
+      "winningCompetitorCount": 1
+    },
+    {
+      "url": "https://restaurantguru.com/Burger-Lab-Gulberg-Lahore-Lahore?utm_source=chatgpt.com",
+      "domain": "restaurantguru.com",
+      "title": "Burger Lab Gulberg Lahore, Lahore - Restaurant menu, prices and reviews",
+      "count": 1,
+      "winningCompetitorCount": 1
+    },
+    {
+      "url": "https://hungry.com.pk/listing/ny212-gulberg/?utm_source=chatgpt.com",
+      "domain": "hungry.com.pk",
+      "title": "NY212 Gulberg Lahore Menu, Deals & Contact | Hungry.com.pk",
+      "count": 1,
+      "winningCompetitorCount": 1
+    },
+    {
+      "url": "https://alexionapi.research.sts.org/restaurants-open-near-me?utm_source=chatgpt.com",
+      "domain": "alexionapi.research.sts.org",
+      "title": "Where to Find Food Open Near Me: The Smart Guide to Late-Night Eats",
+      "count": 1,
+      "winningCompetitorCount": 1
+    },
+    {
+      "url": "https://alexionapi.research.sts.org/dining-near-me?utm_source=chatgpt.com",
+      "domain": "alexionapi.research.sts.org",
+      "title": "Where to Eat Now: Your Smart Guide to Finding Places Near Me That Are Open to Eat",
+      "count": 1,
+      "winningCompetitorCount": 1
+    },
+    {
+      "url": "https://oldsfda.sfda.gov.sa/sites/default/files/2026-04/%D9%85%D9%86%D8%B4%D8%A2%D8%AA%20%D9%84%D8%AD%D9%88%D9%85%20%D8%A7%D9%84%D8%A3%D8%A8%D9%82%D8%A7%D8%B18%20%20-%20%20Copy%20%281%29.pdf?utm_source=chatgpt.com#page=2",
+      "domain": "oldsfda.sfda.gov.sa",
+      "title": "Logos at top of page:",
+      "count": 1,
+      "winningCompetitorCount": 1
+    },
+    {
+      "url": "https://grubshackpk.com/",
+      "domain": "grubshackpk.com",
+      "title": "Grub Shack | Smash Burgers, Chicken & Combos",
+      "count": 1,
+      "winningCompetitorCount": 1
+    },
+    {
+      "url": "https://zoroburger.com/index.html",
+      "domain": "zoroburger.com",
+      "title": "Zoro Burger - Ultimate Flavor Feast",
+      "count": 1,
+      "winningCompetitorCount": 1
+    },
+    {
+      "url": "https://www.foodpanda.pk/chain/ck1er/rizwan-burger",
+      "domain": "foodpanda.pk",
+      "title": "Rizwan Burger menu delivery | Order food online | foodpanda",
+      "count": 1,
+      "winningCompetitorCount": 1
+    },
+    {
+      "url": "https://truehelpers.com/restaurant/bao-fast-food-burgers-gulberg-sector-149",
+      "domain": "truehelpers.com",
+      "title": "Bao Fast Food & Burgers — Gulberg Sector 149 Lahore",
+      "count": 1,
+      "winningCompetitorCount": 1
+    },
+    {
+      "url": "https://www.foodpanda.pk/city/lahore/cuisine/fast-food",
+      "domain": "foodpanda.pk",
+      "title": "Order from the best Fast Food restaurants in Lahore",
+      "count": 1,
+      "winningCompetitorCount": 1
+    },
+    {
+      "url": "https://burgeroclock.com.pk/",
+      "domain": "burgeroclock.com.pk",
+      "title": "Best Premium Burgers in Karachi & Lahore | Burger O'Clock",
+      "count": 1,
+      "winningCompetitorCount": 1
+    },
+    {
+      "url": "https://www.tripadvisor.ca/Restaurants-g295413-c10646-Lahore_Punjab_Province.html",
+      "domain": "tripadvisor.ca",
+      "title": "THE BEST Fast Food in Lahore (Updated 2026)",
+      "count": 1,
+      "winningCompetitorCount": 1
+    },
+    {
+      "url": "https://www.devour.com.pk/",
+      "domain": "devour.com.pk",
+      "title": "Devour : Online Ordering",
+      "count": 1,
+      "winningCompetitorCount": 1
+    },
+    {
+      "url": "https://resturentweb-gules.vercel.app/",
+      "domain": "resturentweb-gules.vercel.app",
+      "title": "Hot burgers, crispy sides, fast delivery.",
+      "count": 1,
+      "winningCompetitorCount": 1
+    },
+    {
+      "url": "https://steakboxpk.com/",
+      "domain": "steakboxpk.com",
+      "title": "SteakBox | Premium Steakhouse & Burger Joint - It's Over 9000!",
+      "count": 1,
       "winningCompetitorCount": 1
     }
   ],
   "humanSummary": [
-    "Recommended in 7 of 12 customer searches (mentioned in 7 of 12).",
-    "MEG appeared 6 times and beat SMASH 5 times.",
-    "Average recommendation position for SMASH: #3."
+    "Recommended in 5 of 13 customer searches (mentioned in 8 of 13).",
+    "Zoro Burger appeared 12 times and beat SMASH 9 times.",
+    "Average recommendation position for SMASH: #3.4."
   ],
-  "collectedAt": "2026-12-12T14:10:21.665Z"
+  "collectedAt": "2026-12-12T21:27:15.163Z"
 }

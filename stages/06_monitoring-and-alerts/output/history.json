@@ -1,0 +1,12 @@
+[
+  {
+    "at": "2026-12-12T21:05:55.822Z",
+    "recommendedCount": 7,
+    "totalQueries": 18,
+    "topRival": {
+      "name": "Zoro Burger",
+      "recommendedCount": 12
+    },
+    "trigger": "manual"
+  }
+]

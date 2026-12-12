@@ -49,38 +49,70 @@ function readLocalAlertState() {
 	return { stage06Out, configFile, config, lastReceipt, lastPayload };
 }
 
-function buildAlertPreview(): string {
+type AlertLanguage = "en" | "ur";
+
+/** WhatsApp alert text. "ur" is Roman Urdu, the way most Lahore owners text. */
+function buildAlertPreview(language: AlertLanguage = "en"): string {
 	const bundle = loadPickedBundle();
 	const biz = bundle.business;
 	const ov = bundle.overview;
 	const topComp = ov.topCompetitor;
 	const topAction = bundle.actions[0];
-	const journey = bundle.customerJourneys[0];
+	// Sites AI used in the most answers (a link count would favour one long answer).
+	const citedSites = [...(bundle.olostep.aiCitedDomains ?? [])]
+		.sort((a, b) => (b.answers ?? 0) - (a.answers ?? 0) || b.citations - a.citations)
+		.slice(0, 3)
+		.map((d) => d.domain);
+	const engines = (ov.enginesTested ?? [])
+		.map((e) => ({ chatgpt: "ChatGPT", perplexity: "Perplexity", gemini: "Gemini" })[e] ?? e)
+		.join(", ")
+		.replace(/, ([^,]*)$/, language === "ur" ? " aur $1" : " and $1");
+	const questions = ov.questionsCount ?? bundle.queries.length;
 
 	if (ov.totalQueries === 0) {
 		return "";
 	}
 
+	const rivalPicks = topComp ? (topComp.recommendedCount ?? topComp.beatTargetCount) : 0;
+
+	if (language === "ur") {
+		const lines = [
+			`*PICKED AI report: ${biz.name}* (${biz.neighborhood || biz.city})`,
+			"",
+			`Humne ${engines || "AI apps"} se wohi ${questions} sawal pooche jo aap ke customers poochte hain.`,
+			"",
+			`• AI ne ${ov.totalQueries} jawabon mein se ${ov.recommendedCount} mein ${biz.name} ko chuna.`,
+		];
+		if (topComp && rivalPicks) {
+			lines.push(`• ${topComp.name} ko ${rivalPicks} mein chuna.`);
+		}
+		if (citedSites.length > 0) {
+			lines.push(`• AI ne sab se zyada yeh sites parhi: ${citedSites.join(", ")}`);
+		}
+		if (topAction) {
+			lines.push(`• Sab se pehle yeh karein: ${topAction.title}`);
+		}
+		lines.push("", 'PICKED kholein aur "What to fix" mein tayyar files dekhein.');
+		return lines.join("\n");
+	}
+
 	const lines = [
-		`*PICKED AI Visibility Alert — ${biz.name}* (${biz.neighborhood || biz.city})`,
+		`*PICKED AI report: ${biz.name}* (${biz.neighborhood || biz.city})`,
 		"",
-		`• *AI Pick Rate:* ${ov.aiVisibilityPct}% (${ov.recommendedCount}/${ov.totalQueries} customer searches)`,
+		`We asked ${engines || "AI apps"} the ${questions} questions your customers ask.`,
+		"",
+		`• AI picked ${biz.name} in ${ov.recommendedCount} of ${ov.totalQueries} answers.`,
 	];
-	if (ov.averagePosition) {
-		lines.push(`• *Avg Position:* #${ov.averagePosition}`);
+	if (topComp && rivalPicks) {
+		lines.push(`• ${topComp.name} was picked in ${rivalPicks}.`);
 	}
-	if (topComp) {
-		lines.push(
-			`• *Top Competitor:* ${topComp.name} (appeared ${topComp.appearances}/${ov.totalQueries}×, beat ${biz.name} ${topComp.beatTargetCount}×)`,
-		);
-	}
-	if (journey?.frictionPoints?.[0]) {
-		lines.push(`• *Website Friction:* ${journey.frictionPoints[0]}`);
+	if (citedSites.length > 0) {
+		lines.push(`• AI read these sites most: ${citedSites.join(", ")}`);
 	}
 	if (topAction) {
-		lines.push(`• *#1 Priority Fix:* ${topAction.title}`);
+		lines.push(`• Fix this first: ${topAction.title}`);
 	}
-	lines.push("", "_Open PICKED -> Why You Lost to inspect verified web sources._");
+	lines.push("", 'Open PICKED and go to "What to fix" for the ready files.');
 	return lines.join("\n");
 }
 
@@ -152,7 +184,8 @@ export async function GET(request: Request) {
 		me,
 		wahaError,
 		recipientPhone: storedPhone,
-		previewText: buildAlertPreview(),
+		previewText: buildAlertPreview("en"),
+		previewTextUrdu: buildAlertPreview("ur"),
 		lastReceipt,
 		lastPayload,
 	});
@@ -166,6 +199,7 @@ export async function POST(request: Request) {
 		const body = (await request.json()) as {
 			action: "start" | "logout" | "savePhone" | "send";
 			recipientPhone?: string;
+			language?: AlertLanguage;
 		};
 
 		if (body.recipientPhone !== undefined) {
@@ -253,7 +287,7 @@ export async function POST(request: Request) {
 				);
 			}
 			const chatId = `${phone}@c.us`;
-			const text = buildAlertPreview();
+			const text = buildAlertPreview(body.language === "ur" ? "ur" : "en");
 			const payload = { session, chatId, text };
 
 			fs.writeFileSync(

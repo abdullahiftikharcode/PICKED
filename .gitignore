@@ -19,3 +19,6 @@ stages/06_monitoring-and-alerts/output/config.json
 stages/06_monitoring-and-alerts/output/alert-receipt.json
 stages/06_monitoring-and-alerts/output/alert-payload.json
 .cursor/
+
+# TypeScript incremental build state (machine-specific; breaks fresh builds if committed)
+*.tsbuildinfo

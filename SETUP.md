@@ -38,7 +38,7 @@ GOOGLE_API_KEY=AIza...
 OPENAI_API_KEY=AIza...
 OPENAI_BASE_URL=https://generativelanguage.googleapis.com/v1beta/openai
 ANALYSIS_LLM_PROVIDER=openai
-ANALYSIS_OPENAI_MODEL=gemini-2.5-flash
+ANALYSIS_OPENAI_MODEL=gemini-3.5-flash-lite
 ANALYSIS_OPENAI_API=chat
 
 # WhatsApp API key shared between PICKED and the WAHA container

@@ -1,28 +1,144 @@
 "use client";
 
 import { EmptyResearchState } from "@/components/empty-research-state";
-import type { PickedBundle } from "@/lib/picked/types";
-import { Card } from "@picked/ui";
-import { formatDate } from "@picked/utils";
 import {
-	CheckCircle2,
-	ExternalLink,
-	ListChecks,
-	MousePointerClick,
-	ShieldCheck,
-	TriangleAlert,
-	User2,
-	XCircle,
-} from "lucide-react";
+	Page,
+	PageIntro,
+	Section,
+	SourceLink,
+	Verdict,
+	domainOf,
+} from "@/components/picked/primitives";
+import type { PickedBundle, PickedJourneyResult } from "@/lib/picked/types";
+import { cn } from "@picked/utils";
+import Link from "next/link";
+import type { ReactNode } from "react";
 
-function priorityBadge(priority: "critical" | "high" | "medium") {
-	if (priority === "critical") {
-		return "border-rose-200 bg-rose-50 text-rose-700 dark:border-rose-900/60 dark:bg-rose-950/30 dark:text-rose-300";
+/**
+ * The app resets focus outlines globally, so links bring their own visible focus.
+ * Standalone links get a 36 px tap height on mobile.
+ */
+const LINK =
+	"min-h-9 rounded-sm sm:min-h-0 focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-offset-2 focus-visible:outline-gray-900 dark:focus-visible:outline-gray-100";
+
+/** What a customer usually looks for, matched against the agent's "missing information" notes. */
+const LOOKED_FOR: Array<[RegExp, string]> = [
+	[/price|pkr|cost/i, "prices"],
+	[/hour|timing/i, "opening hours"],
+	[/deliver/i, "delivery details"],
+	[/phone|contact|whatsapp/i, "a contact number"],
+];
+
+function joinWithOr(items: string[]): string {
+	if (items.length <= 1) return items[0] ?? "";
+	return `${items.slice(0, -1).join(", ")} or ${items[items.length - 1]}`;
+}
+
+/** What the customer could not see, in plain words ("prices", "opening hours"). */
+function missedThings(journey: PickedJourneyResult): string[] {
+	const missingText = journey.missingInformation.join(" ");
+	return LOOKED_FOR.filter(([pattern]) => pattern.test(missingText)).map(([, label]) => label);
+}
+
+/** "Multi-step picker ..." -> "multi-step picker ...", leaving names and acronyms alone. */
+function lowerFirst(text: string): string {
+	return /^[A-Z][a-z]/.test(text) ? text.charAt(0).toLowerCase() + text.slice(1) : text;
+}
+
+/**
+ * The page's one-sentence finding: what a customer runs into first (the agent's first friction point),
+ * falling back to what they could not find.
+ */
+function journeyFinding(journey: PickedJourneyResult): string {
+	const site = domainOf(journey.websiteUrl);
+	const friction = journey.frictionPoints[0]?.trim().replace(/\.$/, "");
+	if (friction) return `What a customer runs into on ${site}: ${lowerFirst(friction)}.`;
+
+	const missed = missedThings(journey);
+	const steps = journey.stepCount ?? null;
+
+	if (journey.goalCompleted) {
+		const base = `A customer did what they came to do on ${site}${steps ? ` in ${steps} steps` : ""}`;
+		return missed.length > 0 ? `${base}, but could not find ${joinWithOr(missed)}.` : `${base}.`;
 	}
-	if (priority === "high") {
-		return "border-amber-200 bg-amber-50 text-amber-700 dark:border-amber-900/60 dark:bg-amber-950/30 dark:text-amber-300";
+	const after = steps ? ` after ${steps} steps` : "";
+	return missed.length > 0
+		? `A customer could not find ${joinWithOr(missed)} on ${site}${after}.`
+		: `A customer could not finish what they came to do on ${site}${after}.`;
+}
+
+const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+
+/** "12:19 am, 13 Dec", built by hand so server and browser render the same text. */
+function formatWhen(iso: string): string {
+	const date = new Date(iso);
+	if (Number.isNaN(date.getTime())) return iso;
+	const h = date.getHours();
+	const m = String(date.getMinutes()).padStart(2, "0");
+	return `${h % 12 || 12}:${m} ${h >= 12 ? "pm" : "am"}, ${date.getDate()} ${MONTHS[date.getMonth()]}`;
+}
+
+function formatDuration(seconds?: number): string | null {
+	if (seconds == null || !Number.isFinite(seconds)) return null;
+	const total = Math.round(seconds);
+	if (total < 60) return `${total} s`;
+	const minutes = Math.floor(total / 60);
+	const rest = total % 60;
+	return rest ? `${minutes} min ${rest} s` : `${minutes} min`;
+}
+
+/** "sampleBurgersAndPrices" -> "Sample burgers and prices" */
+function humanizeKey(key: string): string {
+	const spaced = key
+		.replace(/[_-]+/g, " ")
+		.replace(/([a-z0-9])([A-Z])/g, "$1 $2")
+		.trim()
+		.toLowerCase();
+	return spaced.charAt(0).toUpperCase() + spaced.slice(1);
+}
+
+/** "foodpanda.pk/restaurant/smash-gulberg": domain plus path, so two links to one site differ. */
+function shortUrl(url: string): string {
+	try {
+		const u = new URL(url);
+		const path = u.pathname.replace(/\/$/, "");
+		return `${u.hostname.replace(/^www\./, "")}${path}`;
+	} catch {
+		return url;
 	}
-	return "border-stone-200 bg-stone-100 text-stone-700 dark:border-gray-800 dark:bg-neutral-900 dark:text-gray-300";
+}
+
+function formatValue(value: unknown): string {
+	if (Array.isArray(value)) return value.map((v) => formatValue(v)).join(", ");
+	if (value !== null && typeof value === "object") return JSON.stringify(value);
+	return String(value);
+}
+
+/** The agent sometimes numbers its own steps ("1. Opened ..."); the list numbers them already. */
+function cleanStep(step: string): string {
+	return step.replace(/^\s*\d+[.)]\s*/, "");
+}
+
+/** The plain-words version of item `idx` when Stage 05 wrote one, else the agent's raw note. */
+function plainAt(plain: string[] | undefined, raw: string[], idx: number): string {
+	const text = plain?.[idx]?.trim();
+	return text ? text : (raw[idx] ?? "");
+}
+
+/** A row in a short list whose dot color carries meaning. */
+function MarkedRow({ tone, children }: { tone: "bad" | "warn"; children: ReactNode }) {
+	return (
+		<li className="flex gap-3 py-3 first:pt-0 last:pb-0">
+			<span
+				aria-hidden
+				className={cn(
+					"mt-[0.55rem] size-1.5 shrink-0 rounded-full",
+					tone === "bad" ? "bg-rose-500" : "bg-amber-500",
+				)}
+			/>
+			<span className="text-[15px] leading-relaxed text-gray-800 dark:text-gray-200">{children}</span>
+		</li>
+	);
 }
 
 export function CustomerJourneyClient({ bundle }: { bundle: PickedBundle }) {
@@ -31,212 +147,227 @@ export function CustomerJourneyClient({ bundle }: { bundle: PickedBundle }) {
 
 	if (!journey) {
 		return (
-			<div className="web-page-wide">
-				<div className="web-page-wide-inner">
-					<EmptyResearchState
-						kind="journey"
-						businessName={
-							business.id !== "unconfigured" ? business.name : undefined
-						}
-					/>
-				</div>
-			</div>
+			<Page>
+				<PageIntro
+					title="Customer journey"
+					summary="What happens when a customer tries to order on your website."
+				/>
+				<EmptyResearchState
+					kind="journey"
+					businessName={business.id !== "unconfigured" ? business.name : undefined}
+				/>
+			</Page>
 		);
 	}
 
 	const discoveredEntries = Object.entries(journey.discoveredInformation ?? {});
+	const duration = formatDuration(journey.durationSeconds);
+	const model = (journey as PickedJourneyResult & { model?: string }).model;
+	const effort =
+		journey.stepCount != null
+			? `${journey.stepCount} steps${duration ? ` in ${duration}` : ""}`
+			: duration
+				? `Took ${duration}`
+				: null;
+	const metaParts = [
+		model ? `Robot shopper (${model})` : "Robot shopper",
+		effort,
+		`Ran at ${formatWhen(journey.collectedAt)}`,
+	].filter((part): part is string => Boolean(part));
+	const hasBlockers =
+		journey.missingInformation.length > 0 || journey.frictionPoints.length > 0;
+	const missed = missedThings(journey);
+	const plain = journey.plain;
+	const headline = journey.headline?.trim() || plain?.headline?.trim() || journeyFinding(journey);
+	const advice = plain?.advice?.trim() || journey.finalRecommendation;
 
 	return (
-		<div className="web-page-wide">
-			<div className="web-page-wide-inner">
-				<div className="ui-stagger space-y-5 sm:space-y-6">
-					{/* Persona Header Card */}
-					<Card className="p-5 lg:p-6">
-						<div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
-							<div className="space-y-2">
-								<div className="flex flex-wrap items-center gap-2">
-									<span className="inline-flex items-center gap-1.5 rounded-full bg-stone-100 px-2.5 py-0.5 text-xs font-medium text-gray-800 dark:bg-neutral-900 dark:text-gray-200">
-										<User2 className="h-3.5 w-3.5" />
-										Persona: {journey.personaName}
-									</span>
-									<span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-200 bg-emerald-50 px-2.5 py-0.5 text-xs font-medium tabular-nums text-emerald-700 dark:border-emerald-900/60 dark:bg-emerald-950/30 dark:text-emerald-300">
-										<ShieldCheck className="h-3.5 w-3.5" />
-										Observer-only browser simulation
-										{journey.stepCount != null &&
-											` · ${journey.stepCount} steps`}
-										{journey.durationSeconds != null &&
-											` · ${journey.durationSeconds}s`}
-									</span>
-								</div>
+		<Page>
+			<PageIntro title="Customer journey" summary={headline} />
 
-								<h2 className="text-base font-semibold tracking-tight text-gray-950 sm:text-lg dark:text-gray-50">
-									Goal: {journey.personaObjective}
-								</h2>
-
-								<p className="text-xs text-muted-foreground">
-									Target site:{" "}
-									<a
-										href={journey.websiteUrl}
-										target="_blank"
-										rel="noreferrer"
-										className="underline hover:text-gray-900 dark:hover:text-gray-100"
-									>
-										{journey.websiteUrl}
-									</a>{" "}
-									· Run at {formatDate(journey.collectedAt)}
-								</p>
-							</div>
-
-							<div className="shrink-0 rounded-[var(--app-radius)] border border-amber-200/80 bg-amber-50/70 px-4 py-3 dark:border-amber-900/50 dark:bg-amber-950/20">
-								<p className="text-[11px] font-semibold uppercase tracking-[0.08em] text-amber-800 dark:text-amber-300">
-									Primary CTA Seen
-								</p>
-								<p className="mt-1 flex items-center gap-1.5 text-sm font-semibold text-gray-900 dark:text-gray-100">
-									<MousePointerClick className="h-4 w-4 text-amber-600" />
-									{journey.ctaFound || "None"}
-								</p>
-							</div>
-						</div>
-					</Card>
-
-					{/* Simulated Journey Checklist + Friction */}
-					<div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
-						<Card className="p-5 lg:p-6">
-							<div className="flex items-center gap-2">
-								<ListChecks className="h-4 w-4 text-gray-600 dark:text-gray-300" />
-								<h2 className="text-base font-semibold tracking-tight text-gray-900 sm:text-lg dark:text-gray-100">
-									Simulated Journey Observations
-								</h2>
-							</div>
-							<p className="mt-1 text-xs text-muted-foreground">
-								Step-by-step path observed on {business.name}&apos;s live website.
-							</p>
-
-							<ul className="mt-4 space-y-2.5">
-								{journey.steps.map((step) => (
-									<li
-										key={step}
-										className="ui-list-item flex items-start gap-2.5 rounded-[var(--app-radius)] border border-gray-100 bg-white px-3.5 py-2.5 text-xs leading-relaxed dark:border-gray-800 dark:bg-neutral-950"
-									>
-										<CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-500" />
-										<span className="text-gray-800 dark:text-gray-200">{step}</span>
-									</li>
-								))}
-								{journey.frictionPoints.map((fp) => (
-									<li
-										key={fp}
-										className="ui-list-item flex items-start gap-2.5 rounded-[var(--app-radius)] border border-rose-200/80 bg-rose-50/50 px-3.5 py-2.5 text-xs leading-relaxed dark:border-rose-900/50 dark:bg-rose-950/20"
-									>
-										<XCircle className="mt-0.5 h-4 w-4 shrink-0 text-rose-500" />
-										<span className="font-medium text-rose-900 dark:text-rose-200">
-											{fp}
-										</span>
-									</li>
-								))}
-								{journey.missingInformation.map((mi) => (
-									<li
-										key={mi}
-										className="ui-list-item flex items-start gap-2.5 rounded-[var(--app-radius)] border border-amber-200/80 bg-amber-50/50 px-3.5 py-2.5 text-xs leading-relaxed dark:border-amber-900/50 dark:bg-amber-950/20"
-									>
-										<TriangleAlert className="mt-0.5 h-4 w-4 shrink-0 text-amber-500" />
-										<span className="text-amber-950 dark:text-amber-200">
-											Missing / buried: {mi}
-										</span>
-									</li>
-								))}
-							</ul>
-						</Card>
-
-						<Card className="flex flex-col justify-between p-5 lg:p-6">
-							<div>
-								<h2 className="text-base font-semibold tracking-tight text-gray-900 sm:text-lg dark:text-gray-100">
-									Customer Friction & Discovered Facts
-								</h2>
-								<p className="mt-1 text-xs text-muted-foreground">
-									What the simulated shopper found and where they experienced friction on the live site.
-								</p>
-
-								<div className="mt-4 space-y-2.5">
-									{discoveredEntries.map(([key, value]) => (
-										<div
-											key={key}
-											className="rounded-[var(--app-radius)] border border-gray-100 bg-stone-50/70 p-3 dark:border-gray-800 dark:bg-neutral-900/60"
-										>
-											<p className="text-[10px] font-semibold uppercase tracking-[0.08em] text-muted-foreground">
-												{key.replace(/([A-Z])/g, " $1")}
-											</p>
-											<p className="mt-1 text-xs text-gray-800 dark:text-gray-200">
-												{String(value)}
-											</p>
-										</div>
-									))}
-								</div>
-							</div>
-
-							<div className="mt-4 rounded-[var(--app-radius)] border border-gray-200/80 bg-white p-3.5 dark:border-gray-800 dark:bg-neutral-950">
-								<p className="text-[11px] font-semibold uppercase tracking-[0.08em] text-muted-foreground">
-									Browser Agent Verdict
-								</p>
-								<p className="mt-1 text-xs leading-relaxed text-gray-800 dark:text-gray-200">
-									{journey.finalRecommendation}
-								</p>
-							</div>
-						</Card>
+			{/* The test: who, what they wanted, and whether they got it */}
+			<Section>
+				<div className="space-y-6">
+					<div className="flex flex-wrap items-center gap-x-5 gap-y-2">
+						<Verdict tone={journey.goalCompleted ? "good" : "bad"}>
+							{journey.goalCompleted ? "Customer got through" : "Customer got stuck"}
+						</Verdict>
+						<p className="flex flex-wrap gap-x-5 gap-y-1 text-xs text-gray-500 tabular-nums dark:text-gray-400">
+							{metaParts.map((part) => (
+								<span key={part}>{part}</span>
+							))}
+						</p>
 					</div>
 
-					{/* Priority Fixes */}
-					<Card className="p-5 lg:p-6">
-						<h2 className="text-base font-semibold tracking-tight text-gray-900 sm:text-lg dark:text-gray-100">
-							Priority Fixes ({actions.length})
-						</h2>
-						<p className="mt-1 text-xs text-muted-foreground">
-							Complete prioritized action plan combining AI discovery, Olostep investigation, and website customer journey friction.
-						</p>
+					<dl className="space-y-4">
+						<div className="space-y-1">
+							<dt className="text-xs text-gray-500 dark:text-gray-400">The robot shopper played</dt>
+							<dd className="text-[15px] font-medium text-gray-900 dark:text-gray-100">
+								{journey.personaName}
+							</dd>
+						</div>
+						<div className="space-y-1">
+							<dt className="text-xs text-gray-500 dark:text-gray-400">Their goal</dt>
+							<dd className="max-w-[60ch] text-lg leading-snug font-medium text-pretty text-gray-950 sm:text-xl dark:text-gray-50">
+								{journey.personaObjective}
+							</dd>
+						</div>
+					</dl>
 
-						<div className="mt-4 space-y-3">
-							{actions.map((action, idx) => (
-								<div
-									key={action.id}
-									className="ui-list-item rounded-[var(--app-radius)] border border-gray-100/80 bg-white p-4 dark:border-gray-800 dark:bg-neutral-950"
-								>
-									<div className="flex flex-wrap items-start justify-between gap-2">
-										<p className="text-sm font-semibold text-gray-950 dark:text-gray-50">
-											{idx + 1}. {action.title}
-										</p>
-										<span
-											className={`rounded-full border px-2.5 py-0.5 text-[10px] font-semibold uppercase ${priorityBadge(action.priority)}`}
-										>
-											{action.priority}
-										</span>
-									</div>
-									<p className="mt-2 text-xs leading-relaxed text-gray-700 dark:text-gray-300">
-										{action.reason}
-									</p>
-									<p className="mt-2 text-xs font-medium text-emerald-700 dark:text-emerald-300">
-										Expected impact: {action.expectedImpact}
-									</p>
-									{action.evidence.length > 0 && (
-										<div className="mt-2.5 flex flex-wrap gap-2">
-											{action.evidence.map((ev) => (
-												<a
-													key={ev.sourceUrl}
-													href={ev.sourceUrl}
-													target="_blank"
-													rel="noreferrer"
-													className="inline-flex items-center gap-1 rounded-full border border-gray-200 bg-stone-50 px-2.5 py-0.5 text-[11px] text-gray-600 hover:text-gray-950 dark:border-gray-800 dark:bg-neutral-900 dark:text-gray-300"
-												>
-													<span>{ev.sourceUrl}</span>
-													<ExternalLink className="h-3 w-3" />
-												</a>
-											))}
-										</div>
+				</div>
+			</Section>
+
+			{/* Key friction: what they could not find, what got in the way, what to do */}
+			<Section
+				title={hasBlockers ? "What stopped the customer" : "What the customer saw"}
+				description={
+					hasBlockers
+						? `What got in the way on ${business.name}'s website, and what the customer could not find.`
+						: "The agent found no missing information or friction."
+				}
+			>
+				<div className="space-y-6">
+					{journey.frictionPoints.length > 0 ? (
+						<div className="space-y-3">
+							<h3 className="text-sm font-medium text-gray-500 dark:text-gray-400">Got in the way</h3>
+							<ul className="divide-y divide-gray-100 dark:divide-white/10">
+								{journey.frictionPoints.map((item, idx) => (
+									<MarkedRow key={item} tone="bad">
+										{plainAt(plain?.friction, journey.frictionPoints, idx)}
+									</MarkedRow>
+								))}
+							</ul>
+						</div>
+					) : null}
+
+					{journey.missingInformation.length > 0 ? (
+						<div className="space-y-3">
+							<h3 className="text-sm font-medium text-gray-500 dark:text-gray-400">Could not find</h3>
+							<ul className="divide-y divide-gray-100 dark:divide-white/10">
+								{journey.missingInformation.map((item, idx) => (
+									<MarkedRow key={item} tone="bad">
+										{plainAt(plain?.missing, journey.missingInformation, idx)}
+									</MarkedRow>
+								))}
+							</ul>
+						</div>
+					) : null}
+
+					<div className="rounded-xl bg-stone-50 px-5 py-4 dark:bg-white/5">
+						<p className="text-sm font-medium text-gray-950 dark:text-gray-50">
+							What a customer must do to see a price
+						</p>
+						<p className="mt-0.5 text-xs text-gray-500 dark:text-gray-400">
+							Every extra step loses customers.
+						</p>
+						<p className="mt-1 max-w-[75ch] text-[15px] leading-relaxed text-gray-700 dark:text-gray-300">
+							{advice}
+						</p>
+					</div>
+				</div>
+			</Section>
+
+			<div className="grid grid-cols-1 gap-8 lg:grid-cols-2">
+				{/* Step timeline */}
+				<Section
+					title="Step by step"
+					description={
+						journey.stepCount != null && journey.stepCount > journey.steps.length
+							? `The key moments from the agent's ${journey.stepCount} steps on ${business.name}'s website, in order.`
+							: `What the customer did on ${business.name}'s website, in order.`
+					}
+				>
+					<ol className="space-y-0">
+						{journey.steps.map((step, idx) => (
+							<li key={`${idx}-${step}`} className="relative flex gap-4 pb-5">
+								<span
+									aria-hidden
+									className="absolute top-7 bottom-0 left-3 w-px bg-gray-200 dark:bg-white/10"
+								/>
+								<span className="relative flex size-6 shrink-0 items-center justify-center rounded-full bg-gray-100 text-xs font-medium text-gray-600 tabular-nums dark:bg-white/10 dark:text-gray-300">
+									{idx + 1}
+								</span>
+								<p className="pt-0.5 text-sm leading-relaxed text-gray-700 dark:text-gray-300">
+									{plain?.steps?.[idx]?.trim() || cleanStep(step)}
+								</p>
+							</li>
+						))}
+						<li className="flex gap-4">
+							<span
+								aria-hidden
+								className={cn(
+									"flex size-6 shrink-0 items-center justify-center rounded-full",
+									journey.goalCompleted
+										? "bg-emerald-50 dark:bg-emerald-500/10"
+										: "bg-rose-50 dark:bg-rose-500/10",
+								)}
+							>
+								<span
+									className={cn(
+										"size-2 rounded-full",
+										journey.goalCompleted ? "bg-emerald-500" : "bg-rose-500",
 									)}
+								/>
+							</span>
+							<p
+								className={cn(
+									"pt-0.5 text-sm font-medium",
+									journey.goalCompleted
+										? "text-emerald-700 dark:text-emerald-400"
+										: "text-rose-700 dark:text-rose-400",
+								)}
+							>
+								{journey.goalCompleted
+									? "Got what they came for"
+									: missed.length > 0
+										? `Stuck here, no ${joinWithOr(missed)} seen yet`
+										: "Stuck here"}
+							</p>
+						</li>
+					</ol>
+				</Section>
+
+				{/* What the agent did find */}
+				<Section
+					title="What the customer found"
+					description="Facts the robot shopper could read on the live website."
+				>
+					{discoveredEntries.length > 0 ? (
+						<dl className="divide-y divide-gray-100 dark:divide-white/10">
+							{discoveredEntries.map(([key, value]) => (
+								<div key={key} className="space-y-1 py-3 first:pt-0 last:pb-0">
+									<dt className="text-xs text-gray-500 dark:text-gray-400">{humanizeKey(key)}</dt>
+									<dd className="text-sm leading-relaxed text-gray-800 dark:text-gray-200">
+										{typeof value === "string" && /^https?:\/\/\S+$/.test(value) ? (
+											<SourceLink url={value} label={shortUrl(value)} className={LINK} />
+										) : (
+											formatValue(value)
+										)}
+									</dd>
 								</div>
 							))}
-						</div>
-					</Card>
-				</div>
+						</dl>
+					) : (
+						<p className="text-sm text-gray-500">The agent did not record any facts.</p>
+					)}
+				</Section>
 			</div>
-		</div>
+
+			{/* The fixes live on the fix kit page; one line points there. */}
+			<p className="flex flex-wrap items-center gap-x-2 gap-y-1 px-1 text-[15px] text-gray-600 dark:text-gray-400">
+				{actions.length > 0
+					? `${actions.length} ${actions.length === 1 ? "fix is" : "fixes are"} ready, most important first.`
+					: "The fixes for this page are on the fix kit page."}
+				<Link
+					href="/fix-kit"
+					className={cn(
+						LINK,
+						"inline-flex items-center font-medium text-gray-950 underline decoration-gray-300 underline-offset-4 hover:decoration-gray-500 dark:text-gray-50 dark:decoration-gray-600",
+					)}
+				>
+					See what to fix
+				</Link>
+			</p>
+		</Page>
 	);
 }

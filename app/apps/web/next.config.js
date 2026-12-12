@@ -2,8 +2,17 @@
  * Run `build` or `dev` with `SKIP_ENV_VALIDATION` to skip env validation. This is especially useful
  * for Docker builds.
  */
+import fs from "node:fs";
 import path from "node:path";
 import bundleAnalyzer from "@next/bundle-analyzer";
+
+// Local runs without Docker: load the PICKED root .env (OLOSTEP_API_KEY, model keys), like
+// apps/agent/src/load-root-env.ts. Docker passes the same file through env_file instead.
+// Values already set in the environment win.
+const rootEnvPath = path.join(process.cwd(), "../../../.env");
+if (fs.existsSync(rootEnvPath)) {
+	process.loadEnvFile(rootEnvPath);
+}
 
 const withBundleAnalyzer = bundleAnalyzer({
 	enabled: process.env.ANALYZE === "true",

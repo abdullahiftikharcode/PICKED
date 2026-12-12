@@ -28,6 +28,7 @@
 
 		"Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
 
+	--font-display: var(--font-display-face), var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
 }
 
 
@@ -317,11 +318,25 @@
 
 
 
-	*:focus,
+	/* Mouse focus stays clean; keyboard focus is always visible (WCAG 2.4.7). */
+
+	*:focus {
+
+		outline: none;
+
+	}
 
 	*:focus-visible {
 
-		outline: none;
+		outline: 2px solid var(--color-gray-900);
+
+		outline-offset: 2px;
+
+	}
+
+	.dark *:focus-visible {
+
+		outline-color: var(--color-gray-100);
 
 	}
 
@@ -519,4 +534,9 @@
 		animation: none;
 		opacity: 0.35;
 	}
+}
+/* PICKED: the answer strip fills in once on load (off for reduced motion). */
+@keyframes picked-tile-in {
+	from { opacity: 0; transform: scale(0.6); }
+	to { opacity: 1; transform: scale(1); }
 }

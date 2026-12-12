@@ -1,272 +1,395 @@
 "use client";
 
 import { EmptyResearchState } from "@/components/empty-research-state";
-import type { PickedBundle } from "@/lib/picked/types";
-import { Button, Card } from "@picked/ui";
-import { formatDate } from "@picked/utils";
-import { ArrowRight, ExternalLink, Globe2, Search, ShieldCheck } from "lucide-react";
+import {
+	Chip,
+	ChipList,
+	Page,
+	PageIntro,
+	Section,
+	SourceLink,
+	domainOf,
+} from "@/components/picked/primitives";
+import type { PickedBundle, PickedGapExplanation, PickedOlostepRequest } from "@/lib/picked/types";
+import { Button } from "@picked/ui";
+import { ChevronDown } from "lucide-react";
 import Link from "next/link";
+import type { ReactNode } from "react";
+import { CitationMapSection } from "./citation-map";
+import {
+	type QuestionOutcome,
+	fmtDay,
+	fmtInt,
+	headlineFinding,
+	lostQuestions,
+	mainRival,
+	outcomeLine,
+	partialQuestions,
+	questionTag,
+	questionOutcomes,
+} from "./compare";
+import { VsRivalSection } from "./vs-rival";
 
-function DomainFavicon({ url }: { url: string }) {
-	const hostname = (() => {
-		try {
-			return new URL(url).hostname;
-		} catch {
-			return "";
-		}
-	})();
+/**
+ * `lostTo` arrives as an array, a comma list, or a printed list ("['A', \"B's\"]")
+ * depending on the pipeline run. Always return clean names.
+ */
+function lostToNames(lostTo: PickedGapExplanation["lostTo"] | string[]): string[] {
+	const raw: unknown = lostTo;
+	let list: string[];
+	if (Array.isArray(raw)) {
+		list = raw.map(String);
+	} else {
+		const text = String(raw ?? "").trim();
+		const quoted = text.startsWith("[") ? [...text.matchAll(/'([^']*)'|"([^"]*)"/g)].map((m) => m[1] ?? m[2] ?? "") : [];
+		list = quoted.length > 0 ? quoted : text.replace(/^\[|\]$/g, "").split(",");
+	}
+	return [...new Set(list.map((s) => s.trim()).filter(Boolean))];
+}
+
+/** URL without protocol or trailing slash, for quiet meta lines. */
+function shortUrl(url: string): string {
+	return url.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "");
+}
+
+const FOCUS =
+	"focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-offset-2 focus-visible:outline-gray-900 dark:focus-visible:outline-gray-100";
+
+/** Where a claim came from and when Olostep read it: link text, then date, separated by space not dots. */
+function SourceMeta({ url, collectedAt }: { url: string; collectedAt: string }) {
+	const day = fmtDay(collectedAt);
 	return (
-		<span
-			title={hostname}
-			className="flex h-4 w-4 shrink-0 items-center justify-center rounded bg-stone-100 text-[9px] font-bold uppercase text-gray-600 dark:bg-neutral-800 dark:text-gray-300"
+		<p className="flex flex-wrap gap-x-3 gap-y-0.5 text-xs text-gray-500 dark:text-gray-400">
+			<span className="break-all">{shortUrl(url)}</span>
+			{day ? <span className="whitespace-nowrap">Read {day}</span> : null}
+		</p>
+	);
+}
+
+/** Closed-by-default disclosure with a quiet summary row. */
+function Disclosure({ summary, children }: { summary: ReactNode; children: ReactNode }) {
+	return (
+		<details className="group border-t border-gray-100 dark:border-white/5">
+			<summary
+				className={`flex min-h-12 cursor-pointer list-none items-center justify-between gap-3 rounded-md py-3 text-sm font-medium text-gray-700 hover:text-gray-950 dark:text-gray-300 dark:hover:text-white [&::-webkit-details-marker]:hidden ${FOCUS}`}
+			>
+				<span>{summary}</span>
+				<ChevronDown
+					className="size-4 shrink-0 text-gray-500 transition-transform group-open:rotate-180 motion-reduce:transition-none"
+					aria-hidden
+				/>
+			</summary>
+			<div className="pb-2">{children}</div>
+		</details>
+	);
+}
+
+/** A titled group of question rows inside the questions section. */
+function QuestionGroup({
+	title,
+	description,
+	separated,
+	children,
+}: {
+	title: string;
+	description?: string;
+	separated: boolean;
+	children: ReactNode;
+}) {
+	return (
+		<div className={separated ? "mt-8 border-t border-gray-200/70 pt-7 dark:border-white/10" : ""}>
+			<div className="mb-6 space-y-1">
+				<h3 className="text-[15px] font-semibold text-gray-950 dark:text-gray-50">{title}</h3>
+				{description ? <p className="text-sm text-gray-500 dark:text-gray-400">{description}</p> : null}
+			</div>
+			<div className="divide-y divide-gray-100 dark:divide-white/5">{children}</div>
+		</div>
+	);
+}
+
+/**
+ * One customer question: how AI answered it for the business, who it picked instead,
+ * and (when Olostep investigated it) the likely reason, the fix and the evidence.
+ */
+function QuestionRow({
+	text,
+	outcome,
+	gap,
+}: {
+	text: string;
+	outcome?: QuestionOutcome;
+	gap?: PickedGapExplanation;
+}) {
+	const rivals = outcome && outcome.rivals.length > 0 ? outcome.rivals : gap ? lostToNames(gap.lostTo) : [];
+	const lost = outcome ? outcome.recommended === 0 : false;
+	return (
+		<article
+			className={`grid gap-6 py-7 first:pt-0 last:pb-0 ${gap ? "lg:grid-cols-[minmax(0,1fr)_minmax(0,320px)] lg:gap-10" : ""}`}
 		>
-			{hostname ? hostname.replace(/^www\./, "").charAt(0) : <Globe2 className="h-3 w-3" />}
-		</span>
+			<div className="min-w-0 max-w-[72ch] space-y-4">
+				<div className="space-y-2">
+					<h3 className="text-[15px] leading-snug font-semibold text-pretty text-gray-950 dark:text-gray-50">
+						&ldquo;{text}&rdquo;
+					</h3>
+					{outcome && questionTag(outcome) ? (
+						<Chip className="font-normal">{questionTag(outcome)}</Chip>
+					) : null}
+					{outcome
+						? (() => {
+								const line = outcomeLine(outcome);
+								return (
+									<p className="text-sm text-gray-500 dark:text-gray-400">
+										<span
+											className={`font-medium ${lost ? "text-rose-700 dark:text-rose-400" : "text-amber-700 dark:text-amber-400"}`}
+										>
+											{line.head}
+										</span>
+										{line.tail ? ` ${line.tail}` : null}
+									</p>
+								);
+							})()
+						: null}
+					{rivals.length > 0 ? (
+						<div className="flex flex-wrap items-center gap-2 pt-0.5 text-xs text-gray-500 dark:text-gray-400">
+							<span>{lost || !outcome ? "AI picked instead" : "Rivals in the same answers"}</span>
+							<ChipList items={rivals} />
+						</div>
+					) : null}
+				</div>
+				{gap ? (
+					<>
+						<p className="text-[15px] leading-relaxed text-pretty text-gray-700 dark:text-gray-300">{gap.problem}</p>
+						<dl className="grid gap-5 sm:grid-cols-2">
+							<div className="space-y-1">
+								<dt className="text-[13px] font-medium text-gray-900 dark:text-gray-100">Likely reason</dt>
+								<dd className="text-sm leading-relaxed text-pretty text-gray-600 dark:text-gray-400">
+									{gap.interpretation.replace(/^likely reason:\s*/i, "")}
+								</dd>
+							</div>
+							<div className="space-y-1">
+								<dt className="text-[13px] font-medium text-gray-900 dark:text-gray-100">Recommended action</dt>
+								<dd className="text-sm leading-relaxed text-pretty text-gray-600 dark:text-gray-400">
+									{gap.recommended_action}
+								</dd>
+							</div>
+						</dl>
+					</>
+				) : null}
+			</div>
+
+			{gap ? (
+				<div className="min-w-0 space-y-4 border-t border-gray-100 pt-5 lg:border-t-0 lg:border-l lg:pt-0 lg:pl-8 dark:border-white/5">
+					<p className="text-[13px] font-medium text-gray-900 dark:text-gray-100">
+						Evidence{gap.evidence.length > 1 ? ` (${gap.evidence.length})` : ""}
+					</p>
+					{gap.evidence.length === 0 ? (
+						<p className="text-sm text-gray-500 dark:text-gray-400">No source attached.</p>
+					) : (
+						gap.evidence.map((ev) => (
+							<div key={ev.url + ev.claim} className="min-w-0 space-y-1.5">
+								<SourceLink url={ev.url} label={ev.title || domainOf(ev.url)} className="max-sm:min-h-9" />
+								<p className="text-sm leading-relaxed text-pretty text-gray-600 dark:text-gray-400">{ev.claim}</p>
+								<SourceMeta url={ev.url} collectedAt={ev.collectedAt} />
+							</div>
+						))
+					)}
+				</div>
+			) : null}
+		</article>
+	);
+}
+
+function RequestLog({ requests }: { requests: PickedOlostepRequest[] }) {
+	return (
+		<ul className="divide-y divide-gray-100 dark:divide-white/5">
+			{requests.map((r, i) => (
+				<li
+					key={`${r.id}-${i}`}
+					className="grid grid-cols-[5.5rem_minmax(0,1fr)] items-baseline gap-x-4 gap-y-0.5 py-2 text-xs sm:grid-cols-[5.5rem_13rem_minmax(0,1fr)_auto]"
+				>
+					<span className="text-gray-600 dark:text-gray-400">/{r.endpoint}</span>
+					<span className="font-mono break-all text-gray-500 dark:text-gray-400">{r.id}</span>
+					<span
+						className="col-span-2 truncate text-gray-600 sm:col-span-1 dark:text-gray-400"
+						title={r.target}
+					>
+						{shortUrl(r.target)}
+					</span>
+					<span className="hidden text-gray-500 tabular-nums sm:inline dark:text-gray-400">{fmtDay(r.collectedAt)}</span>
+				</li>
+			))}
+		</ul>
 	);
 }
 
 export function WhyYouLostClient({ bundle }: { bundle: PickedBundle }) {
 	const { business, olostep } = bundle;
-	const brandDomain = (() => {
-		try {
-			return new URL(business.websiteUrl).hostname.replace(/^www\./, "");
-		} catch {
-			return business.websiteUrl;
-		}
-	})();
-	const areaLabel =
-		[business.neighborhood, business.city].filter(Boolean).join(", ") || "Local";
+	const brandDomain = business.websiteUrl ? domainOf(business.websiteUrl) : "";
 
-	const hasInvestigation =
-		olostep.gapExplanations.length > 0 || olostep.evidence.length > 0;
+	const hasInvestigation = olostep.gapExplanations.length > 0 || olostep.evidence.length > 0;
+
+	if (!hasInvestigation) {
+		return (
+			<Page>
+				<PageIntro
+					title="Why you lost"
+					summary="Who AI recommends instead of you, and the pages it read to decide."
+				/>
+				<EmptyResearchState
+					kind="investigation"
+					businessName={business.id !== "unconfigured" ? business.name : undefined}
+				/>
+			</Page>
+		);
+	}
+
+	const comparisons = olostep.platformComparisons ?? [];
+	const rival = mainRival(comparisons);
+	const requests = olostep.requests ?? [];
+
+	const topLostTo = (() => {
+		const counts = new Map<string, number>();
+		for (const g of olostep.gapExplanations) {
+			for (const n of lostToNames(g.lostTo)) counts.set(n, (counts.get(n) ?? 0) + 1);
+		}
+		return [...counts.entries()].sort((a, b) => b[1] - a[1])[0]?.[0] ?? null;
+	})();
+
+	const totalAnswers = bundle.aiResults.length;
+	const outcomes = questionOutcomes(bundle.aiResults, bundle.queries, business.name);
+	const lost = lostQuestions(outcomes);
+	const partial = partialQuestions(outcomes);
+	const listedIds = new Set([...lost, ...partial].map((o) => o.queryId));
+	const gapFor = (queryId: string) => olostep.gapExplanations.find((g) => g.queryId === queryId);
+	// Write-ups whose question is not in either list (e.g. no answers collected): kept, shown last.
+	const otherGaps = olostep.gapExplanations.filter((g) => !listedIds.has(g.queryId));
+	const outcomeFor = (queryId: string) => outcomes.find((o) => o.queryId === queryId);
+
+	const plural = (n: number, one: string, many: string) => `${fmtInt(n)} ${n === 1 ? one : many}`;
+	const did = [
+		olostep.searchesCount > 0 ? `searched the web ${plural(olostep.searchesCount, "time", "times")}` : null,
+		olostep.map && olostep.map.urlsCount > 0
+			? `found ${plural(olostep.map.urlsCount, "page", "pages")} on ${brandDomain || "your site"}`
+			: null,
+		olostep.scrapesCount > 0
+			? `read ${plural(olostep.scrapesCount, "page", "pages")}, including the sites AI cites most`
+			: null,
+	].filter((x): x is string => Boolean(x));
+	const howWeKnow = `${did.length > 0 ? `Olostep ${did.length > 1 ? `${did.slice(0, -1).join(", ")} and ${did[did.length - 1]}` : did[0]}. ` : ""}Each claim on this page keeps its link and the date it was read.`;
+
+	const finding =
+		headlineFinding(comparisons, business.name, totalAnswers) ??
+		(topLostTo
+			? `AI recommended ${topLostTo} instead of ${business.name} on ${olostep.gapExplanations.length} of the questions we checked. Each reason below links to the page Olostep read.`
+			: `Olostep read ${fmtInt(olostep.scrapesCount)} pages AI cites to see who they recommend instead of ${business.name}.`);
 
 	return (
-		<div className="web-page-wide">
-			<div className="web-page-wide-inner">
-				<div className="ui-stagger space-y-6">
-					{!hasInvestigation ? (
-						<EmptyResearchState
-							kind="investigation"
-							businessName={
-								business.id !== "unconfigured" ? business.name : undefined
-							}
-						/>
-					) : (
-						<>
-							{/* Olostep Investigation Header Strip */}
-					<Card className="p-6">
-						<div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-							<div>
-								<div className="flex items-center gap-2">
-									<Search className="h-4 w-4 text-emerald-600 dark:text-emerald-400" />
-									<span className="text-[11px] font-semibold uppercase tracking-[0.08em] text-muted-foreground">
-										Olostep Live Web Investigation
-									</span>
-								</div>
-								<h2 className="mt-1.5 text-base font-semibold tracking-tight text-gray-900 sm:text-lg dark:text-gray-100">
-									Why Competitors Outrank {business.name}
-								</h2>
-								<p className="mt-1 max-w-[65ch] text-xs text-muted-foreground">
-									Every explanation below is grounded in live pages discovered and inspected via Olostep.
-								</p>
-							</div>
-							<Button asChild size="sm" className="shrink-0">
-								<Link href="/customer-journey">
-									Inspect Customer Journey
-									<ArrowRight className="ml-1.5 h-3.5 w-3.5" />
-								</Link>
-							</Button>
-						</div>
+		<Page>
+			<PageIntro
+				title="Why you lost"
+				summary={finding}
+				actions={
+					<>
+						<Button
+							asChild
+							variant="outline"
+							className={`h-9 rounded-md border border-gray-200 px-3.5 text-sm shadow-none hover:shadow-none sm:h-9 dark:border-white/15 dark:shadow-none ${FOCUS}`}
+						>
+							<Link href="/customer-journey">See the customer journey</Link>
+						</Button>
+						<Button
+							asChild
+							className={`h-9 rounded-md px-3.5 text-sm shadow-none hover:shadow-none sm:h-9 dark:shadow-none ${FOCUS}`}
+						>
+							<Link href="/fix-kit">See what to fix</Link>
+						</Button>
+					</>
+				}
+			/>
 
-						<div className="mt-5 grid grid-cols-2 gap-3.5 sm:grid-cols-4">
-							<div className="rounded-[var(--app-radius)] border border-gray-100 bg-stone-50/70 p-3.5 dark:border-gray-800 dark:bg-neutral-900/60">
-								<p className="text-[11px] font-semibold uppercase tracking-[0.08em] text-muted-foreground">
-									Site Crawl
-								</p>
-								<p className="mt-1 text-lg font-semibold tabular-nums text-gray-900 dark:text-gray-100">
-									{olostep.map?.urlsCount ?? 0} URLs
-								</p>
-								<p className="truncate text-[11px] text-muted-foreground">
-									on {brandDomain}
-								</p>
-							</div>
-							<div className="rounded-[var(--app-radius)] border border-gray-100 bg-stone-50/70 p-3.5 dark:border-gray-800 dark:bg-neutral-900/60">
-								<p className="text-[11px] font-semibold uppercase tracking-[0.08em] text-muted-foreground">
-									Web Searches
-								</p>
-								<p className="mt-1 text-lg font-semibold tabular-nums text-gray-900 dark:text-gray-100">
-									{olostep.searchesCount} queries
-								</p>
-								<p className="truncate text-[11px] text-muted-foreground">
-									{areaLabel} web presence
-								</p>
-							</div>
-							<div className="rounded-[var(--app-radius)] border border-gray-100 bg-stone-50/70 p-3.5 dark:border-gray-800 dark:bg-neutral-900/60">
-								<p className="text-[11px] font-semibold uppercase tracking-[0.08em] text-muted-foreground">
-									Scraped Pages
-								</p>
-								<p className="mt-1 text-lg font-semibold tabular-nums text-gray-900 dark:text-gray-100">
-									{olostep.scrapesCount} pages
-								</p>
-								<p className="text-[11px] text-muted-foreground">
-									guides, directories, menus
-								</p>
-							</div>
-							<div className="rounded-[var(--app-radius)] border border-gray-100 bg-stone-50/70 p-3.5 dark:border-gray-800 dark:bg-neutral-900/60">
-								<p className="text-[11px] font-semibold uppercase tracking-[0.08em] text-muted-foreground">
-									Verified Sources
-								</p>
-								<p className="mt-1 text-lg font-semibold tabular-nums text-gray-900 dark:text-gray-100">
-									{olostep.evidence.length} items
-								</p>
-								<p className="text-[11px] text-muted-foreground">
-									with URL + timestamp
-								</p>
-							</div>
-						</div>
-					</Card>
+			<VsRivalSection
+				comparisons={comparisons}
+				businessName={business.name}
+				rival={rival}
+				totalAnswers={totalAnswers}
+			/>
 
-					{/* Gap Cards: YOU LOST TO / QUERY / LIKELY REASON */}
-					<div className="space-y-4">
-						{olostep.gapExplanations.map((gap) => (
-							<Card key={gap.id} className="p-5 lg:p-6">
-								<div className="grid grid-cols-1 gap-4 lg:grid-cols-12">
-									<div className="space-y-3 lg:col-span-7">
-										<div className="flex flex-wrap items-center gap-1.5">
-											<span className="mr-1 text-[11px] font-semibold uppercase tracking-[0.08em] text-muted-foreground">
-												You Lost To
-											</span>
-											{gap.lostTo
-												.split(",")
-												.map((s) => s.trim())
-												.filter(Boolean)
-												.map((comp) => (
-													<span
-														key={comp}
-														className="rounded-full border border-rose-200 bg-rose-50 px-2.5 py-0.5 text-xs font-medium text-rose-700 dark:border-rose-900/60 dark:bg-rose-950/30 dark:text-rose-300"
-													>
-														{comp}
-													</span>
-												))}
-										</div>
+			<CitationMapSection
+				businessName={business.name}
+				scrapes={olostep.scrapes ?? []}
+				citedDomains={olostep.aiCitedDomains ?? []}
+				totalAnswers={totalAnswers}
+			/>
 
-										<div>
-											<p className="text-[11px] font-semibold uppercase tracking-[0.08em] text-muted-foreground">
-												Query
-											</p>
-											<p className="mt-1 text-sm font-semibold text-gray-950 dark:text-gray-50">
-												&ldquo;{gap.queryText}&rdquo;
-											</p>
-										</div>
-
-										<p className="text-sm leading-relaxed text-gray-700 dark:text-gray-300">
-											{gap.problem}
-										</p>
-
-										<div className="rounded-[var(--app-radius)] border border-amber-200/70 bg-amber-50/60 p-3.5 dark:border-amber-900/50 dark:bg-amber-950/20">
-											<p className="text-[11px] font-semibold uppercase tracking-[0.08em] text-amber-800 dark:text-amber-300">
-												Likely Reason
-											</p>
-											<p className="mt-1 text-xs leading-relaxed text-gray-800 dark:text-gray-200">
-												{gap.interpretation.replace(/^likely reason:\s*/i, "")}
-											</p>
-										</div>
-
-										<div className="rounded-[var(--app-radius)] border border-emerald-200/70 bg-emerald-50/50 p-3.5 dark:border-emerald-900/50 dark:bg-emerald-950/20">
-											<p className="text-[11px] font-semibold uppercase tracking-[0.08em] text-emerald-800 dark:text-emerald-300">
-												Recommended Action
-											</p>
-											<p className="mt-1 text-xs leading-relaxed text-gray-800 dark:text-gray-200">
-												{gap.recommended_action}
-											</p>
-										</div>
-									</div>
-
-									<div className="space-y-2.5 lg:col-span-5">
-										<p className="text-[11px] font-semibold uppercase tracking-[0.08em] text-muted-foreground">
-											Olostep Evidence Sources
-										</p>
-										{gap.evidence.map((ev) => (
-											<a
-												key={ev.url + ev.claim}
-												href={ev.url}
-												target="_blank"
-												rel="noreferrer"
-												className="ui-list-item block rounded-[var(--app-radius)] border border-gray-200/80 bg-white p-3.5 hover:border-gray-300 dark:border-gray-800 dark:bg-neutral-950"
-											>
-												<div className="flex items-center justify-between gap-2">
-													<div className="flex items-center gap-2 min-w-0">
-														<DomainFavicon url={ev.url} />
-														<span className="truncate text-xs font-semibold text-gray-900 dark:text-gray-100">
-															{ev.title || ev.url}
-														</span>
-													</div>
-													<ExternalLink className="h-3.5 w-3.5 shrink-0 text-gray-400" />
-												</div>
-												<p className="mt-2 text-xs leading-relaxed text-gray-600 dark:text-gray-300">
-													{ev.claim}
-												</p>
-												<p className="mt-2 truncate text-[10px] text-muted-foreground">
-													{ev.url} · {formatDate(ev.collectedAt)}
-												</p>
-											</a>
-										))}
-									</div>
-								</div>
-							</Card>
-						))}
-					</div>
-
-					{/* Full Olostep Evidence Ledger */}
-					<Card className="p-5 lg:p-6">
-						<div className="flex items-center gap-2">
-							<ShieldCheck className="h-4 w-4 text-emerald-600 dark:text-emerald-400" />
-							<h2 className="text-base font-semibold tracking-tight text-gray-900 sm:text-lg dark:text-gray-100">
-								Collected Web Evidence Ledger ({olostep.evidence.length})
-							</h2>
-						</div>
-						<p className="mt-1 text-xs text-muted-foreground">
-							All third-party directories, food guides, community discussions, and business pages inspected by Olostep.
-						</p>
-
-						<div className="mt-4 grid grid-cols-1 gap-3.5 md:grid-cols-2">
-							{olostep.evidence.map((item, idx) => (
-								<a
-									key={`${item.sourceUrl}-${idx}`}
-									href={item.sourceUrl}
-									target="_blank"
-									rel="noreferrer"
-									className="ui-list-item flex flex-col justify-between rounded-[var(--app-radius)] border border-gray-100/80 bg-white p-4 dark:border-gray-800 dark:bg-neutral-950"
-								>
-									<div>
-										<div className="flex items-center justify-between gap-2">
-											<div className="flex items-center gap-2 min-w-0">
-												<DomainFavicon url={item.sourceUrl} />
-												<span className="truncate text-xs font-semibold text-gray-900 dark:text-gray-100">
-													{item.title || item.sourceUrl}
-												</span>
-											</div>
-											<span className="shrink-0 rounded-full bg-stone-100 px-2 py-0.5 text-[10px] font-medium uppercase text-gray-600 dark:bg-neutral-900 dark:text-gray-400">
-												{item.sourceType}
-											</span>
-										</div>
-										<p className="mt-2 text-xs leading-relaxed text-gray-700 dark:text-gray-300">
-											{item.claim}
-										</p>
-									</div>
-
-									<div className="mt-3 flex items-center justify-between gap-2 border-t border-gray-100 pt-2 text-[10px] text-muted-foreground dark:border-gray-800">
-										<span className="truncate">{item.sourceUrl}</span>
-										<ExternalLink className="h-3 w-3 shrink-0" />
-									</div>
-								</a>
+			{lost.length > 0 || partial.length > 0 || otherGaps.length > 0 ? (
+				<Section
+					title="Questions AI answered without you"
+					description={
+						lost.length > 0
+							? `${business.name} was not recommended in any answer to ${lost.length} of the ${outcomes.length} customer questions. Worst first, with the rivals AI picked instead.`
+							: "Who AI picked for each customer question, the likely reason, and what to change. Every reason links to the page Olostep read."
+					}
+				>
+					{lost.length > 0 ? (
+						<div className="divide-y divide-gray-100 dark:divide-white/5">
+							{lost.map((o) => (
+								<QuestionRow key={o.queryId} text={o.text} outcome={o} gap={gapFor(o.queryId)} />
 							))}
 						</div>
-					</Card>
-						</>
-					)}
-				</div>
-			</div>
-		</div>
+					) : null}
+					{partial.length > 0 ? (
+						<QuestionGroup
+							title="Recommended only some of the time"
+							description={`AI recommended ${business.name} in some answers to ${partial.length === 1 ? "this question" : `these ${partial.length} questions`}, but not all.`}
+							separated={lost.length > 0}
+						>
+							{partial.map((o) => (
+								<QuestionRow key={o.queryId} text={o.text} outcome={o} gap={gapFor(o.queryId)} />
+							))}
+						</QuestionGroup>
+					) : null}
+					{otherGaps.length > 0 ? (
+						<QuestionGroup title="Other write-ups" separated={lost.length > 0 || partial.length > 0}>
+							{otherGaps.map((g) => (
+								<QuestionRow key={g.id} text={g.queryText} outcome={outcomeFor(g.queryId)} gap={g} />
+							))}
+						</QuestionGroup>
+					) : null}
+				</Section>
+			) : null}
+
+			<Section title="How we know" description={howWeKnow}>
+				{olostep.evidence.length > 0 ? (
+					<Disclosure summary={`All ${olostep.evidence.length} sources Olostep collected`}>
+						<ul className="divide-y divide-gray-100 dark:divide-white/5">
+							{olostep.evidence.map((item, idx) => (
+								<li key={`${item.sourceUrl}-${idx}`} className="space-y-1.5 py-4 first:pt-1">
+									<div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+										<SourceLink
+											url={item.sourceUrl}
+											label={item.title || domainOf(item.sourceUrl)}
+											className="max-sm:min-h-9"
+										/>
+										<span className="text-xs text-gray-500 dark:text-gray-400">
+											{item.sourceType.replace(/[-_]/g, " ")}
+										</span>
+									</div>
+									<p className="max-w-[80ch] text-sm leading-relaxed text-pretty text-gray-600 dark:text-gray-400">
+										{item.claim}
+									</p>
+									<SourceMeta url={item.sourceUrl} collectedAt={item.collectedAt} />
+								</li>
+							))}
+						</ul>
+					</Disclosure>
+				) : null}
+
+				{requests.length > 0 ? (
+					<Disclosure summary={`Olostep request log (${requests.length})`}>
+						<RequestLog requests={requests} />
+					</Disclosure>
+				) : null}
+			</Section>
+		</Page>
 	);
 }

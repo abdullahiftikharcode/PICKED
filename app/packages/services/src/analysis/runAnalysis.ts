@@ -1,7 +1,7 @@
 import { ExternalServiceError, ValidationError } from "@picked/errors";
 import type { AnalysisInputSingle, BrandAnalysisResult } from "@picked/types";
 import { env } from "../env.js";
-import { chatgpt, claude } from "../llm/index.js";
+import { chatgpt, claude, withModelFallback } from "../llm/index.js";
 import { analysisPrompt } from "./analysisPrompt.js";
 
 const systemPrompt =
@@ -14,15 +14,17 @@ const systemPrompt =
 async function runWithOpenAI(prompt: string, responseLength: number): Promise<string> {
 	let response;
 	try {
-		response = await chatgpt.responses.create({
-			model: env.ANALYSIS_OPENAI_MODEL,
-			temperature: 0,
-			input: [
-				{ role: "system", content: systemPrompt },
-				{ role: "user", content: prompt },
-			],
-			text: { format: { type: "json_object" } },
-		});
+		response = await withModelFallback((model) =>
+			chatgpt.responses.create({
+				model,
+				temperature: 0,
+				input: [
+					{ role: "system", content: systemPrompt },
+					{ role: "user", content: prompt },
+				],
+				text: { format: { type: "json_object" } },
+			}),
+		);
 	} catch (err) {
 		throw new ExternalServiceError(
 			"ChatGPT",
@@ -46,16 +48,18 @@ async function runWithOpenAIChat(
 ): Promise<string> {
 	let response;
 	try {
-		response = await chatgpt.chat.completions.create({
-			model: env.ANALYSIS_OPENAI_MODEL,
-			temperature: 0,
-			// No max_tokens: capping output truncates the JSON and fails the parse.
-			response_format: { type: "json_object" },
-			messages: [
-				{ role: "system", content: systemPrompt },
-				{ role: "user", content: prompt },
-			],
-		});
+		response = await withModelFallback((model) =>
+			chatgpt.chat.completions.create({
+				model,
+				temperature: 0,
+				// No max_tokens: capping output truncates the JSON and fails the parse.
+				response_format: { type: "json_object" },
+				messages: [
+					{ role: "system", content: systemPrompt },
+					{ role: "user", content: prompt },
+				],
+			}),
+		);
 	} catch (err) {
 		throw new ExternalServiceError(
 			"ChatGPT",

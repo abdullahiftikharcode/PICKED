@@ -177,53 +177,61 @@ export function readAllStageChecks(): StageCheckStatus[] {
 	return [
 		{
 			stage: "01_business-and-intents",
-			label: "Business Profile",
+			label: "Your business",
 			passed: hasPass("01_business-and-intents"),
 			summary: bundle?.business.id && bundle.business.id !== "unconfigured"
-				? `${bundle.business.name} · ${bundle.queries.length} customer queries`
+				? `${bundle.business.name}, ${bundle.queries.length} customer questions`
 				: "Ready for setup",
 		},
 		{
 			stage: "02_ai-discovery",
-			label: "AI Search Checks",
+			label: "Ask AI",
 			passed: hasPass("02_ai-discovery") && hasDiscovery,
 			summary: hasDiscovery && bundle
-				? `${bundle.overview.recommendedCount}/${bundle.overview.totalQueries} picked across ${enginesCount || 1} engine${enginesCount === 1 ? "" : "s"}`
+				? `Picked in ${bundle.overview.recommendedCount} of ${bundle.overview.totalQueries} answers from ${enginesCount || 1} AI app${enginesCount === 1 ? "" : "s"}`
 				: "Not run yet",
 		},
 		{
 			stage: "03_olostep-investigation",
-			label: "Competitor Web Research",
+			label: "Read the sites AI uses",
 			passed: hasPass("03_olostep-investigation") && hasInvestigation,
 			summary: hasInvestigation && bundle
-				? `${bundle.olostep.evidence.length} live sources · ${bundle.olostep.gapExplanations.length} gap findings`
+				? `${bundle.olostep.scrapesCount || (bundle.olostep.scrapes?.length ?? 0)} pages read, ${bundle.olostep.gapExplanations.length} reasons found`
 				: "Not run yet",
 		},
 		{
 			stage: "04_customer-journey",
-			label: "Website Walkthrough",
+			label: "Test your website",
 			passed: hasPass("04_customer-journey") && Boolean(journey),
 			summary: journey
 				? journey.goalCompleted
-					? "Smooth checkout path"
-					: `${journey.frictionPoints.length} friction ${journey.frictionPoints.length === 1 ? "blocker" : "blockers"} found`
+					? "A customer could order"
+					: `${journey.frictionPoints.length} ${journey.frictionPoints.length === 1 ? "problem" : "problems"} found`
 				: "Not run yet",
 		},
 		{
+			stage: "05_fix-kit",
+			label: "Build the fix files",
+			passed: Boolean(bundle?.fixKit),
+			summary: bundle?.fixKit
+				? `${bundle.fixKit.files.length} files ready with ${bundle.fixKit.menu.reduce((n, s) => n + s.items.length, 0)} menu items`
+				: "Built when a listing with prices is found",
+		},
+		{
 			stage: "05_action-plan-and-dashboard",
-			label: "Action Plan",
+			label: "Write the plan",
 			passed: hasPass("05_action-plan-and-dashboard") && hasActions,
 			summary: hasActions && bundle
-				? `${bundle.actions.length} prioritized recommendations`
+				? `${bundle.actions.length} fixes, most important first`
 				: "Not run yet",
 		},
 		{
 			stage: "06_monitoring-and-alerts",
-			label: "WhatsApp Alerts",
+			label: "WhatsApp report",
 			passed: hasPass("06_monitoring-and-alerts"),
 			summary: receiptInfo?.sentAt
-				? "Last alert delivered"
-				: "Optional live alerts",
+				? "Last report sent"
+				: "Not sent yet",
 		},
 	];
 }

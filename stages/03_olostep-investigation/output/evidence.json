@@ -3,94 +3,79 @@
     "sourceUrl": "https://www.smashlahore.pk/",
     "title": "SMASH Official Website",
     "sourceType": "business-site",
-    "claim": "SMASH operates an online ordering system and website at smashlahore.pk requiring location selection.",
+    "claim": "SMASH's official website requires users to select an order type and location before showing menus or item pricing.",
     "supports": [
-      "SMASH",
-      "online-presence"
+      "business-gap"
     ],
     "relation": "business-gap",
-    "collectedAt": "2026-12-12T12:16:52.461646+00:00"
+    "collectedAt": "2026-12-12T18:23:30.419672+00:00"
   },
   {
-    "sourceUrl": "https://smashlahore.dukan.pk",
-    "title": "Smash Lahore l Serious about burgers.",
-    "sourceType": "business-site",
-    "claim": "SMASH uses secondary dukan.pk ordering platforms for digital storefront presence.",
-    "supports": [
-      "SMASH"
-    ],
-    "relation": "business-gap",
-    "collectedAt": "2026-12-12T12:15:33.650152+00:00"
-  },
-  {
-    "sourceUrl": "https://www.lahoreeatery.com/blogs/lahore-food-guide/best-beef-burgers-lahore",
-    "title": "Best Beef Burgers in Lahore (2026): 9 Places & What to Order",
-    "sourceType": "citation",
-    "claim": "Lahore Eatery's 2026 guide ranks MEG first (4.9/19,538 reviews), Zoro Burger second (4.8/7,011), and notes SMASH's MM Alam branch is rated 4.4 from 1,333 reviews with branch ratings varying from 3.9 to 4.8.",
-    "supports": [
-      "MEG",
-      "Zoro Burger",
-      "SMASH"
-    ],
-    "relation": "third-party-roundup",
-    "collectedAt": "2026-12-12T12:17:15.953669+00:00"
-  },
-  {
-    "sourceUrl": "https://www.foodpanda.pk/restaurant/clfc/burger-oclock-gulberg",
-    "title": "Burger O'Clock - Gulberg menu in Lahore | Food Delivery Lahore",
+    "sourceUrl": "https://www.foodpanda.pk/restaurant/uue9/zoro-burger-gulberg/reviews",
+    "title": "Reviews ZORO Burger - Gulberg | foodpanda Pakistan",
     "sourceType": "review",
-    "claim": "Burger O'Clock in Gulberg maintains a strong review footprint with 4.8/5 from over 1,000 ratings on Foodpanda.",
-    "supports": [
-      "Burger O'Clock"
-    ],
-    "relation": "competitor-strength",
-    "collectedAt": "2026-12-12T12:17:37.721785+00:00"
-  },
-  {
-    "sourceUrl": "https://www.foodpanda.pk/restaurant/fuei/meg-gulberg",
-    "title": "MEG - Gulberg menu in Lahore | Food Delivery Lahore | foodpanda",
-    "sourceType": "review",
-    "claim": "MEG Gulberg actively features popular items like Shroom Melt and Classic beef burgers on food delivery platforms.",
-    "supports": [
-      "MEG"
-    ],
-    "relation": "competitor-strength",
-    "collectedAt": "2026-12-12T12:15:33.650152+00:00"
-  },
-  {
-    "sourceUrl": "https://www.reddit.com/r/Lahore/comments/1mhhqaw/actually_good_fastfood_resturants_in_gulberg_area/",
-    "title": "Actually good fast-food restaurants in Gulberg area",
-    "sourceType": "review",
-    "claim": "Reddit community discussions compare Zoro, SMASH, Brim, and Daily Deli, with some users favoring Zoro's beef burgers over SMASH.",
-    "supports": [
-      "Zoro Burger",
-      "SMASH",
-      "Brim Burgers",
-      "Daily Deli Co"
-    ],
-    "relation": "third-party-roundup",
-    "collectedAt": "2026-12-12T12:16:15.482764+00:00"
-  },
-  {
-    "sourceUrl": "https://mulk.pk/listings/zoro-burger-gulberg",
-    "title": "Zoro Burger Gulberg Directory",
-    "sourceType": "directory",
-    "claim": "Zoro Burger maintains active business directory listings across local platforms like Mulk in Gulberg.",
+    "claim": "Zoro Burger holds a 4.9 rating from 1,000+ reviews on Foodpanda, while SMASH holds a 4.8 rating from 3,000+ reviews on its Foodpanda listing.",
     "supports": [
       "Zoro Burger"
     ],
     "relation": "competitor-strength",
-    "collectedAt": "2026-12-12T12:16:15.482764+00:00"
+    "collectedAt": "2026-12-12T18:23:44.908338+00:00"
   },
   {
-    "sourceUrl": "https://www.snapchat.com/place/burgeroclock/447e0ff4-bdee-11ef-a1d1-cb8da7dec182",
-    "title": "Burger O'Clock Place Page",
+    "sourceUrl": "https://mulk.pk/guides/best-burgers-lahore",
+    "title": "The Best Burgers in Lahore \u00b7 Mulk",
     "sourceType": "directory",
-    "claim": "Burger O'Clock is indexed on social map place pages such as Snapchat for its Fashion Avenue location.",
+    "claim": "Mulk's city guide features MEG at No. 1 and lists SMASH Gulberg with 4.4 stars across 1,306 Google reviews while Zoro Burger has 6,495 reviews.",
     "supports": [
-      "Burger O'Clock"
+      "MEG",
+      "Zoro Burger"
+    ],
+    "relation": "third-party-roundup",
+    "collectedAt": "2026-12-12T18:24:01.150008+00:00"
+  },
+  {
+    "sourceUrl": "https://pakscore.pk/lahore/restaurants/burgers",
+    "title": "Best Burgers in Lahore | PakScore",
+    "sourceType": "directory",
+    "claim": "PakScore ranks Daily Deli Co. in Gulberg with a 5.0 rating from 862 reviews in a directory of over 1,000 burger spots in Lahore.",
+    "supports": [
+      "Daily Deli Co."
+    ],
+    "relation": "third-party-roundup",
+    "collectedAt": "2026-12-12T18:24:07.744998+00:00"
+  },
+  {
+    "sourceUrl": "https://www.foodpanda.pk/restaurant/dh3u/smash-gulberg",
+    "title": "SMASH Gulberg Foodpanda",
+    "sourceType": "review",
+    "claim": "SMASH Gulberg displays 47 visible prices on Foodpanda ranging from Rs. 145 to Rs. 2,495.",
+    "supports": [
+      "business-gap"
+    ],
+    "relation": "business-gap",
+    "collectedAt": "2026-12-12T18:23:00.111223+00:00"
+  },
+  {
+    "sourceUrl": "https://www.facebook.com/100071140936150/posts/lahores-top-5-burger-brands-but-only-one-can-take-the-crown-i-put-meg-brim-burge/1176678638046823/",
+    "title": "Lahore's Top 5 Burger Brands Facebook Post",
+    "sourceType": "citation",
+    "claim": "A head-to-head comparison post on Facebook evaluates MEG, Brim Burgers, and other top brands in Lahore.",
+    "supports": [
+      "MEG",
+      "Brim Burgers"
+    ],
+    "relation": "third-party-roundup",
+    "collectedAt": "2026-12-12T18:23:00.111223+00:00"
+  },
+  {
+    "sourceUrl": "https://brimburgers.pk/",
+    "title": "Brim Burgers Official Website",
+    "sourceType": "competitor",
+    "claim": "Brim Burgers operates a dedicated site identifying smash burgers as a core offering with a Mall 1 Main Boulevard Gulberg address.",
+    "supports": [
+      "Brim Burgers"
     ],
     "relation": "competitor-strength",
-    "collectedAt": "2026-12-12T12:16:15.482764+00:00"
+    "collectedAt": "2026-12-12T18:23:00.111223+00:00"
   }
 ]

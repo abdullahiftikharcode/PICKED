@@ -2,73 +2,58 @@
   {
     "id": "action-01",
     "priority": "critical",
-    "title": "Launch Google Review Campaign Across All Branches",
-    "reason": "Competitors like MEG (19,538 reviews) and Zoro Burger (7,011 reviews) vastly outperform SMASH in review volume and aggregate ratings, which directly suppresses SMASH's ranking in top-tier AI recommendation lists.",
-    "evidence": [
-      {
-        "sourceUrl": "https://www.lahoreeatery.com/blogs/lahore-food-guide/best-beef-burgers-lahore",
-        "sourceType": "citation",
-        "claim": "Lahore Eatery's 2026 guide ranks MEG first (4.9/19,538 reviews), Zoro Burger second (4.8/7,011), and notes SMASH's MM Alam branch is rated 4.4 from 1,333 reviews with branch ratings varying from 3.9 to 4.8.",
-        "supports": [
-          "Review volume and ratings heavily influence AI algorithm rankings for best burger queries."
-        ],
-        "collectedAt": "2026-12-12T12:17:15.953669+00:00"
-      }
-    ],
-    "expectedImpact": "Higher review counts and improved aggregate ratings will increase the frequency and position of SMASH recommendations in AI-driven food discovery queries."
-  },
-  {
-    "id": "action-02",
-    "priority": "high",
-    "title": "Streamline On-Site Location and Order-Type Selection Modal",
-    "reason": "Customer journey simulation showed that the initial modal interrupting browsing requires explicit city and order type selection before menus or prices are visible, creating unnecessary friction for budget-conscious students.",
+    "title": "Publish your full menu and prices on the website",
+    "reason": "SMASH's official website requires users to select an order type and location before showing menus or item pricing.",
     "evidence": [
       {
         "sourceUrl": "https://www.smashlahore.pk/",
         "sourceType": "business-site",
-        "claim": "SMASH operates an online ordering system and website at smashlahore.pk requiring location selection.",
+        "claim": "SMASH's official website requires users to select an order type and location before showing menus or item pricing.",
         "supports": [
-          "Modal interrupts initial browsing requiring explicit city and order type selection before menu is visible."
+          "SMASH's official website requires users to select an order type and location before showing menus or item pricing."
         ],
-        "collectedAt": "2026-12-12T12:16:52.461646+00:00"
+        "collectedAt": "2026-12-12T18:23:30.419672+00:00"
       }
     ],
-    "expectedImpact": "Reducing upfront friction on the website will improve user engagement metrics and conversion rates for mobile and desktop visitors."
+    "expectedImpact": "Helps AI assistants recommend SMASH for budget burger searches."
+  },
+  {
+    "id": "action-02",
+    "priority": "high",
+    "title": "Ask happy dine-in customers for Google reviews",
+    "reason": "Mulk's city guide features MEG at No. 1 and lists SMASH Gulberg with 4.4 stars across 1,306 Google reviews while Zoro Burger has 6,495 reviews.",
+    "evidence": [
+      {
+        "sourceUrl": "https://mulk.pk/guides/best-burgers-lahore",
+        "sourceType": "directory",
+        "claim": "Mulk's city guide features MEG at No. 1 and lists SMASH Gulberg with 4.4 stars across 1,306 Google reviews while Zoro Burger has 6,495 reviews.",
+        "supports": [
+          "Mulk's city guide features MEG at No. 1 and lists SMASH Gulberg with 4.4 stars across 1,306 Google reviews while Zoro Burger has 6,495 reviews."
+        ],
+        "collectedAt": "2026-12-12T18:24:01.150008+00:00"
+      }
+    ],
+    "expectedImpact": "Narrows the gap with Zoro Burger on the guides AI reads.",
+    "noDeveloper": true
   },
   {
     "id": "action-03",
-    "priority": "high",
-    "title": "Publish Clear Under-2000 PKR Meal Bundles on smashlahore.pk",
-    "reason": "SMASH missed out on budget-conscious searches under 2000 PKR because competitors aggressively market transparent pricing and value-focused combos on food delivery and digital platforms.",
-    "evidence": [
-      {
-        "sourceUrl": "https://www.foodpanda.pk/restaurant/clfc/burger-oclock-gulberg",
-        "sourceType": "review",
-        "claim": "Burger O'Clock in Gulberg maintains a strong review footprint with 4.8/5 from over 1,000 ratings on Foodpanda.",
-        "supports": [
-          "Competitors effectively capture budget searches through clear pricing and aggregator visibility."
-        ],
-        "collectedAt": "2026-12-12T12:17:37.721785+00:00"
-      }
-    ],
-    "expectedImpact": "Explicitly indexing affordable meal deals will capture high-intent value searches from students and budget-conscious diners."
-  },
-  {
-    "id": "action-04",
     "priority": "medium",
-    "title": "Highlight Family and Group Dining Ambiance in Digital Marketing",
-    "reason": "Third-party food guides and review platforms associate competitors more strongly with family-friendly dining and group settings, causing SMASH to miss casual family dinner queries in Gulberg.",
+    "title": "Claim your mulk.pk listing and add photos",
+    "reason": "AI used mulk.pk as a source in 11 of the 18 answers PICKED checked.",
     "evidence": [
       {
-        "sourceUrl": "https://www.reddit.com/r/Lahore/comments/1mhhqaw/actually_good_fastfood_resturants_in_gulberg_area/",
-        "sourceType": "review",
-        "claim": "Reddit community discussions compare Zoro, SMASH, Brim, and Daily Deli, with some users favoring Zoro's beef burgers over SMASH.",
+        "sourceUrl": "https://mulk.pk/guides/best-burgers-lahore",
+        "sourceType": "directory",
+        "claim": "Mulk's city guide features MEG at No. 1 and lists SMASH Gulberg with 4.4 stars across 1,306 Google reviews while Zoro Burger has 6,495 reviews.",
         "supports": [
-          "Community discussions and third-party mentions heavily steer family and group dining recommendations."
+          "Mulk's city guide features MEG at No. 1 and lists SMASH Gulberg with 4.4 stars across 1,306 Google reviews while Zoro Burger has 6,495 reviews."
         ],
-        "collectedAt": "2026-12-12T12:16:15.482764+00:00"
+        "collectedAt": "2026-12-12T18:24:01.150008+00:00"
       }
     ],
-    "expectedImpact": "Better positioning SMASH as a family-friendly venue across social channels and local directories will capture group dinner and weekend dining queries."
+    "expectedImpact": "Improves details AI reads about SMASH in city guides.",
+    "noDeveloper": true,
+    "selfServeUrl": "https://mulk.pk/listings/smash-gulberg"
   }
 ]

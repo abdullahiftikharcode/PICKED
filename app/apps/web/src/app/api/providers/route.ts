@@ -37,7 +37,8 @@ export async function POST(request: Request) {
 	try {
 		const payload = connectProviderSchema.parse(await request.json());
 		void payload.action;
-		const { spawnProviderAuthLogin } = await import("@picked/services");
+		// The auth module needs no database; the package index loads the DB client and throws without DATABASE_URL.
+		const { spawnProviderAuthLogin } = await import("@picked/services/agent/auth");
 		return NextResponse.json(await spawnProviderAuthLogin(payload.provider));
 	} catch (error) {
 		return NextResponse.json(
@@ -60,7 +61,7 @@ export async function DELETE() {
 	}
 
 	try {
-		const { resetProviderAuthData } = await import("@picked/services");
+		const { resetProviderAuthData } = await import("@picked/services/agent/auth");
 		await Promise.all(
 			AUTH_PROVIDER_LIST.map((authProvider) =>
 				resetProviderAuthData(authProvider),

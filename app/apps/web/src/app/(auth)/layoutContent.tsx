@@ -1,18 +1,11 @@
 "use client";
 
-import { AppSidebar } from "@/components/app-sidebar";
+import { AppSidebar, formatAuditDate } from "@/components/app-sidebar";
 import type { PickedBusiness } from "@/lib/picked/types";
 import { SidebarTrigger } from "@picked/ui";
-import { usePathname } from "next/navigation";
 
-function getPageHeader(pathname: string | null): string {
-	if (!pathname) return "Overview";
-	if (pathname.startsWith("/ai-discovery")) return "AI Discovery";
-	if (pathname.startsWith("/why-you-lost")) return "Why You Lost";
-	if (pathname.startsWith("/customer-journey")) return "Customer Journey";
-	if (pathname.startsWith("/monitoring")) return "Setup & Monitoring";
-	return "Overview";
-}
+const FOCUS =
+	"focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-solid focus-visible:outline-gray-900 dark:focus-visible:outline-gray-100";
 
 export default function LayoutContent({
 	children,
@@ -27,26 +20,27 @@ export default function LayoutContent({
 		evidenceCount: number;
 	};
 }) {
-	const pathname = usePathname();
-	const pageHeader = getPageHeader(pathname);
+	const lastAudit = formatAuditDate(auditMeta.generatedAt);
 
 	return (
 		<div className="web-app-shell">
 			<AppSidebar business={business} auditMeta={auditMeta} />
 			<main className="web-app-main">
-				<header className="web-app-header justify-between pr-4 sm:pr-6">
-					<div className="flex min-w-0 items-center gap-2.5">
-						<SidebarTrigger className="size-8 shrink-0 rounded-none border-transparent bg-transparent p-0 shadow-none hover:bg-transparent dark:hover:bg-transparent" />
-						<h1 className="truncate text-[0.95rem] font-semibold tracking-[-0.01em] text-gray-950 dark:text-gray-50">
-							{pageHeader}
-						</h1>
+				<header className="web-app-header h-12 justify-between gap-3 bg-stone-50/90 py-0 pr-4 sm:py-0 sm:pr-6 dark:bg-neutral-950/90">
+					<div className="flex min-w-0 items-center gap-2">
+						<SidebarTrigger
+							className={`size-9 shrink-0 rounded-md border-transparent bg-transparent text-gray-500 shadow-none hover:bg-stone-200/60 hover:text-gray-900 hover:shadow-none dark:bg-transparent dark:hover:bg-white/10 ${FOCUS}`}
+						/>
+						<span className="flex items-center gap-2 md:hidden">
+							<img src="/logo.png" alt="" className="size-5 shrink-0 rounded" />
+							<span className="text-sm font-semibold tracking-tight text-gray-950 dark:text-gray-50">PICKED</span>
+						</span>
 					</div>
-					<span className="hidden shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border border-gray-200/80 bg-white px-3 py-1 text-xs font-medium text-gray-700 dark:border-gray-800 dark:bg-neutral-900 dark:text-gray-300 sm:inline-flex">
-						<span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
-						{business.name}
-						{(business.neighborhood || business.city) &&
-							` · ${business.neighborhood ? `${business.neighborhood}, ${business.city}` : business.city}`}
-					</span>
+					{lastAudit ? (
+						<p className="shrink-0 text-xs whitespace-nowrap text-gray-500 tabular-nums dark:text-gray-400">
+							Last audit <time dateTime={auditMeta.generatedAt}>{lastAudit}</time>
+						</p>
+					) : null}
 				</header>
 				<div className="web-app-scroll">{children}</div>
 			</main>
