@@ -1,0 +1,46 @@
+{
+	"name": "picked",
+	"description": "Autonomous customer-discovery intelligence platform for local businesses",
+	"license": "MIT",
+	"homepage": "https://github.com/abdullahiftikharcode/PICKED",
+	"repository": {
+		"type": "git",
+		"url": "https://github.com/abdullahiftikharcode/PICKED"
+	},
+	"private": true,
+	"scripts": {
+		"build": "turbo build",
+		"dev": "turbo dev",
+		"dev:web": "turbo dev --filter=@picked/web",
+		"dev:agent": "turbo dev --filter=@picked/agent",
+		"local": "node scripts/run-local.mjs",
+		"auth": "node scripts/run-auth.mjs",
+		"upload:vps": "node scripts/run-auth.mjs --upload-existing-only",
+		"self-host": "node scripts/run-compose.mjs bootstrap",
+		"self-host:build": "node scripts/run-compose.mjs up -d --build",
+		"self-host:pull": "node scripts/run-compose.mjs pull --ignore-buildable",
+		"lint": "turbo lint",
+		"test": "turbo test",
+		"typecheck": "turbo typecheck",
+		"clean": "turbo clean && rm -rf node_modules",
+		"codegraph:init": "codegraph init --yes",
+		"db:generate": "pnpm --filter @picked/db db:generate",
+		"db:migrate": "pnpm --filter @picked/db db:migrate",
+		"db:push": "pnpm --filter @picked/db db:push",
+		"db:studio": "pnpm --filter @picked/db db:studio",
+		"start:worker": "pnpm --filter=@picked/agent start:worker",
+		"deadcode": "knip",
+		"lint:fix": "biome check . --fix"
+	},
+	"devDependencies": {
+		"@biomejs/biome": "1.9.4",
+		"@colbymchenry/codegraph": "1.6.0",
+		"knip": "^5.85.0",
+		"turbo": "^2.3.3",
+		"typescript": "^5.9.3"
+	},
+	"packageManager": "pnpm@10.16.0",
+	"engines": {
+		"node": ">=20"
+	}
+}

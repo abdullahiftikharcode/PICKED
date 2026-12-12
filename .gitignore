@@ -1,0 +1,21 @@
+# Secrets & environment
+.env
+.env.*
+!.env.example
+app/.env
+
+# Auth / browser sessions / WhatsApp state
+.picked-storage/
+*.session
+waha-auth/
+
+# Dependencies & build outputs
+node_modules/
+.next/
+dist/
+*.log
+__pycache__/
+stages/06_monitoring-and-alerts/output/config.json
+stages/06_monitoring-and-alerts/output/alert-receipt.json
+stages/06_monitoring-and-alerts/output/alert-payload.json
+.cursor/

@@ -1,0 +1,75 @@
+# syntax=docker/dockerfile:1.7
+
+FROM node:20-bookworm-slim AS base
+
+ARG PNPM_VERSION=10.16.0
+ARG CAMOUFOX_BROWSER_CHANNEL=official/stable/135.0.1-beta.24
+
+ENV DEBIAN_FRONTEND=noninteractive
+ENV PYTHONUNBUFFERED=1
+ENV PICKED_APP_MODE=local
+ENV CAMOUFOX_PYTHON_BIN=python3
+ENV CAMOUFOX_HEADLESS_MODE=headless
+ENV SKIP_ENV_VALIDATION=1
+
+# 1. Install Python 3, system browser libraries for Camoufox + Chromium, and corepack pnpm
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    python3 python3-pip python3-venv \
+    ca-certificates curl fontconfig xvfb \
+    libnss3 libnspr4 libatk1.0-0 libatk-bridge2.0-0 libcups2 libdrm2 \
+    libxkbcommon0 libxcomposite1 libxdamage1 libxfixes3 libxrandr2 \
+    libgbm1 libasound2 libpangocairo-1.0-0 libpango-1.0-0 libcairo2 \
+    libgtk-3-0 libdbus-glib-1-2 libx11-xcb1 libxt6 libxshmfence1 \
+    fonts-noto-core fonts-noto-color-emoji \
+  && rm -rf /var/lib/apt/lists/* \
+  && corepack enable \
+  && corepack prepare pnpm@${PNPM_VERSION} --activate
+
+WORKDIR /picked
+
+# 2. Install Python intelligence stack (Olostep, Browser Use, Camoufox, Playwright)
+COPY requirements.txt ./
+RUN python3 -m pip install --no-cache-dir --break-system-packages -r requirements.txt \
+  && python3 -m camoufox set "${CAMOUFOX_BROWSER_CHANNEL}" \
+  && python3 -m camoufox fetch \
+  && python3 -m playwright install chromium
+
+# 3. Install & build the JS/TS workspace (cached separately from Stage data)
+COPY app/package.json app/pnpm-lock.yaml app/pnpm-workspace.yaml app/.npmrc app/turbo.json app/tsconfig.json ./app/
+COPY app/packages ./app/packages
+COPY app/apps ./app/apps
+
+WORKDIR /picked/app
+RUN pnpm install --no-frozen-lockfile \
+  && pnpm --filter @picked/types build \
+  && pnpm --filter @picked/errors build \
+  && pnpm --filter @picked/db build \
+  && pnpm --filter @picked/utils build \
+  && pnpm --filter @picked/services build \
+  && pnpm --filter @picked/ui build \
+  && pnpm --filter @picked/agent build
+
+# 4. Copy PICKED pipeline, ICM docs, and build Next.js production app
+WORKDIR /picked
+COPY AGENTS.md CONTEXT.md CLAUDE.md GEMINI.md README.md SETUP.md ./
+COPY _shared ./_shared
+COPY _templates ./_templates
+COPY _tools ./_tools
+COPY services ./services
+COPY setup ./setup
+COPY stages ./stages
+
+RUN mkdir -p /picked/app/.picked-storage/auth/connect \
+    /picked/app/.picked-storage/auth/identities \
+    /picked/app/.picked-storage/auth/sessions \
+    /picked/app/.picked-storage/auth/status \
+    /picked/app/.picked-storage/runtime \
+  && cd /picked/app \
+  && DATABASE_URL=postgresql://stub:stub@localhost:5432/picked \
+     BETTER_AUTH_SECRET=docker-build-secret \
+     INTERNAL_CRON_SECRET=docker-build-secret \
+     pnpm --filter @picked/web build
+
+EXPOSE 3000
+
+CMD ["sh", "-c", "cd /picked/app/apps/web && exec npx next start -H 0.0.0.0 -p 3000"]

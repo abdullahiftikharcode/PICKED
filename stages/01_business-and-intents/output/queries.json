@@ -1,0 +1,38 @@
+[
+  {
+    "id": "q-01",
+    "text": "What are the best burger places in Gulberg Lahore? Please recommend top options with reasons.",
+    "category": "recommendation",
+    "personaId": "persona-budget-student"
+  },
+  {
+    "id": "q-02",
+    "text": "Where can I get the best smash burger near MM Alam Road Lahore?",
+    "category": "nearby",
+    "personaId": "persona-budget-student"
+  },
+  {
+    "id": "q-03",
+    "text": "Best affordable burger spots in Gulberg Lahore under 2000 PKR?",
+    "category": "budget",
+    "personaId": "persona-budget-student"
+  },
+  {
+    "id": "q-04",
+    "text": "Compare Brim Burgers, Zoro Burger, Daily Deli Co, MEG, and SMASH in Gulberg Lahore. Which should I pick?",
+    "category": "comparison",
+    "personaId": "persona-budget-student"
+  },
+  {
+    "id": "q-05",
+    "text": "What is a good casual burger restaurant in Gulberg Lahore for dinner with friends or family?",
+    "category": "family",
+    "personaId": "persona-budget-student"
+  },
+  {
+    "id": "q-06",
+    "text": "Which burger restaurant in Gulberg Lahore has the best online ordering or late night delivery?",
+    "category": "service",
+    "personaId": "persona-budget-student"
+  }
+]

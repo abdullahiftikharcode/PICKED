@@ -1,0 +1,96 @@
+[
+  {
+    "sourceUrl": "https://www.smashlahore.pk/",
+    "title": "SMASH Official Website",
+    "sourceType": "business-site",
+    "claim": "SMASH operates an online ordering system and website at smashlahore.pk requiring location selection.",
+    "supports": [
+      "SMASH",
+      "online-presence"
+    ],
+    "relation": "business-gap",
+    "collectedAt": "2026-12-12T12:16:52.461646+00:00"
+  },
+  {
+    "sourceUrl": "https://smashlahore.dukan.pk",
+    "title": "Smash Lahore l Serious about burgers.",
+    "sourceType": "business-site",
+    "claim": "SMASH uses secondary dukan.pk ordering platforms for digital storefront presence.",
+    "supports": [
+      "SMASH"
+    ],
+    "relation": "business-gap",
+    "collectedAt": "2026-12-12T12:15:33.650152+00:00"
+  },
+  {
+    "sourceUrl": "https://www.lahoreeatery.com/blogs/lahore-food-guide/best-beef-burgers-lahore",
+    "title": "Best Beef Burgers in Lahore (2026): 9 Places & What to Order",
+    "sourceType": "citation",
+    "claim": "Lahore Eatery's 2026 guide ranks MEG first (4.9/19,538 reviews), Zoro Burger second (4.8/7,011), and notes SMASH's MM Alam branch is rated 4.4 from 1,333 reviews with branch ratings varying from 3.9 to 4.8.",
+    "supports": [
+      "MEG",
+      "Zoro Burger",
+      "SMASH"
+    ],
+    "relation": "third-party-roundup",
+    "collectedAt": "2026-12-12T12:17:15.953669+00:00"
+  },
+  {
+    "sourceUrl": "https://www.foodpanda.pk/restaurant/clfc/burger-oclock-gulberg",
+    "title": "Burger O'Clock - Gulberg menu in Lahore | Food Delivery Lahore",
+    "sourceType": "review",
+    "claim": "Burger O'Clock in Gulberg maintains a strong review footprint with 4.8/5 from over 1,000 ratings on Foodpanda.",
+    "supports": [
+      "Burger O'Clock"
+    ],
+    "relation": "competitor-strength",
+    "collectedAt": "2026-12-12T12:17:37.721785+00:00"
+  },
+  {
+    "sourceUrl": "https://www.foodpanda.pk/restaurant/fuei/meg-gulberg",
+    "title": "MEG - Gulberg menu in Lahore | Food Delivery Lahore | foodpanda",
+    "sourceType": "review",
+    "claim": "MEG Gulberg actively features popular items like Shroom Melt and Classic beef burgers on food delivery platforms.",
+    "supports": [
+      "MEG"
+    ],
+    "relation": "competitor-strength",
+    "collectedAt": "2026-12-12T12:15:33.650152+00:00"
+  },
+  {
+    "sourceUrl": "https://www.reddit.com/r/Lahore/comments/1mhhqaw/actually_good_fastfood_resturants_in_gulberg_area/",
+    "title": "Actually good fast-food restaurants in Gulberg area",
+    "sourceType": "review",
+    "claim": "Reddit community discussions compare Zoro, SMASH, Brim, and Daily Deli, with some users favoring Zoro's beef burgers over SMASH.",
+    "supports": [
+      "Zoro Burger",
+      "SMASH",
+      "Brim Burgers",
+      "Daily Deli Co"
+    ],
+    "relation": "third-party-roundup",
+    "collectedAt": "2026-12-12T12:16:15.482764+00:00"
+  },
+  {
+    "sourceUrl": "https://mulk.pk/listings/zoro-burger-gulberg",
+    "title": "Zoro Burger Gulberg Directory",
+    "sourceType": "directory",
+    "claim": "Zoro Burger maintains active business directory listings across local platforms like Mulk in Gulberg.",
+    "supports": [
+      "Zoro Burger"
+    ],
+    "relation": "competitor-strength",
+    "collectedAt": "2026-12-12T12:16:15.482764+00:00"
+  },
+  {
+    "sourceUrl": "https://www.snapchat.com/place/burgeroclock/447e0ff4-bdee-11ef-a1d1-cb8da7dec182",
+    "title": "Burger O'Clock Place Page",
+    "sourceType": "directory",
+    "claim": "Burger O'Clock is indexed on social map place pages such as Snapchat for its Fashion Avenue location.",
+    "supports": [
+      "Burger O'Clock"
+    ],
+    "relation": "competitor-strength",
+    "collectedAt": "2026-12-12T12:16:15.482764+00:00"
+  }
+]

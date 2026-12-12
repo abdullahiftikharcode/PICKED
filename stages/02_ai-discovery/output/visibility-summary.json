@@ -1,0 +1,268 @@
+{
+  "businessId": "smash-lahore",
+  "businessName": "SMASH",
+  "enginesTested": [
+    "chatgpt",
+    "gemini"
+  ],
+  "totalRuns": 12,
+  "mentionedCount": 7,
+  "recommendedCount": 7,
+  "mentionRate": 0.583,
+  "recommendationRate": 0.583,
+  "averagePosition": 3,
+  "competitorPressure": [
+    {
+      "name": "MEG",
+      "appearances": 6,
+      "shareRate": 0.5,
+      "beatTargetCount": 5,
+      "recommendedCount": 6,
+      "avgPosition": 1.5,
+      "avgSentiment": 78
+    },
+    {
+      "name": "Zoro Burger",
+      "appearances": 6,
+      "shareRate": 0.5,
+      "beatTargetCount": 4,
+      "recommendedCount": 5,
+      "avgPosition": 2.5,
+      "avgSentiment": 75
+    },
+    {
+      "name": "Howdy",
+      "appearances": 5,
+      "shareRate": 0.417,
+      "beatTargetCount": 4,
+      "recommendedCount": 5,
+      "avgPosition": 4.2,
+      "avgSentiment": 70
+    },
+    {
+      "name": "Burger O'Clock",
+      "appearances": 5,
+      "shareRate": 0.417,
+      "beatTargetCount": 3,
+      "recommendedCount": 2,
+      "avgPosition": 5.2,
+      "avgSentiment": 63
+    },
+    {
+      "name": "Brim Burgers",
+      "appearances": 5,
+      "shareRate": 0.417,
+      "beatTargetCount": 2,
+      "recommendedCount": 4,
+      "avgPosition": 3.2,
+      "avgSentiment": 71
+    },
+    {
+      "name": "Daily Deli Co.",
+      "appearances": 4,
+      "shareRate": 0.333,
+      "beatTargetCount": 2,
+      "recommendedCount": 3,
+      "avgPosition": 2.25,
+      "avgSentiment": 76
+    },
+    {
+      "name": "Zoro",
+      "appearances": 3,
+      "shareRate": 0.25,
+      "beatTargetCount": 2,
+      "recommendedCount": 2,
+      "avgPosition": 3,
+      "avgSentiment": 68
+    },
+    {
+      "name": "Hardee's",
+      "appearances": 2,
+      "shareRate": 0.167,
+      "beatTargetCount": 2,
+      "recommendedCount": 2,
+      "avgPosition": 4,
+      "avgSentiment": 73
+    },
+    {
+      "name": "Burger Lab",
+      "appearances": 2,
+      "shareRate": 0.167,
+      "beatTargetCount": 2,
+      "recommendedCount": 2,
+      "avgPosition": 3,
+      "avgSentiment": 83
+    },
+    {
+      "name": "The Fat Boy",
+      "appearances": 2,
+      "shareRate": 0.167,
+      "beatTargetCount": 1,
+      "recommendedCount": 1,
+      "avgPosition": 5.5,
+      "avgSentiment": 73
+    },
+    {
+      "name": "Johnny & Jugnu",
+      "appearances": 2,
+      "shareRate": 0.167,
+      "beatTargetCount": 1,
+      "recommendedCount": 2,
+      "avgPosition": 5.5,
+      "avgSentiment": 75
+    },
+    {
+      "name": "Brim",
+      "appearances": 1,
+      "shareRate": 0.083,
+      "beatTargetCount": 1,
+      "recommendedCount": 1,
+      "avgPosition": 3,
+      "avgSentiment": 80
+    },
+    {
+      "name": "Daily Deli",
+      "appearances": 1,
+      "shareRate": 0.083,
+      "beatTargetCount": 1,
+      "recommendedCount": 0,
+      "avgPosition": 5,
+      "avgSentiment": 75
+    },
+    {
+      "name": "Juicy Chuck",
+      "appearances": 1,
+      "shareRate": 0.083,
+      "beatTargetCount": 1,
+      "recommendedCount": 1,
+      "avgPosition": 2,
+      "avgSentiment": 75
+    },
+    {
+      "name": "Jalal Sons",
+      "appearances": 1,
+      "shareRate": 0.083,
+      "beatTargetCount": 1,
+      "recommendedCount": 1,
+      "avgPosition": 5,
+      "avgSentiment": 70
+    },
+    {
+      "name": "Ranchers",
+      "appearances": 1,
+      "shareRate": 0.083,
+      "beatTargetCount": 1,
+      "recommendedCount": 1,
+      "avgPosition": 6,
+      "avgSentiment": 65
+    },
+    {
+      "name": "The Grub Shack",
+      "appearances": 1,
+      "shareRate": 0.083,
+      "beatTargetCount": 1,
+      "recommendedCount": 1,
+      "avgPosition": 1,
+      "avgSentiment": 60
+    },
+    {
+      "name": "BRIM Burgers",
+      "appearances": 1,
+      "shareRate": 0.083,
+      "beatTargetCount": 1,
+      "recommendedCount": 1,
+      "avgPosition": 2,
+      "avgSentiment": 60
+    },
+    {
+      "name": "Daily Deli Co",
+      "appearances": 1,
+      "shareRate": 0.083,
+      "beatTargetCount": 1,
+      "recommendedCount": 1,
+      "avgPosition": 3,
+      "avgSentiment": 75
+    },
+    {
+      "name": "SteakAway",
+      "appearances": 1,
+      "shareRate": 0.083,
+      "beatTargetCount": 1,
+      "recommendedCount": 1,
+      "avgPosition": 4,
+      "avgSentiment": 70
+    },
+    {
+      "name": "BRGR",
+      "appearances": 1,
+      "shareRate": 0.083,
+      "beatTargetCount": 1,
+      "recommendedCount": 1,
+      "avgPosition": 2,
+      "avgSentiment": 75
+    },
+    {
+      "name": "Buns",
+      "appearances": 1,
+      "shareRate": 0.083,
+      "beatTargetCount": 1,
+      "recommendedCount": 1,
+      "avgPosition": 5,
+      "avgSentiment": 65
+    },
+    {
+      "name": "Ministry of Burgers",
+      "appearances": 1,
+      "shareRate": 0.083,
+      "beatTargetCount": 0,
+      "recommendedCount": 1,
+      "avgPosition": 6,
+      "avgSentiment": 70
+    },
+    {
+      "name": "Fuoco",
+      "appearances": 1,
+      "shareRate": 0.083,
+      "beatTargetCount": 0,
+      "recommendedCount": 1,
+      "avgPosition": 7,
+      "avgSentiment": 65
+    }
+  ],
+  "sourceInfluence": [
+    {
+      "url": "https://www.mapbox.com/about/maps",
+      "domain": "mapbox.com",
+      "title": "© Mapbox",
+      "count": 2,
+      "winningCompetitorCount": 1
+    },
+    {
+      "url": "https://www.openstreetmap.org/copyright/",
+      "domain": "openstreetmap.org",
+      "title": "© OpenStreetMap",
+      "count": 2,
+      "winningCompetitorCount": 1
+    },
+    {
+      "url": "https://apps.mapbox.com/feedback/?owner=mapbox&id=dark-v11&access_token=pk.eyJ1Ijoib2FpLWRhdGEiLCJhIjoiY21scXZ1ZXU1MDQ0bTNkb3B6bWVmamYxcSJ9.79MOxJsp81SIpfcqbNfoCQ",
+      "domain": "apps.mapbox.com",
+      "title": "Improve this map",
+      "count": 2,
+      "winningCompetitorCount": 1
+    },
+    {
+      "url": "https://www.mapbox.com/",
+      "domain": "mapbox.com",
+      "title": "www.mapbox.com",
+      "count": 2,
+      "winningCompetitorCount": 1
+    }
+  ],
+  "humanSummary": [
+    "Recommended in 7 of 12 customer searches (mentioned in 7 of 12).",
+    "MEG appeared 6 times and beat SMASH 5 times.",
+    "Average recommendation position for SMASH: #3."
+  ],
+  "collectedAt": "2026-12-12T14:10:21.665Z"
+}

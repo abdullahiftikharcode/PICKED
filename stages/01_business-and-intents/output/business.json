@@ -1,0 +1,15 @@
+{
+  "id": "smash-lahore",
+  "name": "SMASH",
+  "websiteUrl": "https://www.smashlahore.pk/",
+  "category": "Smash burgers & fast-casual restaurant",
+  "city": "Lahore",
+  "neighborhood": "Gulberg",
+  "description": "SMASH is a Gulberg, Lahore smash burger brand offering beef and chicken smash burgers, fries, and online ordering via smashlahore.pk.",
+  "competitors": [
+    "MEG",
+    "Zoro Burger",
+    "Brim Burgers",
+    "Daily Deli Co."
+  ]
+}

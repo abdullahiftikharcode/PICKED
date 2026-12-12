@@ -1,0 +1,13 @@
+[
+  {
+    "id": "persona-budget-student",
+    "name": "Budget-conscious Lahore student",
+    "objective": "Find a smash burger meal under PKR 2,000 in Gulberg, check prices, branch location/hours, and figure out how to order online.",
+    "constraints": [
+      "Lahore",
+      "Gulberg",
+      "budget under PKR 2000",
+      "price-sensitive"
+    ]
+  }
+]

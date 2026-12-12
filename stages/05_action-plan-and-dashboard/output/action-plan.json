@@ -1,0 +1,74 @@
+[
+  {
+    "id": "action-01",
+    "priority": "critical",
+    "title": "Launch Google Review Campaign Across All Branches",
+    "reason": "Competitors like MEG (19,538 reviews) and Zoro Burger (7,011 reviews) vastly outperform SMASH in review volume and aggregate ratings, which directly suppresses SMASH's ranking in top-tier AI recommendation lists.",
+    "evidence": [
+      {
+        "sourceUrl": "https://www.lahoreeatery.com/blogs/lahore-food-guide/best-beef-burgers-lahore",
+        "sourceType": "citation",
+        "claim": "Lahore Eatery's 2026 guide ranks MEG first (4.9/19,538 reviews), Zoro Burger second (4.8/7,011), and notes SMASH's MM Alam branch is rated 4.4 from 1,333 reviews with branch ratings varying from 3.9 to 4.8.",
+        "supports": [
+          "Review volume and ratings heavily influence AI algorithm rankings for best burger queries."
+        ],
+        "collectedAt": "2026-12-12T12:17:15.953669+00:00"
+      }
+    ],
+    "expectedImpact": "Higher review counts and improved aggregate ratings will increase the frequency and position of SMASH recommendations in AI-driven food discovery queries."
+  },
+  {
+    "id": "action-02",
+    "priority": "high",
+    "title": "Streamline On-Site Location and Order-Type Selection Modal",
+    "reason": "Customer journey simulation showed that the initial modal interrupting browsing requires explicit city and order type selection before menus or prices are visible, creating unnecessary friction for budget-conscious students.",
+    "evidence": [
+      {
+        "sourceUrl": "https://www.smashlahore.pk/",
+        "sourceType": "business-site",
+        "claim": "SMASH operates an online ordering system and website at smashlahore.pk requiring location selection.",
+        "supports": [
+          "Modal interrupts initial browsing requiring explicit city and order type selection before menu is visible."
+        ],
+        "collectedAt": "2026-12-12T12:16:52.461646+00:00"
+      }
+    ],
+    "expectedImpact": "Reducing upfront friction on the website will improve user engagement metrics and conversion rates for mobile and desktop visitors."
+  },
+  {
+    "id": "action-03",
+    "priority": "high",
+    "title": "Publish Clear Under-2000 PKR Meal Bundles on smashlahore.pk",
+    "reason": "SMASH missed out on budget-conscious searches under 2000 PKR because competitors aggressively market transparent pricing and value-focused combos on food delivery and digital platforms.",
+    "evidence": [
+      {
+        "sourceUrl": "https://www.foodpanda.pk/restaurant/clfc/burger-oclock-gulberg",
+        "sourceType": "review",
+        "claim": "Burger O'Clock in Gulberg maintains a strong review footprint with 4.8/5 from over 1,000 ratings on Foodpanda.",
+        "supports": [
+          "Competitors effectively capture budget searches through clear pricing and aggregator visibility."
+        ],
+        "collectedAt": "2026-12-12T12:17:37.721785+00:00"
+      }
+    ],
+    "expectedImpact": "Explicitly indexing affordable meal deals will capture high-intent value searches from students and budget-conscious diners."
+  },
+  {
+    "id": "action-04",
+    "priority": "medium",
+    "title": "Highlight Family and Group Dining Ambiance in Digital Marketing",
+    "reason": "Third-party food guides and review platforms associate competitors more strongly with family-friendly dining and group settings, causing SMASH to miss casual family dinner queries in Gulberg.",
+    "evidence": [
+      {
+        "sourceUrl": "https://www.reddit.com/r/Lahore/comments/1mhhqaw/actually_good_fastfood_resturants_in_gulberg_area/",
+        "sourceType": "review",
+        "claim": "Reddit community discussions compare Zoro, SMASH, Brim, and Daily Deli, with some users favoring Zoro's beef burgers over SMASH.",
+        "supports": [
+          "Community discussions and third-party mentions heavily steer family and group dining recommendations."
+        ],
+        "collectedAt": "2026-12-12T12:16:15.482764+00:00"
+      }
+    ],
+    "expectedImpact": "Better positioning SMASH as a family-friendly venue across social channels and local directories will capture group dinner and weekend dining queries."
+  }
+]

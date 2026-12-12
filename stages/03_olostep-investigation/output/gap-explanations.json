@@ -1,0 +1,53 @@
+[
+  {
+    "id": "gap-01",
+    "lostTo": "MEG, Zoro, Brim, Burger O'Clock, Daily Deli, The Fat Boy",
+    "queryId": "q-01",
+    "queryText": "What are the best burger places in Gulberg Lahore? Please recommend top options with reasons.",
+    "problem": "SMASH failed to rank in top recommendations for general best burger queries in Gulberg, where competitors like MEG and Zoro dominated with massive review volumes (e.g. MEG at 19,538 reviews and Zoro at 7,011 reviews).",
+    "evidence": [
+      {
+        "url": "https://www.lahoreeatery.com/blogs/lahore-food-guide/best-beef-burgers-lahore",
+        "title": "Best Beef Burgers in Lahore (2026): 9 Places & What to Order",
+        "claim": "Lahore Eatery highlights top-ranking competitors based on robust Google review counts and high aggregate ratings, whereas SMASH branch ratings vary.",
+        "collectedAt": "2026-12-12T12:17:15.953669+00:00"
+      }
+    ],
+    "interpretation": "Likely reason: Competitors benefit from vastly superior Google review volumes, higher aggregate ratings, and frequent editorial citations, overshadowing SMASH in algorithmic and human recommendation rounds.",
+    "recommended_action": "Launch targeted campaigns to boost Google review volume across all branches and partner with local food guides to enhance authority."
+  },
+  {
+    "id": "gap-02",
+    "lostTo": "Zoro, Juicy Chuck, Howdy, Burger O'Clock, Jalal Sons, Ranchers",
+    "queryId": "q-03",
+    "queryText": "Best affordable burger spots in Gulberg Lahore under 2000 PKR?",
+    "problem": "SMASH was unranked in budget-conscious or value-focused burger searches under 2000 PKR in Gulberg.",
+    "evidence": [
+      {
+        "url": "https://www.foodpanda.pk/restaurant/clfc/burger-oclock-gulberg",
+        "title": "Burger O'Clock - Gulberg menu in Lahore | Food Delivery Lahore",
+        "claim": "Competitors like Burger O'Clock showcase prominent app-only deals, discounted combos, and transparent pricing on delivery portals.",
+        "collectedAt": "2026-12-12T12:17:37.721785+00:00"
+      }
+    ],
+    "interpretation": "Likely reason: SMASH lacks prominent pricing transparency and value-deal structured content on its web presence compared to competitors who aggressively market affordable bundles.",
+    "recommended_action": "Highlight affordable meal deals and clear pricing structures explicitly on smashlahore.pk and aggregator listings."
+  },
+  {
+    "id": "gap-03",
+    "lostTo": "Zoro Burger, Brim Burgers, MEG, SteakAway, Howdy",
+    "queryId": "q-05",
+    "queryText": "What is a good casual burger restaurant in Gulberg Lahore for dinner with friends or family?",
+    "problem": "SMASH missed inclusion in casual dine-in recommendations for groups and family dinners in Gulberg.",
+    "evidence": [
+      {
+        "url": "https://menumoment.com/1884/meg-premium-burger-menu-lahore",
+        "title": "MenuMoment | MEG Premium Burger Menu | Lahore",
+        "claim": "Competitors like MEG are explicitly promoted for upscale/casual family vibes, outdoor seating, and group dining settings.",
+        "collectedAt": "2026-12-12T12:18:08.463413+00:00"
+      }
+    ],
+    "interpretation": "Likely reason: Third-party directories and guides associate competitors more strongly with family-friendly dining experiences and ambiance.",
+    "recommended_action": "Update digital marketing and social content to emphasize dine-in seating capacity, family-friendly environments, and group-dining suitability."
+  }
+]

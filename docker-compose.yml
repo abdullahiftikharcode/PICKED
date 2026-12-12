@@ -1,0 +1,42 @@
+services:
+  picked:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: picked-app
+    ports:
+      - "3000:3000"
+    env_file:
+      - .env
+    environment:
+      PICKED_APP_MODE: local
+      CAMOUFOX_PYTHON_BIN: python3
+      CAMOUFOX_HEADLESS_MODE: headless
+      SKIP_ENV_VALIDATION: "1"
+      WAHA_URL: http://waha:3000
+      WAHA_API_KEY: ${WAHA_API_KEY:-picked-waha}
+      DATABASE_URL: ${DATABASE_URL:-postgresql://postgres:postgres@localhost:5432/picked}
+    volumes:
+      - ./stages:/picked/stages
+      - ./setup:/picked/setup
+      - picked_storage:/picked/app/.picked-storage
+    depends_on:
+      - waha
+    restart: unless-stopped
+
+  waha:
+    image: devlikeapro/waha:noweb
+    container_name: picked-waha
+    ports:
+      - "3001:3000"
+    environment:
+      WHATSAPP_DEFAULT_ENGINE: NOWEB
+      WAHA_PRINT_QR: "False"
+      WAHA_API_KEY: ${WAHA_API_KEY:-picked-waha}
+    volumes:
+      - waha_sessions:/app/.sessions
+    restart: unless-stopped
+
+volumes:
+  picked_storage:
+  waha_sessions:
