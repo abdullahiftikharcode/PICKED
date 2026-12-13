@@ -255,7 +255,7 @@ function WhatsAppPreviewBubble({
 
 			{/* Chat wallpaper with one outgoing message */}
 			<div className="bg-[#efeae2] px-3 py-4 sm:px-5 sm:py-5 dark:bg-[#0b141a]">
-				<div className="relative ml-auto max-w-[92%] rounded-lg rounded-tr-none bg-[#d9fdd3] px-3 pt-2 pb-1.5 text-[13px] leading-relaxed text-gray-900 sm:max-w-[85%] dark:bg-[#005c4b] dark:text-gray-100">
+				<div className="relative ml-auto max-w-[92%] rounded-lg rounded-tr-none bg-[#d9fdd3] px-3.5 py-2.5 text-[13px] leading-relaxed text-gray-900 sm:max-w-[85%] lg:text-sm dark:bg-[#005c4b] dark:text-gray-100">
 					<span
 						aria-hidden
 						className="absolute top-0 -right-2 h-0 w-0 border-t-[10px] border-r-[10px] border-t-[#d9fdd3] border-r-transparent dark:border-t-[#005c4b]"
@@ -725,7 +725,7 @@ export function MonitoringClient({
 							: "Save your business profile and queries below, then run your first audit."
 					}
 				/>
-				<div className="grid grid-cols-1 gap-8 sm:grid-cols-[170px_minmax(0,1fr)] sm:gap-10">
+				<div className="grid grid-cols-1 gap-8 sm:grid-cols-[210px_minmax(0,1fr)] sm:gap-10">
 					<Stat
 						label={`AI picked ${initialBusiness.name}`}
 						value={
@@ -811,9 +811,9 @@ export function MonitoringClient({
 									>
 										<Check className="h-2.5 w-2.5" strokeWidth={3} />
 									</span>
-									<p className="text-sm font-medium text-gray-900 dark:text-gray-100">{item.label}</p>
+									<p className="text-sm font-medium text-gray-900 lg:text-[15px] dark:text-gray-100">{item.label}</p>
 								</div>
-								<p className="pl-[26px] text-sm text-gray-500 tabular-nums sm:pl-0 sm:text-right dark:text-gray-400">
+								<p className="pl-[26px] text-sm text-gray-500 tabular-nums sm:pl-0 sm:text-right lg:text-[15px] dark:text-gray-400">
 									{item.summary}
 								</p>
 							</li>
@@ -870,7 +870,7 @@ export function MonitoringClient({
 					action={<Verdict tone={pairing.tone}>{pairing.label}</Verdict>}
 					stack={false}
 				/>
-				<div className="grid grid-cols-1 gap-8 lg:grid-cols-[minmax(0,1fr)_320px] lg:gap-10">
+				<div className="grid grid-cols-1 gap-8 lg:grid-cols-[minmax(0,1fr)_360px] lg:gap-10">
 					{/* Preview with language switch */}
 					<div className="min-w-0">
 						{waha?.previewText ? (

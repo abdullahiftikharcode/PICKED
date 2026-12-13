@@ -199,16 +199,16 @@ export function CustomerJourneyClient({ bundle }: { bundle: PickedBundle }) {
 						</p>
 					</div>
 
-					<dl className="space-y-4">
-						<div className="space-y-1">
-							<dt className="text-xs text-gray-500 dark:text-gray-400">The robot shopper played</dt>
-							<dd className="text-[15px] font-medium text-gray-900 dark:text-gray-100">
+					<dl className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,20rem)_minmax(0,1fr)] lg:gap-10">
+						<div className="space-y-1.5">
+							<dt className="text-xs text-gray-500 lg:text-[13px] dark:text-gray-400">The robot shopper played</dt>
+							<dd className="text-base font-semibold text-gray-900 lg:text-lg dark:text-gray-100">
 								{journey.personaName}
 							</dd>
 						</div>
-						<div className="space-y-1">
-							<dt className="text-xs text-gray-500 dark:text-gray-400">Their goal</dt>
-							<dd className="max-w-[60ch] text-lg leading-snug font-medium text-pretty text-gray-950 sm:text-xl dark:text-gray-50">
+						<div className="space-y-1.5">
+							<dt className="text-xs text-gray-500 lg:text-[13px] dark:text-gray-400">Their goal</dt>
+							<dd className="max-w-[68ch] text-lg leading-snug font-medium text-pretty text-gray-950 sm:text-xl lg:text-[1.375rem] dark:text-gray-50">
 								{journey.personaObjective}
 							</dd>
 						</div>
@@ -227,40 +227,49 @@ export function CustomerJourneyClient({ bundle }: { bundle: PickedBundle }) {
 				}
 			>
 				<div className="space-y-6">
-					{journey.frictionPoints.length > 0 ? (
-						<div className="space-y-3">
-							<h3 className="text-sm font-medium text-gray-500 dark:text-gray-400">Got in the way</h3>
-							<ul className="divide-y divide-gray-100 dark:divide-white/10">
-								{journey.frictionPoints.map((item, idx) => (
-									<MarkedRow key={item} tone="bad">
-										{plainAt(plain?.friction, journey.frictionPoints, idx)}
-									</MarkedRow>
-								))}
-							</ul>
+					{journey.frictionPoints.length > 0 || journey.missingInformation.length > 0 ? (
+						<div
+							className={cn(
+								"grid grid-cols-1 gap-6",
+								journey.frictionPoints.length > 0 && journey.missingInformation.length > 0 && "lg:grid-cols-2",
+							)}
+						>
+							{journey.frictionPoints.length > 0 ? (
+								<div className="space-y-3 rounded-xl border border-gray-100 bg-stone-50/40 p-5 dark:border-white/10 dark:bg-white/[0.02]">
+									<h3 className="text-sm font-semibold text-gray-700 lg:text-[15px] dark:text-gray-300">Got in the way</h3>
+									<ul className="divide-y divide-gray-100 text-[15px] dark:divide-white/10">
+										{journey.frictionPoints.map((item, idx) => (
+											<MarkedRow key={item} tone="bad">
+												{plainAt(plain?.friction, journey.frictionPoints, idx)}
+											</MarkedRow>
+										))}
+									</ul>
+								</div>
+							) : null}
+
+							{journey.missingInformation.length > 0 ? (
+								<div className="space-y-3 rounded-xl border border-gray-100 bg-stone-50/40 p-5 dark:border-white/10 dark:bg-white/[0.02]">
+									<h3 className="text-sm font-semibold text-gray-700 lg:text-[15px] dark:text-gray-300">Could not find</h3>
+									<ul className="divide-y divide-gray-100 text-[15px] dark:divide-white/10">
+										{journey.missingInformation.map((item, idx) => (
+											<MarkedRow key={item} tone="bad">
+												{plainAt(plain?.missing, journey.missingInformation, idx)}
+											</MarkedRow>
+										))}
+									</ul>
+								</div>
+							) : null}
 						</div>
 					) : null}
 
-					{journey.missingInformation.length > 0 ? (
-						<div className="space-y-3">
-							<h3 className="text-sm font-medium text-gray-500 dark:text-gray-400">Could not find</h3>
-							<ul className="divide-y divide-gray-100 dark:divide-white/10">
-								{journey.missingInformation.map((item, idx) => (
-									<MarkedRow key={item} tone="bad">
-										{plainAt(plain?.missing, journey.missingInformation, idx)}
-									</MarkedRow>
-								))}
-							</ul>
-						</div>
-					) : null}
-
-					<div className="rounded-xl bg-stone-50 px-5 py-4 dark:bg-white/5">
-						<p className="text-sm font-medium text-gray-950 dark:text-gray-50">
+					<div className="rounded-xl bg-stone-50 px-5 py-4 lg:px-6 lg:py-5 dark:bg-white/5">
+						<p className="text-sm font-semibold text-gray-950 lg:text-[15px] dark:text-gray-50">
 							What a customer must do to see a price
 						</p>
-						<p className="mt-0.5 text-xs text-gray-500 dark:text-gray-400">
+						<p className="mt-0.5 text-xs text-gray-500 lg:text-[13px] dark:text-gray-400">
 							Every extra step loses customers.
 						</p>
-						<p className="mt-1 max-w-[75ch] text-[15px] leading-relaxed text-gray-700 dark:text-gray-300">
+						<p className="mt-1.5 max-w-[82ch] text-[15px] leading-relaxed text-gray-700 lg:text-base dark:text-gray-300">
 							{advice}
 						</p>
 					</div>
@@ -287,7 +296,7 @@ export function CustomerJourneyClient({ bundle }: { bundle: PickedBundle }) {
 								<span className="relative flex size-6 shrink-0 items-center justify-center rounded-full bg-gray-100 text-xs font-medium text-gray-600 tabular-nums dark:bg-white/10 dark:text-gray-300">
 									{idx + 1}
 								</span>
-								<p className="pt-0.5 text-sm leading-relaxed text-gray-700 dark:text-gray-300">
+								<p className="pt-0.5 text-sm leading-relaxed text-gray-700 lg:text-[15px] dark:text-gray-300">
 									{plain?.steps?.[idx]?.trim() || cleanStep(step)}
 								</p>
 							</li>

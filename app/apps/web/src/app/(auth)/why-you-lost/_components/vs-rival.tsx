@@ -71,11 +71,11 @@ function Row({
 	competitor: ReactNode;
 }) {
 	return (
-		<div className="grid grid-cols-2 gap-x-4 gap-y-1.5 py-3 sm:grid-cols-[minmax(0,15rem)_minmax(0,1fr)_minmax(0,1fr)] sm:items-baseline sm:gap-x-6">
+		<div className="grid grid-cols-2 gap-x-4 gap-y-1.5 py-3 sm:grid-cols-[minmax(0,11rem)_minmax(0,1fr)_minmax(0,1fr)] sm:items-baseline sm:gap-x-5">
 			{label == null ? (
 				<div className="hidden sm:block" aria-hidden />
 			) : (
-				<div className="col-span-2 text-[13px] text-gray-500 sm:col-span-1 sm:text-sm dark:text-gray-400">{label}</div>
+				<div className="col-span-2 text-[13px] text-gray-500 sm:col-span-1 sm:text-sm lg:text-[15px] dark:text-gray-400">{label}</div>
 			)}
 			<div className="min-w-0">{business}</div>
 			<div className="min-w-0">{competitor}</div>
@@ -110,10 +110,10 @@ function Platform({
 		s.url ? <SourceLink url={s.url} label="View listing" className="max-sm:min-h-9" /> : <Muted>No link</Muted>;
 
 	return (
-		<div className="py-7 first:pt-0 last:pb-0">
+		<div className="flex flex-col rounded-xl border border-gray-200/70 bg-stone-50/40 p-5 sm:p-6 dark:border-white/10 dark:bg-white/[0.02]">
 			<div className="flex flex-wrap items-start justify-between gap-3">
 				<div className="min-w-0 space-y-0.5">
-					<h3 className="text-[15px] font-semibold text-gray-950 dark:text-gray-50">{c.domain}</h3>
+					<h3 className="text-base font-semibold text-gray-950 lg:text-[17px] dark:text-gray-50">{c.domain}</h3>
 					<p className="text-sm text-gray-500 dark:text-gray-400">{reach.text}</p>
 				</div>
 				<Verdict tone={verdict.tone}>{verdict.label}</Verdict>
@@ -164,7 +164,7 @@ function Platform({
 					{errors.map((s) => `${s.name || "A listing"}: ${s.error}`).join("; ")}
 				</p>
 			) : null}
-			<div className="mt-2">
+			<div className="mt-auto pt-4">
 				<Provenance>
 					{bothPages ? "Both pages" : "Pages"} read by Olostep{day ? ` on ${day}` : ""}.
 				</Provenance>
@@ -195,7 +195,7 @@ export function VsRivalSection({
 				title={`You vs ${rival ?? "your top rival"} on the sites AI reads`}
 				description={`AI leans on these listings when it answers. Olostep opened ${businessName}'s page and ${rival ?? "the rival"}'s page on each site and read them side by side.`}
 			>
-				<div className="divide-y divide-gray-200/70 dark:divide-white/10">
+				<div className={cn("grid grid-cols-1 gap-6", sorted.length >= 2 && "xl:grid-cols-2")}>
 					{sorted.map((c) => (
 						<Platform key={c.domain} c={c} businessName={businessName} totalAnswers={totalAnswers} />
 					))}

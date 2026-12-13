@@ -42,16 +42,19 @@ export function CitationMapSection({
 					: `${businessName} appears on all ${cited.length}, so AI knows it exists. What matters now is how high these pages rank it.`
 			}`}
 		>
-			<ul className="divide-y divide-gray-100 dark:divide-white/5">
+			<ul className="grid grid-cols-1 gap-4 lg:grid-cols-2">
 				{cited.map((s) => (
-					<li key={s.url} className="flex flex-col gap-3 py-4 first:pt-0 sm:flex-row sm:items-center sm:justify-between sm:gap-6">
+					<li
+						key={s.url}
+						className="flex flex-col justify-between gap-3 rounded-xl border border-gray-100 bg-stone-50/40 p-5 sm:flex-row sm:items-center sm:justify-between sm:gap-6 dark:border-white/10 dark:bg-white/[0.02]"
+					>
 						<div className="min-w-0 space-y-1.5">
 							<SourceLink
 								url={s.url}
 								label={s.domain}
-								className="text-[15px] font-semibold text-gray-900 max-sm:min-h-9"
+								className="text-base font-semibold text-gray-900 max-sm:min-h-9"
 							/>
-							<p className="text-[13px] text-gray-600 dark:text-gray-400">
+							<p className="text-sm text-gray-600 dark:text-gray-400">
 								{sourceReach(s.aiAnswers, s.aiCitations, totalAnswers).text}
 							</p>
 							{s.competitorsMentioned?.length ? (

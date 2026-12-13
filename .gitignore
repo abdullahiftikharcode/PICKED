@@ -22,3 +22,7 @@ stages/06_monitoring-and-alerts/output/alert-payload.json
 
 # TypeScript incremental build state (machine-specific; breaks fresh builds if committed)
 *.tsbuildinfo
+
+# Local demo video and Clueso staging assets
+clueso-assets/
+picked-demo-raw.mp4

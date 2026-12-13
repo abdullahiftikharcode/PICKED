@@ -12,6 +12,9 @@ app/.picked-storage
 **/__pycache__
 *.log
 assets
+clueso-assets
+picked-demo-raw.mp4
+*.mp4
 waha-auth
 stages/06_monitoring-and-alerts/output/config.json
 stages/06_monitoring-and-alerts/output/alert-receipt.json

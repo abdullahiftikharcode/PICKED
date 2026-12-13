@@ -33,7 +33,7 @@ COPY requirements.txt ./
 RUN python3 -m pip install --no-cache-dir --break-system-packages -r requirements.txt \
   && python3 -m camoufox set "${CAMOUFOX_BROWSER_CHANNEL}" \
   && python3 -m camoufox fetch \
-  && python3 -m playwright install chromium
+  && python3 -m playwright install --with-deps chromium
 
 # 3. Install & build the JS/TS workspace (cached separately from Stage data)
 COPY app/package.json app/pnpm-lock.yaml app/pnpm-workspace.yaml app/.npmrc app/turbo.json app/tsconfig.json ./app/

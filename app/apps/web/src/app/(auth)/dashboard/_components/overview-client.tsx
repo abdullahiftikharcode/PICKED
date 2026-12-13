@@ -363,12 +363,12 @@ export function OverviewClient({ bundle }: { bundle: PickedBundle }) {
 
 				<div className="mt-8 border-t border-gray-100 pt-7 dark:border-white/10">
 					<div className="mb-5 space-y-1">
-						<h2 className="text-base font-semibold tracking-tight text-gray-950 dark:text-gray-50">Every answer AI gave</h2>
-						<p className="max-w-[68ch] text-sm leading-relaxed text-gray-500 dark:text-gray-400">
+						<h2 className="text-base font-semibold tracking-tight text-gray-950 lg:text-[1.125rem] dark:text-gray-50">Every answer AI gave</h2>
+						<p className="max-w-[78ch] text-sm leading-relaxed text-gray-500 lg:text-[15px] dark:text-gray-400">
 							Each tile is one answer to one question. Select a tile to read that answer.
 						</p>
 					</div>
-					<div className="grid gap-8 lg:grid-cols-[minmax(0,26rem)_minmax(0,1fr)] lg:gap-12">
+					<div className="grid gap-8 lg:grid-cols-[minmax(0,30rem)_minmax(0,1fr)] lg:gap-12 xl:grid-cols-[minmax(0,33rem)_minmax(0,1fr)]">
 						<div className="min-w-0">
 							<div className="sm:hidden">
 								<AnswerStrip {...stripProps} size="md" />
@@ -377,13 +377,13 @@ export function OverviewClient({ bundle }: { bundle: PickedBundle }) {
 								<AnswerStrip {...stripProps} size="lg" />
 							</div>
 						</div>
-						<ol className="min-w-0 space-y-2.5 text-sm leading-snug text-gray-700 lg:border-l lg:border-gray-100 lg:pl-10 dark:text-gray-300 dark:lg:border-white/10">
+						<ol className="min-w-0 space-y-3 text-sm leading-snug text-gray-700 lg:border-l lg:border-gray-100 lg:pl-10 lg:text-[15px] dark:text-gray-300 dark:lg:border-white/10">
 							{bundle.queries.map((q, i) => (
 								<li key={q.id} className="flex gap-3">
-									<span className="w-4 shrink-0 text-right text-xs leading-5 font-medium text-gray-500 tabular-nums dark:text-gray-400">
+									<span className="w-5 shrink-0 text-right text-xs leading-6 font-medium text-gray-500 tabular-nums lg:text-sm dark:text-gray-400">
 										{i + 1}
 									</span>
-									<span className="max-w-[70ch]">{q.text}</span>
+									<span className="max-w-[78ch]">{q.text}</span>
 								</li>
 							))}
 						</ol>
@@ -394,25 +394,25 @@ export function OverviewClient({ bundle }: { bundle: PickedBundle }) {
 			{/* What's happening and the first fix */}
 			<div className="grid grid-cols-1 gap-6 lg:grid-cols-2 lg:items-stretch">
 				<Section title="What's happening" className="flex flex-col">
-					<p className="max-w-[70ch] text-[15px] leading-relaxed text-gray-700 dark:text-gray-300">
+					<p className="max-w-[78ch] text-[15px] leading-relaxed text-gray-700 lg:text-base dark:text-gray-300">
 						{firstSentences(overview.whatsHappening, 2)}
 					</p>
 					<dl className="mt-6 grid grid-cols-1 gap-4 border-t border-gray-100 pt-5 sm:grid-cols-2 dark:border-white/10">
 						<div className="min-w-0">
-							<dt className="text-xs text-gray-500 dark:text-gray-400">Tested</dt>
-							<dd className="mt-1 text-sm font-medium text-gray-900 tabular-nums dark:text-gray-100">
+							<dt className="text-xs text-gray-500 lg:text-[13px] dark:text-gray-400">Tested</dt>
+							<dd className="mt-1 text-sm font-medium text-gray-900 tabular-nums lg:text-[15px] dark:text-gray-100">
 								{questions} questions × {engines.length} AIs
 							</dd>
 							{engines.length ? (
-								<dd className="text-xs text-gray-500 dark:text-gray-400">{listJoin(engines)}</dd>
+								<dd className="text-xs text-gray-500 lg:text-[13px] dark:text-gray-400">{listJoin(engines)}</dd>
 							) : null}
 						</div>
 						<div className="min-w-0">
-							<dt className="text-xs text-gray-500 dark:text-gray-400">Web evidence</dt>
-							<dd className="mt-1 text-sm font-medium text-gray-900 tabular-nums dark:text-gray-100">
+							<dt className="text-xs text-gray-500 lg:text-[13px] dark:text-gray-400">Web evidence</dt>
+							<dd className="mt-1 text-sm font-medium text-gray-900 tabular-nums lg:text-[15px] dark:text-gray-100">
 								{olostep.evidence.length} verified sources
 							</dd>
-							<dd className="text-xs text-gray-500 dark:text-gray-400">Read by Olostep</dd>
+							<dd className="text-xs text-gray-500 lg:text-[13px] dark:text-gray-400">Read by Olostep</dd>
 						</div>
 					</dl>
 
@@ -623,7 +623,7 @@ function Landscape({ rows, total }: { rows: LandscapeRow[]; total: number }) {
 	};
 
 	return (
-		<table className="w-full text-sm">
+		<table className="w-full text-sm lg:text-[15px]">
 			<thead className="border-y border-gray-100 text-xs text-gray-500 dark:border-white/10 dark:text-gray-400">
 				<tr>
 					<th scope="col" className="py-2.5 pr-2 pl-5 text-left font-normal sm:pr-3 sm:pl-7">

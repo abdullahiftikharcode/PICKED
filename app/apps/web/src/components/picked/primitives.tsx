@@ -36,7 +36,7 @@ const TONE_DOT: Record<Tone, string> = {
 export function Page({ children }: { children: ReactNode }) {
 	return (
 		<div className="min-h-full bg-stone-50/60 dark:bg-neutral-950">
-			<div className="mx-auto w-full max-w-[1120px] space-y-8 px-5 pt-8 pb-16 sm:px-8 lg:px-10">
+			<div className="mx-auto w-full max-w-[1480px] space-y-8 px-5 pt-7 pb-14 sm:px-8 lg:px-10 xl:px-12">
 				{children}
 			</div>
 		</div>
@@ -59,13 +59,13 @@ export function PageIntro({
 		<header className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
 			<div className="min-w-0 space-y-2">
 				{eyebrow ? (
-					<p className="text-sm font-medium text-gray-500 dark:text-gray-400">{eyebrow}</p>
+					<p className="text-sm font-medium text-gray-500 lg:text-[15px] dark:text-gray-400">{eyebrow}</p>
 				) : null}
-				<h1 className="font-display text-[1.75rem] leading-tight font-semibold tracking-[-0.02em] text-balance text-gray-950 sm:text-[2rem] dark:text-gray-50">
+				<h1 className="font-display text-[1.75rem] leading-tight font-semibold tracking-[-0.025em] text-balance text-gray-950 sm:text-[2.125rem] xl:text-[2.375rem] dark:text-gray-50">
 					{title}
 				</h1>
 				{summary ? (
-					<p className="max-w-[68ch] text-[15px] leading-relaxed text-pretty text-gray-600 dark:text-gray-400">
+					<p className="max-w-[78ch] text-[15px] leading-relaxed text-pretty text-gray-600 lg:text-base dark:text-gray-400">
 						{summary}
 					</p>
 				) : null}
@@ -95,20 +95,20 @@ export function Section({
 		<section
 			className={cn(
 				"rounded-2xl border border-gray-200/70 bg-white dark:border-white/10 dark:bg-neutral-900",
-				padded && "p-6 sm:p-7",
+				padded && "p-6 sm:p-7 xl:p-8",
 				className,
 			)}
 		>
 			{title || action ? (
-				<div className={cn("flex items-start justify-between gap-4", padded ? "mb-5" : "px-6 pt-6 pb-4 sm:px-7")}>
+				<div className={cn("flex items-start justify-between gap-4", padded ? "mb-5" : "px-6 pt-6 pb-4 sm:px-7 xl:px-8")}>
 					<div className="min-w-0 space-y-1">
 						{title ? (
-							<h2 className="text-base font-semibold tracking-tight text-gray-950 dark:text-gray-50">
+							<h2 className="text-base font-semibold tracking-tight text-gray-950 lg:text-[1.125rem] dark:text-gray-50">
 								{title}
 							</h2>
 						) : null}
 						{description ? (
-							<p className="max-w-[68ch] text-sm leading-relaxed text-gray-500 dark:text-gray-400">
+							<p className="max-w-[78ch] text-sm leading-relaxed text-gray-500 lg:text-[15px] dark:text-gray-400">
 								{description}
 							</p>
 						) : null}
@@ -135,11 +135,11 @@ export function Stat({
 }) {
 	return (
 		<div className="min-w-0 space-y-1.5">
-			<p className="text-sm text-gray-500 dark:text-gray-400">{label}</p>
-			<p className={cn("font-display text-[2rem] leading-none font-semibold tracking-[-0.02em] tabular-nums", TONE_TEXT[tone])}>
+			<p className="text-sm text-gray-500 lg:text-[15px] dark:text-gray-400">{label}</p>
+			<p className={cn("font-display text-[2rem] leading-none font-semibold tracking-[-0.02em] tabular-nums lg:text-[2.5rem]", TONE_TEXT[tone])}>
 				{value}
 			</p>
-			{hint ? <p className="text-xs leading-relaxed text-gray-500 dark:text-gray-400">{hint}</p> : null}
+			{hint ? <p className="text-xs leading-relaxed text-gray-500 lg:text-sm dark:text-gray-400">{hint}</p> : null}
 		</div>
 	);
 }
@@ -149,7 +149,7 @@ export function Verdict({ tone, children, className }: { tone: Tone; children: R
 	return (
 		<span
 			className={cn(
-				"inline-flex items-center gap-1.5 whitespace-nowrap rounded-full px-2.5 py-1 text-xs font-medium ring-1 ring-inset",
+				"inline-flex items-center gap-1.5 whitespace-nowrap rounded-full px-2.5 py-1 text-xs font-medium ring-1 ring-inset lg:px-3 lg:text-[13px]",
 				TONE_PILL[tone],
 				className,
 			)}
@@ -165,7 +165,7 @@ export function Chip({ children, className }: { children: ReactNode; className?:
 	return (
 		<span
 			className={cn(
-				"inline-flex items-center rounded-md bg-gray-100 px-2 py-0.5 text-xs font-medium text-gray-700 dark:bg-white/10 dark:text-gray-300",
+				"inline-flex items-center rounded-md bg-gray-100 px-2.5 py-0.5 text-xs font-medium text-gray-700 lg:text-[13px] dark:bg-white/10 dark:text-gray-300",
 				className,
 			)}
 		>
@@ -299,7 +299,7 @@ export function AnswerStrip({
 	const ids = questionIds?.length ? questionIds : [...new Set(results.map((r) => r.queryId))];
 	const engines = ENGINE_ORDER.filter((e) => results.some((r) => r.engine === e));
 	const byKey = new Map(results.map((r) => [`${r.engine}:${r.queryId}`, r]));
-	const tile = size === "lg" ? "size-10 text-sm rounded-lg" : "size-7 text-xs rounded-md";
+	const tile = size === "lg" ? "size-11 text-base rounded-lg lg:size-12 lg:rounded-xl" : "size-8 text-xs rounded-md lg:size-9 lg:text-sm";
 	let n = 0;
 
 	return (
@@ -327,7 +327,7 @@ export function AnswerStrip({
 							<tr key={engine}>
 								<th
 									scope="row"
-									className="pr-3 text-left text-sm font-medium whitespace-nowrap text-gray-600 dark:text-gray-300"
+									className="pr-4 text-left text-sm font-medium whitespace-nowrap text-gray-600 lg:text-[15px] dark:text-gray-300"
 								>
 									{ENGINE_LABEL[engine]}
 								</th>

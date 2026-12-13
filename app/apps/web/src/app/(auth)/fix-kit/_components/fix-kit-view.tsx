@@ -241,8 +241,8 @@ function FileRow({ file }: { file: PickedFixKitFile }) {
 	return (
 		<li className="py-6 first:pt-1 last:pb-1">
 			<div className="min-w-0 space-y-1">
-				<h3 className="text-[15px] font-semibold tracking-tight text-gray-950 dark:text-gray-50">{file.title}</h3>
-				<p className="max-w-[68ch] text-sm leading-relaxed text-gray-600 dark:text-gray-400">{file.description}</p>
+				<h3 className="text-[15px] font-semibold tracking-tight text-gray-950 lg:text-base dark:text-gray-50">{file.title}</h3>
+				<p className="max-w-[78ch] text-sm leading-relaxed text-gray-600 lg:text-[15px] dark:text-gray-400">{file.description}</p>
 				<p className="flex flex-wrap gap-x-3 pt-0.5 text-[13px] text-gray-500 dark:text-gray-400">
 					<span>{file.filename}</span>
 					<span>{formatBytes(bytes)}</span>
@@ -300,14 +300,14 @@ function FixList({ actions, fileCount }: { actions: PickedActionItem[]; fileCoun
 								<div className="min-w-0 space-y-2">
 									<div className="flex flex-wrap items-center gap-x-3 gap-y-2">
 										<Verdict tone={priority.tone}>{priority.label}</Verdict>
-										<h3 className="text-[17px] leading-snug font-semibold tracking-tight text-gray-950 dark:text-gray-50">
+										<h3 className="text-[17px] leading-snug font-semibold tracking-tight text-gray-950 lg:text-lg dark:text-gray-50">
 											{action.title}
 										</h3>
 										<Chip>{action.noDeveloper ? "No developer needed" : "Needs your developer"}</Chip>
 									</div>
-									<p className="max-w-[68ch] text-sm leading-relaxed text-gray-600 dark:text-gray-400">{action.reason}</p>
+									<p className="max-w-[78ch] text-sm leading-relaxed text-gray-600 lg:text-[15px] dark:text-gray-400">{action.reason}</p>
 									{action.expectedImpact ? (
-										<p className="max-w-[68ch] text-sm leading-relaxed text-gray-800 dark:text-gray-200">
+										<p className="max-w-[78ch] text-sm leading-relaxed text-gray-800 lg:text-[15px] dark:text-gray-200">
 											<span className="text-gray-500 dark:text-gray-400">What it changes: </span>
 											{action.expectedImpact}
 										</p>
@@ -481,7 +481,7 @@ export function FixKitView({ bundle }: { bundle: PickedBundle }) {
 				description={`Olostep mapped ${plural(ownSite.pagesMapped, "page")} on ${ownDomain} and read your ${source.domain} listing the way an AI assistant does.`}
 			>
 				<div className="grid grid-cols-1 divide-y divide-gray-200/70 lg:grid-cols-2 lg:divide-x lg:divide-y-0 dark:divide-white/10">
-					<div className="min-w-0 pb-8 lg:pr-8 lg:pb-0">
+					<div className="min-w-0 pb-8 lg:pr-10 lg:pb-0">
 						<div className="flex items-baseline justify-between gap-4">
 							<h3 className="text-[15px] font-semibold text-gray-950 dark:text-gray-50">Your website</h3>
 							<SourceLink url={ownUrl} label={ownDomain} className="min-w-0 text-[13px]" />
@@ -508,7 +508,7 @@ export function FixKitView({ bundle }: { bundle: PickedBundle }) {
 						{ownSite.crawl ? <CrawlEvidence crawl={ownSite.crawl} productPages={ownSite.productPages} /> : null}
 					</div>
 
-					<div className="min-w-0 pt-8 lg:pt-0 lg:pl-8">
+					<div className="min-w-0 pt-8 lg:pt-0 lg:pl-10">
 						<div className="flex items-baseline justify-between gap-4">
 							<h3 className="text-[15px] font-semibold text-gray-950 dark:text-gray-50">
 								Your {source.domain} listing

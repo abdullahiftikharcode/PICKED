@@ -163,9 +163,9 @@ export function ResultsMatrix({
 					GRID,
 				)}
 			>
-				<p className="text-xs font-medium text-gray-500 dark:text-gray-400">Question</p>
+				<p className="text-xs font-medium text-gray-500 lg:text-[13px] dark:text-gray-400">Question</p>
 				{ENGINES.map((e) => (
-					<p key={e.id} className="px-2 text-xs font-medium text-gray-500 dark:text-gray-400">
+					<p key={e.id} className="px-2 text-xs font-medium text-gray-500 lg:text-[13px] dark:text-gray-400">
 						{e.label}
 					</p>
 				))}
@@ -210,7 +210,7 @@ export function ResultsMatrix({
 											</span>
 											<span>{questionLabel(row.queryCategory, row.queryText, businessName)}</span>
 										</span>
-										<span className="mt-1 block text-[15px] leading-snug font-medium text-pretty text-gray-900 decoration-gray-300 underline-offset-4 group-hover:underline dark:text-gray-100">
+										<span className="mt-1 block text-[15px] leading-snug font-medium text-pretty text-gray-900 decoration-gray-300 underline-offset-4 group-hover:underline lg:text-base dark:text-gray-100">
 											{row.queryText}
 										</span>
 									</span>
