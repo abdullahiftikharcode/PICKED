@@ -1,5 +1,6 @@
 "use client";
 
+import { withWorkspaceBase, useWorkspaceMode } from "@/components/picked/workspace-mode";
 import type { PickedSessionUser } from "@/lib/picked/local-auth";
 import type { PickedBusiness } from "@/lib/picked/types";
 import {
@@ -19,6 +20,7 @@ import {
 	ArrowUpRight,
 	Compass,
 	LayoutGrid,
+	PlusCircle,
 	Route,
 	SearchCheck,
 	SlidersHorizontal,
@@ -28,8 +30,8 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useMemo, useState } from "react";
 
-const NAV_ITEMS = [
-	{ title: "Overview", url: "/dashboard", icon: LayoutGrid },
+const BASE_NAV_ITEMS = [
+	{ title: "Overview", url: "/overview", icon: LayoutGrid },
 	{ title: "AI discovery", url: "/ai-discovery", icon: Compass },
 	{ title: "Why you lost", url: "/why-you-lost", icon: SearchCheck },
 	{ title: "What to fix", url: "/fix-kit", icon: Wrench },
@@ -37,8 +39,10 @@ const NAV_ITEMS = [
 	{ title: "Setup & monitoring", url: "/monitoring", icon: SlidersHorizontal },
 ];
 
+const USER_ONLY_ITEM = { title: "New business audit", url: "/onboarding", icon: PlusCircle };
+
 const FOCUS =
-	"focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-solid focus-visible:outline-gray-900 dark:focus-visible:outline-gray-100";
+	"focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-solid focus-visible:outline-emerald-600 dark:focus-visible:outline-emerald-400";
 
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 
@@ -80,54 +84,74 @@ export function AppSidebar({
 }) {
 	const pathname = usePathname();
 	const { isMobile, setOpenMobile } = useSidebar();
+	const { isDemo, basePath } = useWorkspaceMode();
 	const [faviconFailed, setFaviconFailed] = useState(false);
+
+	const navItems = useMemo(() => {
+		const items = BASE_NAV_ITEMS.map((item) => ({
+			...item,
+			url: withWorkspaceBase(basePath, item.url),
+		}));
+		if (!isDemo && sessionUser) {
+			items.splice(items.length - 1, 0, USER_ONLY_ITEM);
+		}
+		return items;
+	}, [basePath, isDemo, sessionUser]);
 
 	const domain = useMemo(() => domainFromUrl(business.websiteUrl), [business.websiteUrl]);
 	const favicon = getFaviconUrls(domain, business.name)[0] ?? "";
 	const place = [business.neighborhood, business.city].filter(Boolean).join(", ");
 
 	return (
-		<Sidebar className="flex h-full min-h-full flex-col self-stretch bg-white dark:bg-neutral-950">
+		<Sidebar className="flex h-full min-h-full flex-col self-stretch border-r border-gray-200/75 bg-white dark:border-white/10 dark:bg-neutral-950">
 			<SidebarHeader className="gap-0 px-3 pt-4 pb-2">
-				<Link href="/" className="flex items-center gap-2.5 rounded-md px-2 py-0.5 hover:bg-stone-100/70 dark:hover:bg-white/5">
+				<Link href="/" className="flex items-center gap-2.5 rounded-lg px-2 py-1 hover:bg-stone-100/70 dark:hover:bg-white/5">
 					<img src="/logo.png" alt="" className="size-6 shrink-0 rounded-md object-cover" />
 					<div className="min-w-0 leading-tight">
-						<p className="text-sm font-semibold tracking-tight text-gray-950 dark:text-gray-50">PICKED</p>
+						<p className="font-display text-sm font-semibold tracking-tight text-gray-950 dark:text-gray-50">PICKED</p>
 						<p className="truncate text-xs text-gray-500 dark:text-gray-400">Does AI pick your business?</p>
 					</div>
 				</Link>
 
-				<div className="mt-5 flex min-w-0 items-center gap-2.5 border-y border-gray-100 px-2 py-3 dark:border-white/10">
-					{favicon && !faviconFailed ? (
-						<img
-							src={favicon}
-							alt=""
-							className="size-5 shrink-0 rounded-md"
-							onError={() => setFaviconFailed(true)}
-						/>
-					) : (
-						<span
-							aria-hidden
-							className="flex size-5 shrink-0 items-center justify-center rounded-md bg-gray-100 text-[10px] font-semibold text-gray-600 dark:bg-white/10 dark:text-gray-300"
-						>
-							{business.name.charAt(0)}
+				<div className="mt-4 space-y-2 rounded-xl border border-gray-200/70 bg-stone-50/70 px-3 py-2.5 dark:border-white/10 dark:bg-neutral-900">
+					<div className="flex items-center justify-between gap-2">
+						<span className="inline-flex items-center gap-1.5 text-[11px] font-medium text-emerald-700 dark:text-emerald-400">
+							<span className="size-1.5 rounded-full bg-emerald-500" aria-hidden />
+							{isDemo ? "Public SMASH demo" : "Your workspace"}
 						</span>
-					)}
-					<div className="min-w-0 flex-1 leading-tight">
-						<p className="truncate text-sm font-medium text-gray-900 dark:text-gray-100">{business.name}</p>
-						{place ? <p className="truncate text-xs text-gray-500 dark:text-gray-400">{place}</p> : null}
-						{business.websiteUrl ? (
-							<a
-								href={business.websiteUrl}
-								target="_blank"
-								rel="noreferrer"
-								title={business.websiteUrl}
-								className={`group inline-flex min-h-9 max-w-full items-center gap-0.5 rounded-sm text-xs text-gray-500 hover:text-gray-900 md:min-h-0 dark:text-gray-400 dark:hover:text-gray-100 ${FOCUS}`}
+					</div>
+					<div className="flex min-w-0 items-center gap-2.5">
+						{favicon && !faviconFailed ? (
+							<img
+								src={favicon}
+								alt=""
+								className="size-5 shrink-0 rounded-md"
+								onError={() => setFaviconFailed(true)}
+							/>
+						) : (
+							<span
+								aria-hidden
+								className="flex size-5 shrink-0 items-center justify-center rounded-md bg-gray-100 text-[10px] font-semibold text-gray-600 dark:bg-white/10 dark:text-gray-300"
 							>
-								<span className="truncate">{domain}</span>
-								<ArrowUpRight className="size-3 shrink-0 text-gray-400 group-hover:text-gray-700" aria-hidden />
-							</a>
-						) : null}
+								{business.name.charAt(0)}
+							</span>
+						)}
+						<div className="min-w-0 flex-1 leading-tight">
+							<p className="truncate text-sm font-medium text-gray-900 dark:text-gray-100">{business.name}</p>
+							{place ? <p className="truncate text-xs text-gray-500 dark:text-gray-400">{place}</p> : null}
+							{business.websiteUrl ? (
+								<a
+									href={business.websiteUrl}
+									target="_blank"
+									rel="noreferrer"
+									title={business.websiteUrl}
+									className={`group inline-flex min-h-9 max-w-full items-center gap-0.5 rounded-sm text-xs text-gray-500 hover:text-gray-900 md:min-h-0 dark:text-gray-400 dark:hover:text-gray-100 ${FOCUS}`}
+								>
+									<span className="truncate">{domain}</span>
+									<ArrowUpRight className="size-3 shrink-0 text-gray-400 group-hover:text-gray-700" aria-hidden />
+								</a>
+							) : null}
+						</div>
 					</div>
 				</div>
 			</SidebarHeader>
@@ -137,14 +161,14 @@ export function AppSidebar({
 					<SidebarGroupContent>
 						<nav aria-label="Main">
 							<SidebarMenu className="gap-0.5">
-								{NAV_ITEMS.map((item) => {
+								{navItems.map((item) => {
 									const active = isActive(pathname, item.url);
 									return (
 										<SidebarMenuItem key={item.url}>
 											<SidebarMenuButton
 												asChild
 												isActive={active}
-												className={`h-9 gap-2.5 rounded-lg px-2.5 text-sm text-gray-600 ${FOCUS} hover:bg-stone-100/80 hover:text-gray-950 data-[active=true]:bg-stone-100 data-[active=true]:text-gray-950 dark:text-gray-400 dark:hover:bg-white/5 dark:hover:text-gray-100 dark:data-[active=true]:bg-white/10 dark:data-[active=true]:text-gray-50 [&>svg]:text-gray-400 data-[active=true]:[&>svg]:text-gray-900 dark:data-[active=true]:[&>svg]:text-gray-100`}
+												className={`h-9 gap-2.5 rounded-lg px-2.5 text-sm text-gray-600 ${FOCUS} hover:bg-stone-100/80 hover:text-gray-950 data-[active=true]:bg-emerald-50 data-[active=true]:font-medium data-[active=true]:text-emerald-950 dark:text-gray-400 dark:hover:bg-white/5 dark:hover:text-gray-100 dark:data-[active=true]:bg-emerald-500/15 dark:data-[active=true]:text-emerald-300 [&>svg]:text-gray-400 data-[active=true]:[&>svg]:text-emerald-700 dark:data-[active=true]:[&>svg]:text-emerald-300`}
 											>
 												<Link
 													href={item.url}
@@ -173,31 +197,48 @@ export function AppSidebar({
 					</p>
 				</div>
 				{sessionUser ? (
-					<div className="flex items-center justify-between gap-2 text-xs">
-						<div className="min-w-0">
-							<p className="truncate font-medium text-gray-900 dark:text-gray-100">{sessionUser.name}</p>
-							<p className="truncate text-gray-500 dark:text-gray-400">{sessionUser.email}</p>
+					<div className="space-y-2.5">
+						{!isDemo ? (
+							<Link
+								href="/demo/overview"
+								className="inline-flex items-center gap-1 text-xs font-medium text-emerald-700 hover:underline dark:text-emerald-400"
+							>
+								View SMASH demo <ArrowUpRight className="size-3" aria-hidden />
+							</Link>
+						) : (
+							<Link
+								href="/overview"
+								className="inline-flex items-center gap-1 text-xs font-medium text-emerald-700 hover:underline dark:text-emerald-400"
+							>
+								Open your workspace <ArrowUpRight className="size-3" aria-hidden />
+							</Link>
+						)}
+						<div className="flex items-center justify-between gap-2 text-xs">
+							<div className="min-w-0">
+								<p className="truncate font-medium text-gray-900 dark:text-gray-100">{sessionUser.name}</p>
+								<p className="truncate text-gray-500 dark:text-gray-400">{sessionUser.email}</p>
+							</div>
+							<button
+								type="button"
+								onClick={async () => {
+									await fetch("/api/picked/auth", {
+										method: "POST",
+										headers: { "Content-Type": "application/json" },
+										body: JSON.stringify({ action: "signout" }),
+									});
+									window.location.href = "/";
+								}}
+								className="shrink-0 rounded-md px-2 py-1 font-medium text-gray-600 hover:bg-stone-100 hover:text-gray-950 dark:text-gray-400 dark:hover:bg-white/10 dark:hover:text-white"
+							>
+								Sign out
+							</button>
 						</div>
-						<button
-							type="button"
-							onClick={async () => {
-								await fetch("/api/picked/auth", {
-									method: "POST",
-									headers: { "Content-Type": "application/json" },
-									body: JSON.stringify({ action: "signout" }),
-								});
-								window.location.href = "/";
-							}}
-							className="shrink-0 rounded-md px-2 py-1 font-medium text-gray-600 hover:bg-stone-100 hover:text-gray-950 dark:text-gray-400 dark:hover:bg-white/10 dark:hover:text-white"
-						>
-							Sign out
-						</button>
 					</div>
 				) : (
 					<div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs">
 						<Link
 							href="/signup"
-							className="font-medium text-gray-900 underline decoration-gray-300 underline-offset-4 hover:decoration-gray-900 dark:text-gray-100"
+							className="font-medium text-emerald-700 underline decoration-emerald-300 underline-offset-4 hover:decoration-emerald-700 dark:text-emerald-400"
 						>
 							Audit your business
 						</Link>

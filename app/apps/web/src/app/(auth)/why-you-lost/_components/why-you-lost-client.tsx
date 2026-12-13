@@ -4,12 +4,14 @@ import { EmptyResearchState } from "@/components/empty-research-state";
 import {
 	Chip,
 	ChipList,
+	EnginePanel,
 	Page,
 	PageIntro,
 	Section,
 	SourceLink,
 	domainOf,
 } from "@/components/picked/primitives";
+import { useWorkspaceMode, withWorkspaceBase } from "@/components/picked/workspace-mode";
 import type { PickedBundle, PickedGapExplanation, PickedOlostepRequest } from "@/lib/picked/types";
 import { Button } from "@picked/ui";
 import { ChevronDown } from "lucide-react";
@@ -277,6 +279,8 @@ export function WhyYouLostClient({ bundle }: { bundle: PickedBundle }) {
 	].filter((x): x is string => Boolean(x));
 	const howWeKnow = `${did.length > 0 ? `Olostep ${did.length > 1 ? `${did.slice(0, -1).join(", ")} and ${did[did.length - 1]}` : did[0]}. ` : ""}Each claim on this page keeps its link and the date it was read.`;
 
+	const { isDemo, basePath } = useWorkspaceMode();
+	const linkTo = (href: string) => withWorkspaceBase(basePath, href);
 	const finding =
 		headlineFinding(comparisons, business.name, totalAnswers) ??
 		(topLostTo
@@ -286,6 +290,7 @@ export function WhyYouLostClient({ bundle }: { bundle: PickedBundle }) {
 	return (
 		<Page>
 			<PageIntro
+				eyebrow={isDemo ? "SMASH demo · Olostep investigation" : "Olostep evidence & competitor gap"}
 				title="Why you lost"
 				summary={finding}
 				actions={
@@ -295,16 +300,22 @@ export function WhyYouLostClient({ bundle }: { bundle: PickedBundle }) {
 							variant="outline"
 							className={`h-9 rounded-md border border-gray-200 px-3.5 text-sm shadow-none hover:shadow-none sm:h-9 dark:border-white/15 dark:shadow-none ${FOCUS}`}
 						>
-							<Link href="/customer-journey">See the customer journey</Link>
+							<Link href={linkTo("/customer-journey")}>See the customer journey</Link>
 						</Button>
 						<Button
 							asChild
 							className={`h-9 rounded-md px-3.5 text-sm shadow-none hover:shadow-none sm:h-9 dark:shadow-none ${FOCUS}`}
 						>
-							<Link href="/fix-kit">See what to fix</Link>
+							<Link href={linkTo("/fix-kit")}>See what to fix</Link>
 						</Button>
 					</>
 				}
+			/>
+
+			<EnginePanel
+				eyebrow="Olostep evidence ledger"
+				title={`${fmtInt(olostep.scrapesCount)} cited sources investigated`}
+				description={howWeKnow}
 			/>
 
 			<VsRivalSection

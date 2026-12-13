@@ -38,7 +38,7 @@ export function LoginForm({
 	const searchParams = useSafeSearchParams();
 	const [isLoading, setIsLoading] = useState(false);
 	const rawNext = searchParams.get("next");
-	const nextUrl = rawNext && rawNext.startsWith("/") && !rawNext.startsWith("//") ? rawNext : "/dashboard";
+	const nextUrl = rawNext && rawNext.startsWith("/") && !rawNext.startsWith("//") ? rawNext : "/overview";
 
 	const form = useForm<z.infer<typeof formSchema>>({
 		resolver: zodResolver(formSchema),
@@ -59,7 +59,7 @@ export function LoginForm({
 				setIsLoading(false);
 				return;
 			}
-			window.location.href = nextUrl || data.redirectTo || "/dashboard";
+			window.location.href = nextUrl || data.redirectTo || "/overview";
 		} catch {
 			toast.error("Could not sign in right now. Please try again.");
 			setIsLoading(false);
@@ -103,10 +103,10 @@ export function LoginForm({
 						<p className="text-center text-xs text-gray-500 dark:text-gray-400">
 							Just judging the demo?{" "}
 							<Link
-								href="/dashboard"
+								href="/demo/overview"
 								className="font-medium text-gray-800 underline decoration-gray-300 underline-offset-4 hover:text-gray-950 dark:text-gray-200"
 							>
-								Open live SMASH workspace
+								Open live SMASH demo
 							</Link>
 						</p>
 					</div>

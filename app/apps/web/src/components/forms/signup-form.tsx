@@ -187,7 +187,7 @@ export function SignupForm({
 						<p className="text-center text-xs text-gray-500 dark:text-gray-400">
 							Want to see an existing run first?{" "}
 							<Link
-								href="/dashboard"
+								href="/demo/overview"
 								className="font-medium text-gray-800 underline decoration-gray-300 underline-offset-4 hover:text-gray-950 dark:text-gray-200"
 							>
 								Explore SMASH demo

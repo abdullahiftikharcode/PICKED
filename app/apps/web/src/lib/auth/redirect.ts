@@ -39,7 +39,7 @@ export function getPostProvidersContinuePath(args: {
 	}
 
 	if (args.workspaceId) {
-		return `/dashboard?workspace=${encodeURIComponent(args.workspaceId)}`;
+		return `/overview?workspace=${encodeURIComponent(args.workspaceId)}`;
 	}
 
 	return "/workspace";

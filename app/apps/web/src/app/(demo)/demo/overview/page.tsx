@@ -1,9 +1,9 @@
+import { OverviewClient } from "@/app/(auth)/overview/_components/overview-client";
 import { loadPickedBundle } from "@/lib/picked/load-bundle";
-import { OverviewClient } from "./_components/overview-client";
 
 export const dynamic = "force-dynamic";
 
-export default function DashboardPage() {
+export default function DemoOverviewPage() {
 	const bundle = loadPickedBundle();
 	return <OverviewClient bundle={bundle} />;
 }

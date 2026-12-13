@@ -1,5 +1,6 @@
 "use client";
 
+import { useWorkspaceMode, withWorkspaceBase } from "@/components/picked/workspace-mode";
 import { Button, Card } from "@picked/ui";
 import { Compass, Globe2, Route, SearchCheck, Sparkles } from "lucide-react";
 import Link from "next/link";
@@ -54,7 +55,7 @@ export function EmptyResearchState({
 	businessName,
 	title,
 	description,
-	ctaHref = "/monitoring",
+	ctaHref = "/onboarding",
 	ctaLabel = "Set up and run an audit",
 }: {
 	kind: EmptyResearchKind;
@@ -64,8 +65,11 @@ export function EmptyResearchState({
 	ctaHref?: string;
 	ctaLabel?: string;
 }) {
+	const { isDemo, basePath } = useWorkspaceMode();
 	const meta = KIND_META[kind];
 	const Icon = meta.icon;
+	const targetHref = isDemo ? "/signup" : withWorkspaceBase(basePath, ctaHref);
+	const targetLabel = isDemo ? "Audit your own business" : ctaLabel;
 
 	return (
 		<Card className="relative overflow-hidden p-8 sm:p-10">
@@ -108,8 +112,8 @@ export function EmptyResearchState({
 
 				<div className="mt-6">
 					<Button asChild size="sm">
-						<Link href={ctaHref}>
-							{ctaLabel}
+						<Link href={targetHref}>
+							{targetLabel}
 						</Link>
 					</Button>
 				</div>

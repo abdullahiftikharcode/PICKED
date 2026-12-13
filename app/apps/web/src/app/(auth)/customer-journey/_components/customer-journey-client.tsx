@@ -9,6 +9,7 @@ import {
 	Verdict,
 	domainOf,
 } from "@/components/picked/primitives";
+import { useWorkspaceMode, withWorkspaceBase } from "@/components/picked/workspace-mode";
 import type { PickedBundle, PickedJourneyResult } from "@/lib/picked/types";
 import { cn } from "@picked/utils";
 import Link from "next/link";
@@ -142,6 +143,7 @@ function MarkedRow({ tone, children }: { tone: "bad" | "warn"; children: ReactNo
 }
 
 export function CustomerJourneyClient({ bundle }: { bundle: PickedBundle }) {
+	const { isDemo, basePath } = useWorkspaceMode();
 	const { business, customerJourneys, actions } = bundle;
 	const journey = customerJourneys[0];
 
@@ -149,6 +151,7 @@ export function CustomerJourneyClient({ bundle }: { bundle: PickedBundle }) {
 		return (
 			<Page>
 				<PageIntro
+					eyebrow={isDemo ? "SMASH demo · Browser Use persona" : "Browser Use · observer-only persona"}
 					title="Customer journey"
 					summary="What happens when a customer tries to order on your website."
 				/>
@@ -183,7 +186,11 @@ export function CustomerJourneyClient({ bundle }: { bundle: PickedBundle }) {
 
 	return (
 		<Page>
-			<PageIntro title="Customer journey" summary={headline} />
+			<PageIntro
+				eyebrow={isDemo ? "SMASH demo · Browser Use persona" : "Browser Use · observer-only persona"}
+				title="Customer journey"
+				summary={headline}
+			/>
 
 			{/* The test: who, what they wanted, and whether they got it */}
 			<Section>
@@ -368,7 +375,7 @@ export function CustomerJourneyClient({ bundle }: { bundle: PickedBundle }) {
 					? `${actions.length} ${actions.length === 1 ? "fix is" : "fixes are"} ready, most important first.`
 					: "The fixes for this page are on the fix kit page."}
 				<Link
-					href="/fix-kit"
+					href={withWorkspaceBase(basePath, "/fix-kit")}
 					className={cn(
 						LINK,
 						"inline-flex items-center font-medium text-gray-950 underline decoration-gray-300 underline-offset-4 hover:decoration-gray-500 dark:text-gray-50 dark:decoration-gray-600",

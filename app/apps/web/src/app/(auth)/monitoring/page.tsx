@@ -1,14 +1,13 @@
-import {
-	loadPickedBundle,
-	readAllStageChecks,
-} from "@/lib/picked/load-bundle";
+import { loadUserBundle, readUserStageChecks } from "@/lib/picked/load-bundle";
+import { getPickedSession } from "@/lib/picked/local-auth";
 import { MonitoringClient } from "./_components/monitoring-client";
 
 export const dynamic = "force-dynamic";
 
-export default function MonitoringPage() {
-	const bundle = loadPickedBundle();
-	const stageChecks = readAllStageChecks();
+export default async function MonitoringPage() {
+	const sessionUser = await getPickedSession();
+	const bundle = loadUserBundle(sessionUser);
+	const stageChecks = readUserStageChecks(sessionUser);
 	return (
 		<MonitoringClient
 			initialBusiness={bundle.business}

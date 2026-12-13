@@ -1,33 +1,119 @@
-import { AnswerStrip, SourceLink, Verdict } from "@/components/picked/primitives";
+import { DotOrbit } from "@/components/picked/landing/dot-orbit";
+import { EngineGlyph } from "@/components/picked/landing/engine-glyph";
+import {
+	BuyerQuestions,
+	EvidenceCompare,
+	type QueryPlanRow,
+} from "@/components/picked/landing/interactive-widgets";
+import { LandingShowcase } from "@/components/picked/landing/showcase";
+import { SourceLink } from "@/components/picked/primitives";
 import { loadPickedBundle } from "@/lib/picked/load-bundle";
 import { getPickedSession } from "@/lib/picked/local-auth";
-import { ArrowRight, ArrowUpRight } from "lucide-react";
+import {
+	ArrowRight,
+	ArrowUpRight,
+	Bot,
+	Eye,
+	Globe,
+	Search,
+	Wrench,
+} from "lucide-react";
 import Link from "next/link";
 
 export const dynamic = "force-dynamic";
 
-const WORKFLOW_ROWS = [
+const AT_A_GLANCE = [
+	["3 AI assistants", "ChatGPT, Gemini & Perplexity"],
+	["6 Olostep tools", "Map, Search, Scrape, Crawl, Answer, Batch"],
+	["Real shopper persona", "Observer-only Browser Use audit"],
+	["3 ready fix files", "JSON-LD, llms.txt & static menu"],
+	["Weekly WhatsApp", "English & Roman Urdu via WAHA"],
+] as const;
+
+const MARQUEE_SOURCES = [
+	"ChatGPT Search",
+	"Perplexity Citations",
+	"Google Gemini",
+	"Olostep Maps & Crawl",
+	"foodpanda.pk",
+	"mulk.pk",
+	"lahoreeatery.com",
+	"pakscore.pk",
+	"Browser Use Persona",
+	"Google Reviews",
+	"WAHA WhatsApp",
+	"Schema.org JSON-LD",
+] as const;
+
+const ENGINE_STEPS = [
 	{
-		step: "Ask real local buyer questions",
+		icon: Bot,
+		badge: "3 AI assistants",
+		title: "Ask local buyer questions",
 		detail:
-			"Queries ChatGPT, Gemini, and Perplexity with customer questions through Olostep's AI-engine parsers, saving ranks, map cards, and the exact searches each assistant ran.",
+			"Sends real neighborhood prompts to ChatGPT, Gemini, and Perplexity via Olostep, keeping ranks, map cards, and cited URLs.",
 	},
 	{
-		step: "Trace why rivals win on cited sites",
+		icon: Search,
+		badge: "Olostep Map & Scrape",
+		title: "Explain why rivals rank higher",
 		detail:
-			"Uses Olostep Map, Search, Answer, Scrape, and Crawl to inspect the guides AI trusts most and compare your listing against your top rival side by side.",
+			"Crawls cited directories and compares your ratings, review volume, and visible menu prices side by side against your top rival.",
 	},
 	{
-		step: "Walk the website like a hungry buyer",
+		icon: Eye,
+		badge: "Observer-only browser",
+		title: "Walk your site as a buyer",
 		detail:
-			"Drops an observer-only Browser Use shopper persona onto your live website to uncover pop-ups, hidden prices, and dead ends before a real customer leaves.",
+			"Drops a realistic shopper persona onto your live website to uncover pop-ups, hidden prices, and friction without touching checkout.",
 	},
 	{
-		step: "Generate ready fixes and weekly alerts",
+		icon: Wrench,
+		badge: "Fix Kit & WAHA",
+		title: "Ship files & weekly alerts",
 		detail:
-			"Compiles JSON-LD schema, llms.txt, and a JS-free HTML menu from scraped listings, exports a mobile Owner's Report, and sends weekly WhatsApp updates in English or Roman Urdu.",
+			"Generates schema.org JSON-LD, llms.txt, a JS-free menu page, mobile Owner's Report, and English or Roman Urdu WhatsApp alerts.",
 	},
-];
+] as const;
+
+const FAQ_ITEMS = [
+	[
+		"How does PICKED check if AI recommends my business?",
+		"PICKED generates local customer-intent questions—the exact prompts hungry or high-intent buyers type into ChatGPT, Gemini, and Perplexity—collects full answers with citations via Olostep's AI parsers (and a browser fallback when needed), and extracts every rank and competitor mention.",
+	],
+	[
+		"Does the Browser Use shopper ever place fake orders?",
+		"No. The Browser Use persona runs under strict observer-only guardrails. It inspects navigation, menu discovery, location pop-ups, pricing clarity, and ordering calls to action without ever submitting checkouts, forms, or payments.",
+	],
+	[
+		"What makes PICKED different from generic SEO tools?",
+		"Generic SEO tools guess keywords without reading what AI assistants actually cite. PICKED uses Olostep Search, Map, Scrape, Crawl, and Answer to trace the exact third-party directories and missing menu text behind every lost AI recommendation.",
+	],
+	[
+		"Can a business owner use the fixes without hiring a developer?",
+		"Yes. Every action plan separates developer-ready files (JSON-LD, llms.txt, static HTML menu) from 'No developer needed' quick wins—like claiming a directory listing or closing a Google review gap—with direct listing links and a phone-friendly Owner's Report.",
+	],
+	[
+		"Can I onboard my own restaurant, clinic, or local brand?",
+		"Yes. Sign up in seconds, enter your business name, city, competitors, and customer questions in the 2-step onboarding wizard, and trigger a fresh scan directly from your dashboard.",
+	],
+] as const;
+
+function Eyebrow({ children }: { children: React.ReactNode }) {
+	return <p className="text-sm font-semibold tracking-wide text-emerald-700 dark:text-emerald-400">{children}</p>;
+}
+
+function TwoTone({ a, b, className }: { a: string; b: string; className?: string }) {
+	return (
+		<h2
+			className={`font-display text-3xl leading-[1.04] font-semibold tracking-[-0.035em] text-balance text-gray-950 sm:text-5xl dark:text-gray-50 ${className ?? ""}`}
+		>
+			{a}
+			<br />
+			<span className="text-gray-400 dark:text-gray-500">{b}</span>
+		</h2>
+	);
+}
 
 export default async function LandingPage() {
 	const bundle = loadPickedBundle();
@@ -36,233 +122,485 @@ export default async function LandingPage() {
 	const rec = bundle.overview.recommendedCount;
 	const total = bundle.overview.totalQueries || bundle.aiResults.length;
 	const rival = bundle.overview.topCompetitor;
-	const journey = bundle.customerJourneys[0];
-	const mulk = bundle.olostep.platformComparisons?.find((c) => c.domain.includes("mulk"));
-	const foodpanda = bundle.olostep.platformComparisons?.find((c) => c.domain.includes("foodpanda"));
+	const journey = bundle.customerJourneys[0] ?? null;
+	const comparisons = bundle.olostep.platformComparisons ?? [];
+	const foodpanda = comparisons.find((c) => c.domain.includes("foodpanda"));
+	const crawlChars = bundle.fixKit?.ownSite.crawl?.medianChars ?? 212;
+	const scrapedCount = bundle.olostep.scrapes?.length ?? bundle.olostep.scrapesCount;
 	const questionText = Object.fromEntries(bundle.queries.map((q) => [q.id, q.text]));
 	const questionIds = bundle.queries.map((q) => q.id);
 
+	const liveQueryRows: QueryPlanRow[] = bundle.queries.slice(0, 5).map((q) => {
+		const pickedHit = bundle.aiResults.find((r) => r.queryId === q.id && r.recommended);
+		const engineLabel = pickedHit
+			? pickedHit.engine === "chatgpt"
+				? "ChatGPT"
+				: pickedHit.engine === "perplexity"
+					? "Perplexity"
+					: "Gemini"
+			: "3 AIs";
+		return {
+			engineHint: engineLabel,
+			question: q.text,
+			badge: pickedHit
+				? pickedHit.position
+					? `Picked #${pickedHit.position}`
+					: "Recommended"
+				: "Omitted",
+			tone: pickedHit ? "picked" : "missed",
+		};
+	});
+
+	const locationLabel = [bundle.business.neighborhood, bundle.business.city].filter(Boolean).join(", ");
+	const primaryCtaHref = session ? "/onboarding" : "/signup";
+
 	return (
-		<div className="min-h-svh bg-stone-50 text-gray-950 dark:bg-neutral-950 dark:text-gray-50">
-			<header className="sticky top-0 z-20 border-b border-gray-200/70 bg-stone-50/90 backdrop-blur-md dark:border-white/10 dark:bg-neutral-950/90">
-				<div className="mx-auto flex h-16 w-full max-w-[1320px] items-center justify-between gap-4 px-6 sm:px-10">
+		<div className="min-h-dvh overflow-x-clip bg-stone-50 text-gray-950 dark:bg-neutral-950 dark:text-gray-50">
+			{/* Sticky Translucent Header */}
+			<header className="sticky top-0 z-30 border-b border-gray-200/70 bg-stone-50/85 backdrop-blur-md dark:border-white/10 dark:bg-neutral-950/85">
+				<div className="mx-auto flex h-14 w-full max-w-6xl items-center justify-between gap-4 px-5 sm:px-8">
 					<Link
 						href="/"
-						className="flex items-center gap-2.5 rounded-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gray-950 dark:focus-visible:outline-white"
+						className="flex items-center gap-2.5 rounded-md focus-visible:ring-2 focus-visible:ring-emerald-500 focus-visible:outline-none"
 					>
 						<img src="/logo.png" alt="PICKED" className="size-7 rounded-md object-contain" />
-						<span className="font-display text-lg font-semibold tracking-tight">PICKED</span>
+						<span className="font-display text-base font-semibold tracking-tight">PICKED</span>
 					</Link>
 
-					<nav aria-label="Landing navigation" className="flex items-center gap-3 sm:gap-6">
+					<nav aria-label="Landing sections" className="hidden items-center gap-7 text-sm text-gray-600 md:flex dark:text-gray-400">
+						<a href="#engine" className="transition-colors hover:text-gray-950 dark:hover:text-white">
+							Engine
+						</a>
+						<a href="#questions" className="transition-colors hover:text-gray-950 dark:hover:text-white">
+							Questions
+						</a>
+						<a href="#evidence" className="transition-colors hover:text-gray-950 dark:hover:text-white">
+							Olostep proof
+						</a>
+						<a href="#faq" className="transition-colors hover:text-gray-950 dark:hover:text-white">
+							FAQ
+						</a>
+					</nav>
+
+					<div className="flex items-center gap-3 sm:gap-4">
 						<Link
-							href="/dashboard"
-							className="hidden text-sm font-medium text-gray-600 transition-colors hover:text-gray-950 sm:inline-block dark:text-gray-300 dark:hover:text-white"
+							href="/demo/overview"
+							className="hidden text-sm font-medium text-emerald-700 hover:underline sm:inline-block dark:text-emerald-400"
 						>
 							Live SMASH demo
 						</Link>
 						{session ? (
 							<Link
-								href="/dashboard"
-								className="inline-flex h-9 items-center gap-1.5 rounded-lg bg-gray-950 px-4 text-sm font-medium text-white transition-colors hover:bg-gray-800 dark:bg-white dark:text-gray-950 dark:hover:bg-gray-200"
+								href="/overview"
+								className="inline-flex h-9 items-center gap-1.5 rounded-full bg-gray-950 px-4 text-sm font-medium text-white transition-transform hover:bg-gray-800 active:scale-[0.97] dark:bg-white dark:text-gray-950 dark:hover:bg-gray-200"
 							>
-								Open workspace ({session.name.split(" ")[0]})
+								Workspace ({session.name.split(" ")[0]})
 								<ArrowRight className="size-3.5" aria-hidden />
 							</Link>
 						) : (
 							<>
 								<Link
 									href="/login"
-									className="text-sm font-medium text-gray-700 transition-colors hover:text-gray-950 dark:text-gray-300 dark:hover:text-white"
+									className="text-sm font-medium text-gray-700 hover:text-gray-950 dark:text-gray-300 dark:hover:text-white"
 								>
 									Sign in
 								</Link>
 								<Link
 									href="/signup"
-									className="inline-flex h-9 items-center gap-1.5 rounded-lg bg-gray-950 px-4 text-sm font-medium text-white transition-colors hover:bg-gray-800 dark:bg-white dark:text-gray-950 dark:hover:bg-gray-200"
+									className="inline-flex h-9 items-center gap-1.5 rounded-full bg-gray-950 px-4 text-sm font-medium text-white shadow-sm transition-transform hover:bg-gray-800 active:scale-[0.97] dark:bg-white dark:text-gray-950 dark:hover:bg-gray-200"
 								>
 									Audit your business
-									<ArrowRight className="size-3.5" aria-hidden />
 								</Link>
 							</>
 						)}
-					</nav>
+					</div>
 				</div>
 			</header>
 
-			<main className="mx-auto w-full max-w-[1320px] space-y-20 px-6 pt-12 pb-24 sm:px-10 lg:pt-16">
-				{/* Asymmetric Editorial Opening */}
-				<section className="grid grid-cols-1 items-start gap-12 lg:grid-cols-[minmax(0,1.04fr)_minmax(0,0.96fr)] lg:gap-14">
-					<div className="space-y-7 pt-2">
-						<h1 className="font-display text-[2.35rem] leading-[1.06] font-semibold tracking-[-0.035em] text-balance text-gray-950 sm:text-[3.1rem] lg:text-[3.5rem] dark:text-gray-50">
-							Find out whether AI picks your business or sends buyers to rivals.
+			<main>
+				{/* Hero with Concentric Dot Orbit + Kinetic Flip Headline */}
+				<section className="relative">
+					<div
+						aria-hidden
+						className="pointer-events-none absolute inset-x-0 -top-56 flex justify-center opacity-75 [mask-image:radial-gradient(ellipse_52%_48%_at_50%_50%,transparent_36%,black_58%,transparent_84%)]"
+					>
+						<DotOrbit className="w-[900px] max-w-none" />
+					</div>
+
+					<div className="relative mx-auto max-w-4xl px-5 pt-14 pb-12 text-center sm:px-8 sm:pt-20 sm:pb-14">
+						<a
+							href="#engine"
+							className="surface-engine inline-flex max-w-full items-center gap-2 rounded-full border border-emerald-400/20 py-1.5 pr-3 pl-2.5 text-xs font-medium shadow-[0_10px_26px_-10px_rgba(6,78,59,0.7)] transition-transform focus-visible:ring-2 focus-visible:ring-emerald-400 focus-visible:outline-none active:scale-[0.97]"
+						>
+							<EngineGlyph />
+							<span>Powered by Olostep &amp; Browser Use</span>
+							<ArrowRight className="size-3 shrink-0 text-white/60" aria-hidden />
+						</a>
+
+						<h1 className="font-display mx-auto mt-6 w-fit text-[min(10.8vw,80px)] leading-[0.98] font-semibold tracking-[-0.045em] text-gray-950 dark:text-gray-50">
+							Does AI pick
+							<span className="sr-only"> your business, local brand, or storefront</span>
+							<span
+								aria-hidden="true"
+								className="flex justify-center whitespace-nowrap text-gray-400 dark:text-gray-500 [contain:inline-size]"
+							>
+								your&nbsp;
+								<span className="grid shrink-0 justify-items-start text-emerald-700 dark:text-emerald-400">
+									{["Business", "Local Brand", "Storefront"].map((word) => (
+										<span key={word} className="audience-word">
+											{word}?
+										</span>
+									))}
+								</span>
+							</span>
 						</h1>
 
-						<p className="max-w-[60ch] text-base leading-relaxed text-gray-600 sm:text-[1.0625rem] dark:text-gray-400">
-							PICKED asks ChatGPT, Gemini, and Perplexity the questions real local customers ask, uses Olostep to uncover why competitors rank higher, walks your live website as a shopper, and compiles ready-to-publish fixes.
+						<p className="mx-auto mt-6 max-w-2xl text-base leading-relaxed text-pretty text-gray-600 sm:text-lg dark:text-gray-400">
+							<span className="font-medium text-gray-950 sm:block dark:text-gray-100">
+								ChatGPT, Gemini, and Perplexity recommend competitors while your website stays invisible.
+							</span>{" "}
+							PICKED uses Olostep to trace why rivals win, simulates real customer personas in a read-only browser, and builds ready fixes.
 						</p>
 
-						<div className="flex flex-wrap items-center gap-3.5 pt-1">
+						<div className="mt-8 flex flex-wrap items-center justify-center gap-3.5">
 							<Link
-								href={session ? "/monitoring#business-setup" : "/signup"}
-								className="inline-flex h-11 items-center gap-2 rounded-xl bg-gray-950 px-5 text-[15px] font-medium text-white transition-colors hover:bg-gray-800 dark:bg-white dark:text-gray-950 dark:hover:bg-gray-200"
+								href={primaryCtaHref}
+								className="inline-flex h-11 items-center gap-2 rounded-full bg-gray-950 px-6 text-[15px] font-medium text-white shadow-[0_12px_28px_-10px_rgba(16,185,129,0.45)] transition-transform hover:bg-gray-800 focus-visible:ring-2 focus-visible:ring-emerald-500 focus-visible:outline-none active:scale-[0.97] dark:bg-emerald-500 dark:text-emerald-950 dark:hover:bg-emerald-400"
 							>
 								Start your business audit
 								<ArrowRight className="size-4" aria-hidden />
 							</Link>
 							<Link
-								href="/dashboard"
-								className="inline-flex h-11 items-center gap-2 rounded-xl border border-gray-300 bg-white px-5 text-[15px] font-medium text-gray-900 transition-colors hover:bg-stone-100 dark:border-white/15 dark:bg-neutral-900 dark:text-gray-100 dark:hover:bg-neutral-800"
+								href="/demo/overview"
+								className="inline-flex h-11 items-center gap-2 rounded-full border border-gray-300 bg-white px-5 text-[15px] font-medium text-gray-900 transition-colors hover:bg-stone-100 focus-visible:ring-2 focus-visible:ring-emerald-500 focus-visible:outline-none dark:border-white/15 dark:bg-neutral-900 dark:text-gray-100 dark:hover:bg-neutral-800"
 							>
 								Explore live SMASH demo
 							</Link>
 						</div>
-
-						<p className="max-w-[62ch] border-t border-gray-200/80 pt-5 text-sm leading-relaxed text-gray-500 dark:border-white/10 dark:text-gray-400">
-							Field-tested with burger restaurant owners in Gulberg, Lahore including SMASH, Zoro Burger, and MEG. No developer sprint or external database required.
-						</p>
-					</div>
-
-					{/* Live Proof Sheet (actual data from current bundle, never fabricated placeholder metrics) */}
-					<div className="rounded-2xl border border-gray-200/80 bg-white p-6 shadow-[0_24px_60px_-34px_rgba(15,23,42,0.22)] sm:p-7 dark:border-white/10 dark:bg-neutral-900">
-						<div className="flex flex-wrap items-center justify-between gap-3 border-b border-gray-100 pb-4 dark:border-white/10">
-							<div>
-								<p className="text-base font-semibold text-gray-950 dark:text-gray-50">
-									{bundle.business.name} · {[bundle.business.neighborhood, bundle.business.city].filter(Boolean).join(", ")}
-								</p>
-								<p className="text-sm text-gray-500 dark:text-gray-400">
-									Live audit snapshot across {total} AI answers
-								</p>
-							</div>
-							<Verdict tone="warn">
-								Picked {rec} of {total}
-							</Verdict>
-						</div>
-
-						<div className="mt-5">
-							<AnswerStrip
-								results={bundle.aiResults}
-								questionIds={questionIds}
-								questionText={questionText}
-								size="lg"
-								showLegend={false}
-								hrefFor={(engine, queryId) => `/ai-discovery#answer-${engine}-${queryId}`}
-							/>
-						</div>
-
-						<div className="mt-6 grid grid-cols-1 gap-4 border-t border-gray-100 pt-5 sm:grid-cols-2 dark:border-white/10">
-							<div>
-								<p className="text-xs text-gray-500 dark:text-gray-400">Top rival in AI answers</p>
-								<p className="mt-1 text-base font-semibold text-gray-950 tabular-nums dark:text-gray-50">
-									{rival ? `${rival.name} (${rival.recommendedCount} of ${total})` : "Zoro Burger"}
-								</p>
-								{mulk ? (
-									<p className="mt-0.5 text-xs text-gray-500 dark:text-gray-400">
-										{mulk.competitor.reviews?.toLocaleString("en-US")} vs {mulk.business.reviews?.toLocaleString("en-US")} Google reviews on mulk.pk
-									</p>
-								) : null}
-							</div>
-							<div>
-								<p className="text-xs text-gray-500 dark:text-gray-400">Website shopper test</p>
-								<p className="mt-1 text-base font-semibold text-rose-700 dark:text-rose-400">
-									{journey && !journey.goalCompleted ? "Blocked before seeing prices" : "Verified"}
-								</p>
-								{foodpanda ? (
-									<p className="mt-0.5 text-xs text-gray-500 dark:text-gray-400">
-										{foodpanda.business.pricesVisible} priced items found via Olostep on Foodpanda
-									</p>
-								) : null}
-							</div>
-						</div>
-
-						<div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-gray-100 pt-4 text-sm dark:border-white/10">
-							<Link
-								href="/why-you-lost"
-								className="inline-flex items-center gap-1 font-medium text-gray-900 underline decoration-gray-300 underline-offset-4 hover:decoration-gray-900 dark:text-gray-100"
-							>
-								Inspect Olostep evidence
-								<ArrowUpRight className="size-3.5" aria-hidden />
-							</Link>
-							<Link
-								href="/fix-kit"
-								className="inline-flex items-center gap-1 font-medium text-gray-600 hover:text-gray-950 dark:text-gray-400 dark:hover:text-white"
-							>
-								View 3 generated fix files
-								<ArrowRight className="size-3.5" aria-hidden />
-							</Link>
-						</div>
 					</div>
 				</section>
 
-				{/* Editorial Pipeline Breakdown (no uniform 3-card grid, no decorative numbers) */}
-				<section className="border-t border-gray-200/80 pt-14 dark:border-white/10">
-					<div className="grid grid-cols-1 gap-10 lg:grid-cols-[minmax(0,22rem)_minmax(0,1fr)] lg:gap-16">
-						<div className="space-y-3">
-							<h2 className="font-display text-2xl leading-tight font-semibold tracking-[-0.02em] text-gray-950 sm:text-3xl dark:text-gray-50">
-								From missed AI recommendation to published fix
+				{/* Interactive Showcase Window */}
+				<section id="tour" aria-label="Interactive product tour" className="scroll-mt-20 pb-4">
+					<LandingShowcase
+						businessName={bundle.business.name}
+						locationLabel={locationLabel}
+						recommendedCount={rec}
+						totalQueries={total}
+						topRivalName={rival?.name ?? "Zoro Burger"}
+						topRivalCount={rival?.recommendedCount ?? 12}
+						aiResults={bundle.aiResults}
+						questionIds={questionIds}
+						questionText={questionText}
+						comparisons={comparisons}
+						journey={journey}
+						fixKit={bundle.fixKit ?? null}
+					/>
+				</section>
+
+				{/* Feature Strip */}
+				<section aria-label="Capabilities at a glance" className="mx-auto max-w-6xl px-5 pt-14 sm:px-8">
+					<ul className="grid grid-cols-2 border-y border-gray-200/80 sm:grid-cols-3 lg:grid-cols-5 dark:border-white/10">
+						{AT_A_GLANCE.map(([title, sub], i) => (
+							<li
+								key={title}
+								className={`px-4 py-6 text-center ${
+									i === 4 ? "col-span-2 border-t sm:col-span-1 sm:border-t-0" : ""
+								} ${i % 2 ? "border-l" : ""} ${i > 0 ? "lg:border-l" : ""} ${
+									i >= 2 && i < 4 ? "border-t sm:border-t-0" : ""
+								} ${i === 3 ? "sm:border-l-0 lg:border-l" : ""} border-gray-200/80 dark:border-white/10`}
+							>
+								<div className="font-medium text-gray-950 dark:text-gray-100">{title}</div>
+								<div className="mt-0.5 text-sm text-gray-500 dark:text-gray-400">{sub}</div>
+							</li>
+						))}
+					</ul>
+				</section>
+
+				{/* Smooth Marquee of Cited Directories & Engines */}
+				<section
+					aria-label="AI engines and directories inspected"
+					className="relative mt-8 mb-20 overflow-hidden py-2 [mask-image:linear-gradient(to_right,transparent,black_12%,black_88%,transparent)] sm:mb-28"
+				>
+					<ul className="flex w-max animate-marquee gap-2.5">
+						{[...MARQUEE_SOURCES, ...MARQUEE_SOURCES].map((label, i) => (
+							<li
+								key={`${label}-${i}`}
+								aria-hidden={i >= MARQUEE_SOURCES.length}
+								className="inline-flex items-center gap-2 rounded-full border border-gray-200/80 bg-white px-4 py-1.5 text-sm whitespace-nowrap text-gray-600 shadow-2xs dark:border-white/10 dark:bg-neutral-900 dark:text-gray-300"
+							>
+								<span className="size-1.5 rounded-full bg-emerald-500" aria-hidden />
+								{label}
+							</li>
+						))}
+					</ul>
+				</section>
+
+				{/* Dark Olostep Engine Band */}
+				<section id="engine" aria-labelledby="engine-heading" className="surface-engine relative scroll-mt-14 overflow-hidden">
+					<div
+						aria-hidden
+						className="pointer-events-none absolute -top-40 left-1/2 h-80 w-[46rem] max-w-full -translate-x-1/2 rounded-full bg-emerald-500/20 blur-[120px]"
+					/>
+					<div className="relative mx-auto max-w-6xl px-5 py-20 sm:px-8 sm:py-28">
+						<div className="text-center">
+							<p className="inline-flex items-center gap-2 text-sm font-medium text-emerald-300">
+								<EngineGlyph /> The Olostep engine
+							</p>
+							<h2
+								id="engine-heading"
+								className="font-display mt-3 text-3xl leading-[1.04] font-semibold tracking-[-0.035em] text-balance sm:text-5xl lg:text-6xl"
+							>
+								How a buyer question
+								<br />
+								<span className="text-white/45">becomes a published fix.</span>
 							</h2>
-							<p className="max-w-[40ch] text-[15px] leading-relaxed text-gray-600 dark:text-gray-400">
-								Create an account for your own business or inspect SMASH's complete Gulberg audit straight away.
+							<p className="mx-auto mt-5 max-w-2xl text-base text-pretty text-white/70 sm:text-lg">
+								Give PICKED your business name, city, and rivals. Olostep queries the AI engines and reads cited directories, while Browser Use walks your live website like a real shopper.
 							</p>
 						</div>
 
-						<ul className="divide-y divide-gray-200/80 border-y border-gray-200/80 dark:divide-white/10 dark:border-white/10">
-							{WORKFLOW_ROWS.map((item) => (
-								<li key={item.step} className="grid grid-cols-1 gap-3 py-6 sm:grid-cols-[minmax(0,18rem)_minmax(0,1fr)] sm:gap-8">
-									<h3 className="text-base font-semibold text-gray-950 dark:text-gray-50">{item.step}</h3>
-									<p className="max-w-[64ch] text-[15px] leading-relaxed text-gray-600 dark:text-gray-400">
-										{item.detail}
-									</p>
-								</li>
-							))}
-						</ul>
+						<div className="mt-14 grid justify-items-center">
+							<div className="flex w-fit items-center gap-2 rounded-full border border-white/15 bg-white/[0.06] px-4 py-2 text-sm font-medium text-white/90">
+								<Globe className="size-4 text-emerald-300" aria-hidden />
+								<span>Your business URL &amp; city</span>
+							</div>
+
+							<ConnectorDots />
+
+							<ol className="grid w-full grid-cols-1 gap-3.5 sm:grid-cols-2 lg:grid-cols-4">
+								{ENGINE_STEPS.map((step, i) => {
+									const Icon = step.icon;
+									return (
+										<li
+											key={step.title}
+											className="grid min-w-0 grid-rows-[auto_1fr_auto] gap-4 rounded-2xl border border-white/10 bg-white/[0.04] p-5"
+										>
+											<span className="inline-flex w-fit items-center gap-1.5 rounded-full bg-emerald-500/20 px-2.5 py-1 text-xs font-medium text-emerald-200">
+												<Icon className="size-3.5" aria-hidden />
+												{step.badge}
+											</span>
+											<div>
+												<h3 className="font-medium text-white">{step.title}</h3>
+												<p className="mt-1.5 text-sm leading-relaxed text-white/65">{step.detail}</p>
+											</div>
+											<div aria-hidden className="flex gap-1 pt-1">
+												{Array.from({ length: 10 }, (_, dotIdx) => (
+													<span
+														key={dotIdx}
+														className="size-1 animate-dot rounded-full bg-emerald-400/75"
+														style={{ animationDelay: `${i * 380 + dotIdx * 85}ms` }}
+													/>
+												))}
+											</div>
+										</li>
+									);
+								})}
+							</ol>
+
+							<ConnectorDots />
+
+							<div className="flex w-fit items-center gap-2 rounded-full border border-emerald-400/40 bg-emerald-500 px-4 py-2 text-sm font-semibold text-emerald-950 shadow-[0_10px_30px_-8px_rgba(16,185,129,0.75)]">
+								<EngineGlyph dot="size-[4px]" tone="white" />
+								<span>Fix Kit &amp; Owner&apos;s report ready</span>
+							</div>
+						</div>
+
+						{/* Live Run Telemetry Card */}
+						<div className="mt-12 rounded-2xl border border-white/10 bg-white/[0.04] p-5 sm:p-6">
+							<div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
+								<p className="text-sm text-white/75">
+									Verified telemetry from the live {bundle.business.name} ({locationLabel}) audit
+								</p>
+								<Link
+									href="/demo/overview"
+									className="inline-flex items-center gap-1 text-sm font-medium text-emerald-300 hover:text-emerald-200"
+								>
+									Open full SMASH dashboard <ArrowRight className="size-3.5" aria-hidden />
+								</Link>
+							</div>
+							<dl className="mt-5 grid grid-cols-2 gap-x-4 gap-y-5 sm:grid-cols-4">
+								{[
+									{ val: String(total), label: "AI answers checked" },
+									{ val: String(scrapedCount), label: "Cited pages scraped" },
+									{ val: String(crawlChars), label: "Crawlable site chars" },
+									{ val: String(foodpanda?.business.pricesVisible ?? 47), label: "Menu prices rescued" },
+								].map((stat) => (
+									<div key={stat.label} className="grid content-start gap-1">
+										<dt className="order-2 text-xs text-white/55">{stat.label}</dt>
+										<dd className="font-display order-1 text-3xl leading-none font-bold text-white tabular-nums">
+											{stat.val}
+										</dd>
+									</div>
+								))}
+							</dl>
+						</div>
 					</div>
 				</section>
 
-				{/* Quiet Closing CTA */}
-				<section className="flex flex-col justify-between gap-6 rounded-2xl bg-[#090D12] px-7 py-9 text-white sm:flex-row sm:items-center sm:px-10 sm:py-11">
-					<div className="max-w-[58ch] space-y-2">
-						<h2 className="font-display text-2xl font-semibold tracking-[-0.02em] sm:text-3xl">
-							Run PICKED for your own restaurant or local business
-						</h2>
-						<p className="text-sm leading-relaxed text-gray-300 sm:text-[15px]">
-							Sign up to configure your business profile, competitors, and customer questions, or jump directly into the live SMASH workspace.
-						</p>
+				{/* Buyer Questions Explorer */}
+				<section id="questions" className="mx-auto max-w-6xl scroll-mt-20 px-5 py-20 text-center sm:px-8 sm:py-28">
+					<Eyebrow>Buyer intent</Eyebrow>
+					<TwoTone a="What do customers ask" b="before they find you?" className="mt-3" />
+					<p className="mx-auto mt-5 max-w-2xl text-base text-pretty text-gray-600 sm:text-lg dark:text-gray-400">
+						PICKED avoids generic SEO keywords and tests the realistic neighborhood questions local shoppers ask across ChatGPT, Gemini, and Perplexity.
+					</p>
+					<div className="mt-11 text-left">
+						<BuyerQuestions
+							businessName={bundle.business.name}
+							cityLabel={bundle.business.neighborhood ?? bundle.business.city}
+							liveRows={liveQueryRows}
+						/>
 					</div>
-					<div className="flex shrink-0 flex-wrap items-center gap-3">
+				</section>
+
+				{/* Olostep Evidence Comparison Band */}
+				<section
+					id="evidence"
+					className="scroll-mt-20 border-y border-gray-200/80 bg-white dark:border-white/10 dark:bg-neutral-900/40"
+				>
+					<div className="mx-auto max-w-6xl px-5 py-20 text-center sm:px-8 sm:py-28">
+						<Eyebrow>Verified proof</Eyebrow>
+						<TwoTone a="See the exact sources" b="behind every lost recommendation." className="mt-3" />
+						<p className="mx-auto mt-5 max-w-2xl text-base text-pretty text-gray-600 sm:text-lg dark:text-gray-400">
+							Every gap explanation points to real pages scraped by Olostep, pairing review counts and crawlable character checks with direct source URLs.
+						</p>
+						<div className="mt-11 text-left">
+							<EvidenceCompare
+								businessName={bundle.business.name}
+								topRivalName={rival?.name ?? "Zoro Burger"}
+								crawlChars={crawlChars}
+								evidence={bundle.olostep.evidence}
+							/>
+						</div>
+					</div>
+				</section>
+
+				{/* Editorial Finding Callout */}
+				<section aria-label="Real finding from the SMASH audit" className="mx-auto max-w-4xl px-5 py-20 text-center sm:px-8 sm:py-24">
+					<p className="text-sm text-gray-500 dark:text-gray-400">From the live Gulberg, Lahore audit</p>
+					<blockquote className="font-display mt-5 text-2xl leading-snug font-semibold tracking-tight text-balance text-gray-950 sm:text-4xl dark:text-gray-50">
+						&ldquo;SMASH&apos;s site exposes just {crawlChars} crawlable characters and hides prices behind a pop-up while mulk.pk and foodpanda.pk shape the AI answers.&rdquo;
+					</blockquote>
+					<div className="mt-6 flex flex-wrap items-center justify-center gap-4 text-sm">
 						<Link
-							href="/signup"
-							className="inline-flex h-11 items-center gap-2 rounded-xl bg-emerald-500 px-5 text-sm font-semibold text-emerald-950 transition-colors hover:bg-emerald-400"
+							href="/demo/why-you-lost"
+							className="inline-flex items-center gap-1 font-medium text-emerald-700 hover:underline dark:text-emerald-400"
 						>
-							Create free account
-							<ArrowRight className="size-4" aria-hidden />
+							Read the Olostep evidence <ArrowUpRight className="size-3.5" aria-hidden />
 						</Link>
+						<span className="text-gray-300 dark:text-gray-700">·</span>
 						<Link
-							href="/api/picked/owner-report?view=1"
-							target="_blank"
-							className="inline-flex h-11 items-center gap-1.5 rounded-xl border border-white/20 px-4 text-sm font-medium text-white transition-colors hover:bg-white/10"
+							href="/demo/fix-kit"
+							className="inline-flex items-center gap-1 font-medium text-gray-700 hover:underline dark:text-gray-300"
 						>
-							Owner's report sample
-							<ArrowUpRight className="size-3.5" aria-hidden />
+							Inspect the 3 generated fixes <ArrowRight className="size-3.5" aria-hidden />
 						</Link>
+					</div>
+				</section>
+
+				{/* FAQ Accordion */}
+				<section id="faq" className="mx-auto max-w-3xl scroll-mt-20 px-5 pb-20 sm:px-8 sm:pb-28">
+					<h2 className="font-display text-center text-3xl font-semibold tracking-[-0.03em] text-gray-950 sm:text-4xl dark:text-gray-50">
+						Frequently asked questions
+					</h2>
+					<div className="mt-10 divide-y divide-gray-200/80 rounded-2xl border border-gray-200/80 bg-white dark:divide-white/10 dark:border-white/10 dark:bg-neutral-900">
+						{FAQ_ITEMS.map(([q, a]) => (
+							<details key={q} className="group p-5 [&_summary::-webkit-details-marker]:hidden">
+								<summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-medium text-gray-950 dark:text-gray-100">
+									<span>{q}</span>
+									<span className="grid size-6 shrink-0 place-items-center rounded-full border border-gray-200 text-gray-500 transition-transform duration-200 group-open:rotate-45 dark:border-white/15 dark:text-gray-400">
+										+
+									</span>
+								</summary>
+								<p className="mt-3 text-sm leading-relaxed text-gray-600 dark:text-gray-400">{a}</p>
+							</details>
+						))}
+					</div>
+				</section>
+
+				{/* Emerald Dot-Matrix Closing CTA */}
+				<section className="px-5 pb-20 sm:px-8">
+					<div className="relative mx-auto max-w-6xl overflow-hidden rounded-[32px] bg-[#064e3b] px-8 py-16 text-center text-white shadow-[0_32px_80px_-34px_rgba(6,78,59,0.7)] sm:py-20">
+						<div
+							aria-hidden
+							className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle,rgba(167,243,208,0.28)_1.3px,transparent_1.8px)] [background-size:14px_14px] [mask-image:radial-gradient(ellipse_at_center,transparent_28%,black_85%)]"
+						/>
+						<img
+							src="/logo.png"
+							alt=""
+							aria-hidden
+							className="relative mx-auto size-12 rounded-xl object-contain shadow-lg"
+						/>
+						<h2 className="font-display relative mt-6 text-3xl font-semibold tracking-[-0.035em] text-balance sm:text-5xl">
+							Start with your business.
+						</h2>
+						<p className="relative mx-auto mt-3 max-w-lg text-pretty text-emerald-100/85">
+							Create a free account to onboard your business profile, test real buyer questions, and export your AI fix kit.
+						</p>
+						<div className="relative mt-8 flex flex-wrap items-center justify-center gap-3">
+							<Link
+								href={primaryCtaHref}
+								className="inline-flex h-11 items-center gap-2 rounded-full bg-white px-6 text-[15px] font-semibold text-emerald-950 transition-transform hover:bg-emerald-50 focus-visible:ring-2 focus-visible:ring-white focus-visible:outline-none active:scale-[0.97]"
+							>
+								Create free account
+								<ArrowRight className="size-4" aria-hidden />
+							</Link>
+							<Link
+								href="/api/picked/owner-report?view=1"
+								target="_blank"
+								className="inline-flex h-11 items-center gap-1.5 rounded-full border border-white/25 bg-white/5 px-5 text-[15px] font-medium text-white transition-colors hover:bg-white/15"
+							>
+								Owner&apos;s report sample
+								<ArrowUpRight className="size-3.5" aria-hidden />
+							</Link>
+						</div>
 					</div>
 				</section>
 			</main>
 
-			<footer className="border-t border-gray-200/80 py-8 dark:border-white/10">
-				<div className="mx-auto flex w-full max-w-[1320px] flex-wrap items-center justify-between gap-4 px-6 text-sm text-gray-500 sm:px-10 dark:text-gray-400">
-					<p>PICKED · Powered by Olostep &amp; Browser Use</p>
-					<div className="flex flex-wrap items-center gap-5">
-						<SourceLink url="https://github.com/abdullahiftikharcode/PICKED" label="GitHub repository" />
-						<Link href="/login" className="hover:text-gray-900 dark:hover:text-white">
-							Sign in
-						</Link>
-						<Link href="/dashboard" className="hover:text-gray-900 dark:hover:text-white">
+			<footer className="border-t border-gray-200/80 bg-white py-10 dark:border-white/10 dark:bg-neutral-950">
+				<div className="mx-auto grid max-w-6xl gap-8 px-5 text-sm sm:px-8 md:grid-cols-[minmax(0,1fr)_auto]">
+					<div>
+						<div className="flex items-center gap-2">
+							<img src="/logo.png" alt="PICKED" className="size-6 rounded-md object-contain" />
+							<span className="font-display text-base font-semibold text-gray-950 dark:text-white">PICKED</span>
+						</div>
+						<p className="mt-2.5 max-w-sm text-gray-500 dark:text-gray-400">
+							Customer-discovery intelligence powered by Olostep, Browser Use, and WAHA.
+						</p>
+					</div>
+
+					<div className="grid grid-cols-2 gap-x-12 gap-y-2 text-gray-600 dark:text-gray-400">
+						<Link href="/demo/overview" className="hover:text-gray-950 dark:hover:text-white">
 							SMASH dashboard
 						</Link>
+						<a href="#engine" className="hover:text-gray-950 dark:hover:text-white">
+							Olostep engine
+						</a>
+						<Link href="/signup" className="hover:text-gray-950 dark:hover:text-white">
+							Sign up
+						</Link>
+						<a href="#questions" className="hover:text-gray-950 dark:hover:text-white">
+							Buyer questions
+						</a>
+						<Link href="/login" className="hover:text-gray-950 dark:hover:text-white">
+							Sign in
+						</Link>
+						<SourceLink url="https://github.com/abdullahiftikharcode/PICKED" label="GitHub repo" />
 					</div>
 				</div>
 			</footer>
+		</div>
+	);
+}
+
+function ConnectorDots() {
+	return (
+		<div aria-hidden className="grid gap-1.5 py-2.5">
+			{[0, 1, 2].map((i) => (
+				<span key={i} className="size-1 rounded-full bg-emerald-400/65" />
+			))}
 		</div>
 	);
 }

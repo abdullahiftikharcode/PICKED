@@ -1,9 +1,11 @@
 "use client";
 
-import { ChipList, Section, Verdict } from "@/components/picked/primitives";
+import { ChipList, EnginePanel, Verdict } from "@/components/picked/primitives";
+import { useWorkspaceMode } from "@/components/picked/workspace-mode";
 import type { PickedBusiness } from "@/lib/picked/types";
 import { cn } from "@picked/utils";
 import { ChevronDown, Loader2 } from "lucide-react";
+import Link from "next/link";
 import { type FormEvent, type ReactNode, useEffect, useMemo, useState } from "react";
 import { AnswerBody, FactLabel, PlaceNames, SourceList } from "./answer-detail";
 
@@ -77,6 +79,7 @@ function Fact({ label, children }: { label: ReactNode; children: ReactNode }) {
 const TYPICAL_SECONDS = 60;
 
 export function AskAiLive({ business }: { business: PickedBusiness }) {
+	const { isDemo } = useWorkspaceMode();
 	const examples = useMemo(() => exampleQuestions(business), [business]);
 	const [question, setQuestion] = useState("");
 	const [loading, setLoading] = useState(false);
@@ -126,60 +129,83 @@ export function AskAiLive({ business }: { business: PickedBusiness }) {
 
 	return (
 		<div id="ask-live" className="scroll-mt-6">
-			<Section
+			<EnginePanel
+				eyebrow="Olostep live @olostep/chatgpt-results"
 				title="Ask ChatGPT live"
 				description="Type any question a customer might ask. PICKED asks ChatGPT through Olostep right now (usually 20–90 seconds) and checks whether it picks you."
-			>
-				<form onSubmit={onSubmit} className="flex flex-col gap-2.5 sm:flex-row">
-					<input
-						value={question}
-						onChange={(e) => setQuestion(e.target.value)}
-						placeholder={examples[0]}
-						maxLength={300}
-						disabled={loading}
-						aria-label="Customer question"
-						className="h-11 w-full min-w-0 rounded-md border border-gray-300/80 bg-white px-3.5 text-[15px] text-gray-900 transition-colors placeholder:text-gray-500 focus:border-gray-900 focus:outline-2 focus:outline-offset-0 focus:outline-gray-900/10 disabled:bg-stone-50 disabled:text-gray-500 sm:w-auto sm:flex-1 dark:border-white/15 dark:bg-neutral-950 dark:text-gray-100 dark:placeholder:text-gray-500 dark:focus:border-white/60"
-					/>
-					<button
-						type="submit"
-						disabled={loading || !question.trim()}
-						className="inline-flex h-11 shrink-0 items-center justify-center gap-2 rounded-md bg-gray-950 px-5 text-sm font-medium text-white tabular-nums transition-colors hover:bg-gray-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gray-900 dark:focus-visible:outline-white disabled:cursor-not-allowed disabled:opacity-35 dark:bg-white dark:text-gray-950 dark:hover:bg-gray-200"
-					>
-						{loading ? <Loader2 className="size-4 animate-spin motion-reduce:animate-none" aria-hidden /> : null}
-						{loading ? `Asking… ${elapsed}s` : "Ask ChatGPT"}
-					</button>
-				</form>
-
-				<div className="mt-3 flex flex-wrap items-center gap-x-2 gap-y-2">
-					<span className="text-xs text-gray-500 dark:text-gray-400">Examples</span>
-					{examples.map((ex) => (
-						<button
-							key={ex}
-							type="button"
-							data-example
-							disabled={loading}
-							onClick={() => void ask(ex)}
-							className="min-h-9 rounded-md border border-gray-200 bg-white px-3 py-1.5 text-left text-[13px] text-gray-600 transition-colors hover:border-gray-300 hover:bg-stone-50 hover:text-gray-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gray-900 dark:focus-visible:outline-white disabled:opacity-50 sm:min-h-8 dark:border-white/15 dark:bg-transparent dark:text-gray-400 dark:hover:bg-white/5 dark:hover:text-gray-100"
+				action={
+					isDemo ? (
+						<Link
+							href="/signup"
+							className="inline-flex h-8 items-center rounded-full bg-emerald-500 px-3.5 text-xs font-semibold text-emerald-950 hover:bg-emerald-400"
 						>
-							{ex}
-						</button>
-					))}
-				</div>
+							Audit your business
+						</Link>
+					) : null
+				}
+			>
+				{isDemo ? (
+					<div className="rounded-xl border border-white/10 bg-white/[0.05] px-4 py-3 text-sm text-white/80">
+						Live query execution is enabled inside your personal workspace.{" "}
+						<Link href="/signup" className="font-semibold text-emerald-300 underline underline-offset-4">
+							Create a free account
+						</Link>{" "}
+						to test custom customer questions live.
+					</div>
+				) : (
+					<>
+						<form onSubmit={onSubmit} className="flex flex-col gap-2.5 sm:flex-row">
+							<input
+								value={question}
+								onChange={(e) => setQuestion(e.target.value)}
+								placeholder={examples[0]}
+								maxLength={300}
+								disabled={loading}
+								aria-label="Customer question"
+								className="h-11 w-full min-w-0 rounded-xl border border-white/15 bg-white/10 px-3.5 text-[15px] text-white transition-colors placeholder:text-white/50 focus:border-emerald-400 focus:outline-none disabled:opacity-50 sm:w-auto sm:flex-1"
+							/>
+							<button
+								type="submit"
+								disabled={loading || !question.trim()}
+								className="inline-flex h-11 shrink-0 items-center justify-center gap-2 rounded-xl bg-emerald-500 px-5 text-sm font-semibold text-emerald-950 tabular-nums transition-colors hover:bg-emerald-400 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-300 disabled:cursor-not-allowed disabled:opacity-40"
+							>
+								{loading ? <Loader2 className="size-4 animate-spin motion-reduce:animate-none" aria-hidden /> : null}
+								{loading ? `Asking… ${elapsed}s` : "Ask ChatGPT"}
+							</button>
+						</form>
+
+						<div className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-2">
+							<span className="text-xs text-white/55">Examples</span>
+							{examples.map((ex) => (
+								<button
+									key={ex}
+									type="button"
+									data-example
+									disabled={loading}
+									onClick={() => void ask(ex)}
+									className="min-h-9 rounded-full border border-white/15 bg-white/[0.06] px-3 py-1.5 text-left text-[13px] text-white/80 transition-colors hover:border-emerald-400/50 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-400 disabled:opacity-50 sm:min-h-8"
+								>
+									{ex}
+								</button>
+							))}
+						</div>
+					</>
+				)}
 
 				{loading ? (
-					<div className="mt-6 border-t border-gray-100 pt-5 dark:border-white/10" aria-live="polite">
+					<div className="mt-4 border-t border-white/10 pt-5" aria-live="polite">
 						<div className="flex items-center justify-between gap-4">
-							<p className="min-w-0 text-sm text-gray-700 dark:text-gray-300">
+							<p className="min-w-0 text-sm text-white/85">
 								ChatGPT is answering through Olostep… <span className="tabular-nums">{elapsed}s</span>
 							</p>
-							<p className="hidden shrink-0 text-xs text-gray-500 sm:block dark:text-gray-400">Usually 20–90 seconds</p>
+							<p className="hidden shrink-0 text-xs text-white/55 sm:block">Usually 20–90 seconds</p>
 						</div>
-						<p className="mt-1 truncate text-xs text-gray-500 dark:text-gray-400" title={question}>
+						<p className="mt-1 truncate text-xs text-white/55" title={question}>
 							&ldquo;{question}&rdquo;
 						</p>
-						<div className="mt-3 h-1 overflow-hidden rounded-full bg-gray-100 dark:bg-white/10">
+						<div className="mt-3 h-1 overflow-hidden rounded-full bg-white/10">
 							<div
-								className="h-full rounded-full bg-gray-900 transition-[width] duration-1000 ease-linear motion-reduce:transition-none dark:bg-white"
+								className="h-full rounded-full bg-emerald-400 transition-[width] duration-1000 ease-linear motion-reduce:transition-none"
 								style={{ width: `${Math.max(4, progress * 100)}%` }}
 							/>
 						</div>
@@ -189,14 +215,14 @@ export function AskAiLive({ business }: { business: PickedBusiness }) {
 				{error ? (
 					<div
 						role="alert"
-						className="mt-5 rounded-lg bg-rose-50 px-4 py-3 text-sm text-rose-800 ring-1 ring-rose-600/15 ring-inset dark:bg-rose-500/10 dark:text-rose-300 dark:ring-rose-400/20"
+						className="mt-4 rounded-xl border border-rose-400/30 bg-rose-500/15 px-4 py-3 text-sm text-rose-200"
 					>
 						{error}
 					</div>
 				) : null}
 
 				{result ? (
-					<div className="mt-6 border-t border-gray-100 pt-6 dark:border-white/10">
+					<div className="mt-5 rounded-xl bg-white p-5 text-gray-900 shadow-lg dark:bg-neutral-950 dark:text-gray-100">
 						<p className="text-xs text-gray-500 dark:text-gray-400">
 							&ldquo;{result.question}&rdquo;
 						</p>
@@ -281,7 +307,7 @@ export function AskAiLive({ business }: { business: PickedBusiness }) {
 						</div>
 					</div>
 				) : null}
-			</Section>
+			</EnginePanel>
 		</div>
 	);
 }

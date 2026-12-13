@@ -101,14 +101,12 @@ export async function POST(req: Request) {
 			};
 			const token = signSessionToken(sessionUser);
 
-			let redirectTo = "/dashboard";
-			if (businessName || websiteUrl) {
-				const params = new URLSearchParams();
-				if (businessName) params.set("prefillName", businessName);
-				if (websiteUrl) params.set("prefillUrl", websiteUrl);
-				if (city) params.set("prefillCity", city);
-				redirectTo = `/monitoring?${params.toString()}#business-setup`;
-			}
+			const params = new URLSearchParams();
+			if (businessName) params.set("prefillName", businessName);
+			if (websiteUrl) params.set("prefillUrl", websiteUrl);
+			if (city) params.set("prefillCity", city);
+			const qs = params.toString();
+			const redirectTo = qs ? `/onboarding?${qs}` : "/onboarding";
 
 			const res = NextResponse.json({ ok: true, user: sessionUser, redirectTo });
 			res.cookies.set(SESSION_COOKIE_NAME, token, sessionCookieOptions());
@@ -132,7 +130,7 @@ export async function POST(req: Request) {
 				city: found.city,
 			};
 			const token = signSessionToken(sessionUser);
-			const res = NextResponse.json({ ok: true, user: sessionUser, redirectTo: "/dashboard" });
+			const res = NextResponse.json({ ok: true, user: sessionUser, redirectTo: "/overview" });
 			res.cookies.set(SESSION_COOKIE_NAME, token, sessionCookieOptions());
 			return res;
 		}

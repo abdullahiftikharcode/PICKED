@@ -2,6 +2,7 @@
 
 import { EmptyResearchState } from "@/components/empty-research-state";
 import { AnswerStrip, Page, PageIntro } from "@/components/picked/primitives";
+import { useWorkspaceMode, withWorkspaceBase } from "@/components/picked/workspace-mode";
 import type { PickedBundle } from "@/lib/picked/types";
 import Link from "next/link";
 import { useMemo } from "react";
@@ -11,6 +12,7 @@ import { type QuestionRow, ResultsMatrix } from "./results-matrix";
 import { SearchTraceCard } from "./search-trace";
 
 export function AIDiscoveryClient({ bundle }: { bundle: PickedBundle }) {
+	const { isDemo, basePath } = useWorkspaceMode();
 	const { business, queries, aiResults } = bundle;
 	const olostepCount = aiResults.filter((r) => r.collector === "olostep").length;
 	// Every AI app tested times every question: the answers there could have been.
@@ -51,6 +53,7 @@ export function AIDiscoveryClient({ bundle }: { bundle: PickedBundle }) {
 		<Page>
 			<div className="space-y-6">
 				<PageIntro
+					eyebrow={isDemo ? "SMASH demo · ChatGPT, Gemini & Perplexity" : "ChatGPT, Gemini & Perplexity"}
 					title={title}
 					summary={
 						<span className="block text-balance">
@@ -59,7 +62,7 @@ export function AIDiscoveryClient({ bundle }: { bundle: PickedBundle }) {
 					}
 					actions={
 						<Link
-							href="/why-you-lost"
+							href={withWorkspaceBase(basePath, "/why-you-lost")}
 							className="inline-flex min-h-9 items-center rounded-sm text-sm font-medium text-gray-900 underline decoration-gray-300 underline-offset-4 hover:decoration-gray-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gray-900 dark:focus-visible:outline-white dark:text-gray-100 dark:decoration-gray-600 dark:hover:decoration-gray-100"
 						>
 							See why competitors win

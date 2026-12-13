@@ -7,6 +7,7 @@ import type {
 	PickedQuery,
 } from "@/lib/picked/types";
 import {
+	EnginePanel,
 	Page,
 	PageIntro,
 	Provenance,
@@ -15,6 +16,8 @@ import {
 	type Tone,
 	Verdict,
 } from "@/components/picked/primitives";
+import { useWorkspaceMode } from "@/components/picked/workspace-mode";
+import Link from "next/link";
 import {
 	Button,
 	Checkbox,
@@ -318,14 +321,18 @@ export function MonitoringClient({
 	initialStageChecks: StageCheckStatus[];
 	initialAuditSummary: AuditSummary;
 }) {
+	const { isDemo } = useWorkspaceMode();
 	const router = useRouter();
 	const searchParams = useSafeSearchParams();
 	const prefillName = searchParams.get("prefillName") ?? "";
 	const prefillUrl = searchParams.get("prefillUrl") ?? "";
 	const prefillCity = searchParams.get("prefillCity") ?? "";
 
+	const isFreshUser = initialBusiness.id === "unconfigured";
 	// Business & Intent Setup state
-	const [name, setName] = useState(prefillName || initialBusiness.name);
+	const [name, setName] = useState(
+		prefillName || (isFreshUser ? (initialBusiness.name === "Your Business" ? "" : initialBusiness.name) : initialBusiness.name),
+	);
 	const [websiteUrl, setWebsiteUrl] = useState(prefillUrl || initialBusiness.websiteUrl);
 	const [category, setCategory] = useState(initialBusiness.category);
 	const [neighborhood, setNeighborhood] = useState(
@@ -692,17 +699,18 @@ export function MonitoringClient({
 		: "Add your business and the questions customers ask, then run your first audit.";
 	const weeklyOn = scheduleStatus?.schedule.enabled ?? false;
 	const nextRunAt = weeklyOn ? (scheduleStatus?.schedule.nextRunAt ?? null) : null;
-	const history: RunPoint[] =
-		scheduleStatus?.history ??
-		(hasAudit && initialAuditSummary.generatedAt
-			? [
-					{
-						at: initialAuditSummary.generatedAt,
-						recommendedCount: initialAuditSummary.recommendedCount,
-						totalQueries: initialAuditSummary.totalQueries,
-					},
-				]
-			: []);
+	const history: RunPoint[] = !hasAudit
+		? []
+		: (scheduleStatus?.history ??
+			(initialAuditSummary.generatedAt
+				? [
+						{
+							at: initialAuditSummary.generatedAt,
+							recommendedCount: initialAuditSummary.recommendedCount,
+							totalQueries: initialAuditSummary.totalQueries,
+						},
+					]
+				: []));
 	const selectedEngineNames = engineList
 		.filter((card) => selectedEngines.includes(card.provider))
 		.map((card) => card.displayName);
@@ -718,7 +726,27 @@ export function MonitoringClient({
 
 	return (
 		<Page>
-			<PageIntro title="Setup & monitoring" summary={finding} />
+			<PageIntro
+				eyebrow={isDemo ? "SMASH demo · Read-only monitoring" : "Pipeline control & WhatsApp alerts"}
+				title="Setup & monitoring"
+				summary={finding}
+			/>
+
+			{isDemo ? (
+				<EnginePanel
+					eyebrow="Read-only SMASH demo"
+					title="Configure your own business in a private workspace"
+					description="Running new scans, editing queries, and pairing WhatsApp are disabled in the public SMASH demo. Create a free account to set up your own audit."
+					action={
+						<Link
+							href="/signup"
+							className="inline-flex h-9 items-center rounded-full bg-emerald-500 px-4 text-xs font-semibold text-emerald-950 hover:bg-emerald-400"
+						>
+							Audit your business
+						</Link>
+					}
+				/>
+			) : null}
 
 			{/* 1. Latest audit: result over time, run now or every week, what the run did */}
 			<Section>
@@ -750,7 +778,7 @@ export function MonitoringClient({
 						<Button
 							type="button"
 							onClick={() => void handleRunPipeline()}
-							disabled={runStatus.running}
+							disabled={isDemo || runStatus.running}
 							className={QUIET_BUTTON}
 						>
 							{runStatus.running ? (
@@ -764,7 +792,7 @@ export function MonitoringClient({
 						</Button>
 						<WeeklySwitch
 							checked={weeklyOn}
-							disabled={!scheduleStatus}
+							disabled={isDemo || !scheduleStatus}
 							busy={scheduleBusy}
 							onToggle={() => void handleToggleWeekly()}
 						/>
@@ -929,9 +957,13 @@ export function MonitoringClient({
 								</div>
 								<WhatsAppPreviewBubble
 									text={
-										alertLanguage === "ur" && waha.previewTextUrdu
-											? waha.previewTextUrdu
-											: waha.previewText
+										!hasAudit
+											? alertLanguage === "ur"
+												? `*PICKED AI report: ${name || "Your Business"}*\n\nPehla audit chalayein taake aapke business ki AI recommendations, competitors, aur fixes yahan tayyar hon.`
+												: `*PICKED AI report: ${name || "Your Business"}*\n\nRun your first audit to generate your weekly AI recommendation summary, top rival alert, and priority fix.`
+											: alertLanguage === "ur" && waha.previewTextUrdu
+												? waha.previewTextUrdu
+												: waha.previewText
 									}
 									senderLabel={`PICKED · ${name || initialBusiness.name}`}
 								/>
@@ -952,7 +984,7 @@ export function MonitoringClient({
 									type="button"
 									variant="outline"
 									size="sm"
-									disabled={wahaBusy}
+									disabled={isDemo || wahaBusy}
 									onClick={() => void handleWahaAction("start")}
 									className={OUTLINE_BUTTON}
 								>
@@ -1028,6 +1060,7 @@ export function MonitoringClient({
 								type="button"
 								className={cn("w-full", QUIET_BUTTON)}
 								disabled={
+									isDemo ||
 									wahaBusy ||
 									!recipientPhone.trim() ||
 									waha?.sessionStatus !== "WORKING"
@@ -1068,7 +1101,7 @@ export function MonitoringClient({
 						<Button
 							type="button"
 							onClick={() => void handleSaveSetup()}
-							disabled={savingSetup}
+							disabled={isDemo || savingSetup}
 							className={QUIET_BUTTON}
 						>
 							{savingSetup ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : null}

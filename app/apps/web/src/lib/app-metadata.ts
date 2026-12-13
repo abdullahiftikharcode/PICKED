@@ -15,13 +15,13 @@ export const appIcons: Metadata["icons"] = {
 	],
 	shortcut: [
 		{
-			url: "/logo.png",
-			type: "image/png",
+			url: "/favicon.ico",
 		},
 	],
 	apple: [
 		{
-			url: "/logo.png",
+			url: "/apple-touch-icon.png",
+			sizes: "180x180",
 			type: "image/png",
 		},
 	],

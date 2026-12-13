@@ -4,10 +4,11 @@
  * (emerald = picked/good, amber = watch, rose = lost), big tabular numbers,
  * sentence-case labels. Use these instead of hand-rolled cards and pills.
  */
+import { EngineGlyph } from "@/components/picked/landing/engine-glyph";
+import type { PickedAIResult } from "@/lib/picked/types";
 import { cn } from "@picked/utils";
 import { ArrowUpRight } from "lucide-react";
 import type { CSSProperties, ReactNode } from "react";
-import type { PickedAIResult } from "@/lib/picked/types";
 
 export type Tone = "good" | "warn" | "bad" | "neutral";
 
@@ -32,11 +33,15 @@ const TONE_DOT: Record<Tone, string> = {
 	neutral: "bg-gray-400",
 };
 
-/** Page container: same width and rhythm on every page. */
+/** Page container: matches landing stone canvas with a subtle top emerald dot wash. */
 export function Page({ children }: { children: ReactNode }) {
 	return (
-		<div className="min-h-full bg-stone-50/60 dark:bg-neutral-950">
-			<div className="mx-auto w-full max-w-[1480px] space-y-8 px-5 pt-7 pb-14 sm:px-8 lg:px-10 xl:px-12">
+		<div className="relative min-h-full bg-stone-50/70 dark:bg-neutral-950">
+			<div
+				aria-hidden
+				className="dots pointer-events-none absolute inset-x-0 top-0 h-32 opacity-55 [mask-image:linear-gradient(to_bottom,black,transparent)]"
+			/>
+			<div className="relative mx-auto w-full max-w-[1480px] space-y-8 px-5 pt-7 pb-14 sm:px-8 lg:px-10 xl:px-12">
 				{children}
 			</div>
 		</div>
@@ -57,11 +62,14 @@ export function PageIntro({
 }) {
 	return (
 		<header className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
-			<div className="min-w-0 space-y-2">
+			<div className="min-w-0 space-y-2.5">
 				{eyebrow ? (
-					<p className="text-sm font-medium text-gray-500 lg:text-[15px] dark:text-gray-400">{eyebrow}</p>
+					<span className="inline-flex w-fit items-center gap-2 rounded-full border border-emerald-500/20 bg-emerald-500/10 px-3 py-1 text-xs font-medium text-emerald-800 dark:border-emerald-400/20 dark:bg-emerald-500/15 dark:text-emerald-300">
+						<EngineGlyph />
+						<span>{eyebrow}</span>
+					</span>
 				) : null}
-				<h1 className="font-display text-[1.75rem] leading-tight font-semibold tracking-[-0.025em] text-balance text-gray-950 sm:text-[2.125rem] xl:text-[2.375rem] dark:text-gray-50">
+				<h1 className="font-display text-[1.85rem] leading-[1.08] font-semibold tracking-[-0.03em] text-balance text-gray-950 sm:text-[2.25rem] xl:text-[2.5rem] dark:text-gray-50">
 					{title}
 				</h1>
 				{summary ? (
@@ -70,12 +78,67 @@ export function PageIntro({
 					</p>
 				) : null}
 			</div>
-			{actions ? <div className="flex shrink-0 items-center gap-2">{actions}</div> : null}
+			{actions ? <div className="flex shrink-0 flex-wrap items-center gap-2">{actions}</div> : null}
 		</header>
 	);
 }
 
-/** A white surface with an optional heading row. */
+/** Dark obsidian engine surface matching the landing page Olostep band. */
+export function EnginePanel({
+	eyebrow,
+	title,
+	description,
+	action,
+	children,
+	className,
+}: {
+	eyebrow?: ReactNode;
+	title?: ReactNode;
+	description?: ReactNode;
+	action?: ReactNode;
+	children?: ReactNode;
+	className?: string;
+}) {
+	return (
+		<section
+			className={cn(
+				"surface-engine relative overflow-hidden rounded-2xl border border-emerald-500/20 p-6 shadow-[0_24px_60px_-34px_rgba(6,78,59,0.75)] sm:p-7",
+				className,
+			)}
+		>
+			<div
+				aria-hidden
+				className="pointer-events-none absolute -top-24 right-8 h-48 w-80 rounded-full bg-emerald-500/15 blur-[90px]"
+			/>
+			<div className="relative space-y-4">
+				{eyebrow || title || action ? (
+					<div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
+						<div className="min-w-0 space-y-1.5">
+							{eyebrow ? (
+								<p className="inline-flex items-center gap-2 text-xs font-medium text-emerald-300">
+									<EngineGlyph />
+									<span>{eyebrow}</span>
+								</p>
+							) : null}
+							{title ? (
+								<h2 className="font-display text-lg font-semibold tracking-tight text-white sm:text-xl">
+									{title}
+								</h2>
+							) : null}
+							{description ? (
+								<p className="max-w-[74ch] text-sm leading-relaxed text-white/70">{description}</p>
+							) : null}
+						</div>
+						{action ? <div className="shrink-0">{action}</div> : null}
+					</div>
+				) : null}
+				{children}
+			</div>
+		</section>
+	);
+}
+
+/** A crisp white surface with subtle elevation matching landing cards. */
 export function Section({
 	title,
 	description,
@@ -94,7 +157,7 @@ export function Section({
 	return (
 		<section
 			className={cn(
-				"rounded-2xl border border-gray-200/70 bg-white dark:border-white/10 dark:bg-neutral-900",
+				"rounded-2xl border border-gray-200/75 bg-white shadow-[0_14px_38px_-28px_rgba(15,23,42,0.18)] dark:border-white/10 dark:bg-neutral-900",
 				padded && "p-6 sm:p-7 xl:p-8",
 				className,
 			)}

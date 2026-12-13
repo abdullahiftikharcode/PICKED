@@ -6,12 +6,35 @@ import { ThemeProvider } from "next-themes";
 import { Bricolage_Grotesque, Geist } from "next/font/google";
 
 export const metadata: Metadata = {
+	metadataBase: new URL(
+		process.env.NEXT_PUBLIC_APP_URL ?? "https://d27v0wcyl0feqn.cloudfront.net",
+	),
 	title: "PICKED — Does AI pick your business?",
 	description:
-		"Autonomous customer-discovery intelligence agent showing whether AI assistants recommend your local business, why competitors win, and where customers get stuck.",
-	robots: {
-		index: false,
-		follow: false,
+		"See whether ChatGPT, Gemini, and Perplexity recommend your business, why rivals win via Olostep, and where customers get stuck.",
+	openGraph: {
+		type: "website",
+		url: "/",
+		siteName: "PICKED",
+		title: "PICKED — Does AI pick your business?",
+		description:
+			"See whether ChatGPT, Gemini, and Perplexity recommend your business, why rivals win via Olostep, and where customers get stuck.",
+		images: [
+			{
+				url: "/og-image.jpg",
+				width: 1200,
+				height: 630,
+				alt: "PICKED — Does AI pick your business?",
+				type: "image/jpeg",
+			},
+		],
+	},
+	twitter: {
+		card: "summary_large_image",
+		title: "PICKED — Does AI pick your business?",
+		description:
+			"See whether ChatGPT, Gemini, and Perplexity recommend your business, why rivals win via Olostep, and where customers get stuck.",
+		images: ["/og-image.jpg"],
 	},
 	icons: appIcons,
 };

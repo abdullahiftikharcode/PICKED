@@ -2,6 +2,7 @@
 
 import {
 	AnswerStrip,
+	EnginePanel,
 	Page,
 	PageIntro,
 	Section,
@@ -11,6 +12,8 @@ import {
 	type Tone,
 	Verdict,
 } from "@/components/picked/primitives";
+import { LiveScanBanner, RunScanButton } from "@/components/picked/scan-controls";
+import { useWorkspaceMode, withWorkspaceBase } from "@/components/picked/workspace-mode";
 import { EmptyResearchState } from "@/components/empty-research-state";
 import type { PickedActionItem, PickedBundle, PickedPlatformComparison } from "@/lib/picked/types";
 import { Button } from "@picked/ui";
@@ -283,8 +286,16 @@ export function OverviewClient({ bundle }: { bundle: PickedBundle }) {
 	const journeyLine =
 		journey?.headline ?? journey?.plain?.headline ?? journey?.plain?.friction?.[0] ?? journey?.frictionPoints?.[0];
 
+	const { isDemo, basePath, sessionUser } = useWorkspaceMode();
+	const linkTo = (href: string) => withWorkspaceBase(basePath, href);
+	const needsCustomSetup =
+		!isDemo &&
+		Boolean(sessionUser?.businessName) &&
+		sessionUser?.businessName?.trim().toLowerCase() !== business.name.trim().toLowerCase();
+
 	const intro = (
 		<PageIntro
+			eyebrow={isDemo ? "SMASH live demo · AI discovery overview" : "Your workspace · AI discovery overview"}
 			title={hasResearch && total ? `AI recommends ${business.name} in ${rec} of ${total} answers` : `Does AI pick ${business.name}?`}
 			summary={
 				hasResearch
@@ -300,14 +311,21 @@ export function OverviewClient({ bundle }: { bundle: PickedBundle }) {
 							size="sm"
 							className={cn("h-9 rounded-md shadow-none ring-1 ring-gray-200 ring-inset hover:shadow-none dark:ring-white/10", FOCUS)}
 						>
-							<Link href="/ai-discovery">See every answer</Link>
+							<Link href={linkTo("/ai-discovery")}>See every answer</Link>
 						</Button>
 					) : null}
-					<Button asChild size="sm" className={cn("h-9 rounded-md shadow-none hover:shadow-none", FOCUS)}>
-						<Link href={hasResearch ? "/why-you-lost" : "/monitoring"}>
-							{hasResearch ? "See why you lost" : "Set up an audit"}
+					<Button asChild variant="outline" size="sm" className={cn("h-9 rounded-md shadow-none ring-1 ring-gray-200 ring-inset hover:shadow-none dark:ring-white/10", FOCUS)}>
+						<Link href={hasResearch ? linkTo("/why-you-lost") : isDemo ? "/signup" : "/onboarding"}>
+							{hasResearch ? "See why you lost" : isDemo ? "Audit your business" : "Set up an audit"}
 						</Link>
 					</Button>
+					{isDemo ? (
+						<Button asChild size="sm" className={cn("h-9 rounded-full px-4", FOCUS)}>
+							<Link href="/signup">Audit your business</Link>
+						</Button>
+					) : (
+						<RunScanButton label="Run fresh scan" className="h-9" />
+					)}
 				</>
 			}
 		/>
@@ -319,7 +337,7 @@ export function OverviewClient({ bundle }: { bundle: PickedBundle }) {
 				{intro}
 				<EmptyResearchState
 					kind="overview"
-					businessName={business.id !== "unconfigured" ? business.name : undefined}
+					businessName={business.name && business.name !== "Your Business" ? business.name : undefined}
 				/>
 			</Page>
 		);
@@ -330,12 +348,28 @@ export function OverviewClient({ bundle }: { bundle: PickedBundle }) {
 		questionIds,
 		questionText,
 		animate: true,
-		hrefFor: (engine: string, queryId: string) => `/ai-discovery#answer-${engine}-${queryId}`,
+		hrefFor: (engine: string, queryId: string) => `${linkTo("/ai-discovery")}#answer-${engine}-${queryId}`,
 	};
 
 	return (
 		<Page>
 			{intro}
+			{needsCustomSetup && sessionUser?.businessName ? (
+				<EnginePanel
+					eyebrow="Your account workspace"
+					title={`Ready to audit ${sessionUser.businessName}?`}
+					description={`You are signed in as ${sessionUser.name}. Currently displaying the ${business.name} reference audit below until you launch your first scan for ${sessionUser.businessName}.`}
+					action={
+						<Button
+							asChild
+							className="h-9 rounded-full bg-emerald-500 px-4 text-xs font-semibold text-emerald-950 hover:bg-emerald-400"
+						>
+							<Link href="/onboarding">Configure &amp; scan {sessionUser.businessName}</Link>
+						</Button>
+					}
+				/>
+			) : null}
+			{!isDemo ? <LiveScanBanner /> : null}
 
 			{/* Hero: the three numbers, then every AI answer as one tile with the questions beside it. */}
 			<Section>
@@ -429,7 +463,7 @@ export function OverviewClient({ bundle }: { bundle: PickedBundle }) {
 								Seen by a test shopper: {journey?.personaName ?? bundle.personas[0]?.name ?? "a customer"}
 							</p>
 							<div className="mt-2">
-								<Link href="/customer-journey" className={LINK}>
+								<Link href={linkTo("/customer-journey")} className={LINK}>
 									See the customer journey
 								</Link>
 							</div>
@@ -464,7 +498,7 @@ export function OverviewClient({ bundle }: { bundle: PickedBundle }) {
 							{fileCount || topAction.selfServeUrl ? (
 								<div className="mt-2 flex flex-wrap items-center gap-x-5">
 									{fileCount ? (
-										<Link href="/fix-kit#files" className={LINK}>
+										<Link href={linkTo("/fix-kit#files")} className={LINK}>
 											Get the {fileCount} ready file{fileCount === 1 ? "" : "s"}
 										</Link>
 									) : null}
@@ -515,7 +549,7 @@ export function OverviewClient({ bundle }: { bundle: PickedBundle }) {
 							) : null}
 
 							<div className="mt-auto pt-3">
-								<Link href="/fix-kit" className={LINK}>
+								<Link href={linkTo("/fix-kit")} className={LINK}>
 									See all {actions.length} fixes
 								</Link>
 							</div>
@@ -542,7 +576,7 @@ export function OverviewClient({ bundle }: { bundle: PickedBundle }) {
 							The fixes are on platforms you already manage: your delivery listing, your Google reviews and your
 							website.
 						</p>
-						<Link href="/fix-kit" className={cn(LINK, "shrink-0")}>
+						<Link href={linkTo("/fix-kit")} className={cn(LINK, "shrink-0")}>
 							See what to fix
 						</Link>
 					</div>

@@ -1,4 +1,5 @@
-import { Chip, Page, PageIntro, Provenance, Section, SourceLink, Stat, Verdict, domainOf } from "@/components/picked/primitives";
+import { Chip, EnginePanel, Page, PageIntro, Provenance, Section, SourceLink, Stat, Verdict, domainOf } from "@/components/picked/primitives";
+import { withWorkspaceBase } from "@/lib/picked/routes";
 import type { Tone } from "@/components/picked/primitives";
 import type {
 	PickedActionItem,
@@ -399,14 +400,14 @@ function OwnerReport() {
 	);
 }
 
-function NoKit() {
+function NoKit({ basePath = "" }: { basePath?: string }) {
 	return (
 		<Section
 			title="Ready files are not built yet"
 			description="The pipeline builds them: Olostep maps your website, reads your product pages and your delivery listing, then turns the menu into files you can publish. Run the pipeline on Setup & monitoring and they appear here."
 		>
 			<Link
-				href="/monitoring"
+				href={withWorkspaceBase(basePath, "/monitoring")}
 				className={`inline-flex h-9 items-center rounded-md bg-gray-950 px-3.5 text-sm font-medium text-white transition-colors hover:bg-gray-800 dark:bg-white dark:text-gray-950 dark:hover:bg-gray-200 ${FOCUS}`}
 			>
 				Go to Setup & monitoring
@@ -415,7 +416,15 @@ function NoKit() {
 	);
 }
 
-export function FixKitView({ bundle }: { bundle: PickedBundle }) {
+export function FixKitView({
+	bundle,
+	basePath = "",
+	isDemo = false,
+}: {
+	bundle: PickedBundle;
+	basePath?: string;
+	isDemo?: boolean;
+}) {
 	const actions = bundle.actions ?? [];
 	const kit = bundle.fixKit;
 	const fixList = actions.length > 0 ? <FixList actions={actions} fileCount={kit?.files.length ?? 0} /> : null;
@@ -424,6 +433,7 @@ export function FixKitView({ bundle }: { bundle: PickedBundle }) {
 		return (
 			<Page>
 				<PageIntro
+					eyebrow={isDemo ? "SMASH demo · AI fix kit" : "AI fix kit & action plan"}
 					title="What to fix"
 					actions={<OwnerReport />}
 					summary={
@@ -433,7 +443,7 @@ export function FixKitView({ bundle }: { bundle: PickedBundle }) {
 					}
 				/>
 				{fixList}
-				<NoKit />
+				<NoKit basePath={basePath} />
 			</Page>
 		);
 	}
@@ -470,7 +480,18 @@ export function FixKitView({ bundle }: { bundle: PickedBundle }) {
 
 	return (
 		<Page>
-			<PageIntro title="What to fix" summary={intro(kit, items.length, actions.length)} actions={<OwnerReport />} />
+			<PageIntro
+				eyebrow={isDemo ? "SMASH demo · AI fix kit" : "AI fix kit & action plan"}
+				title="What to fix"
+				summary={intro(kit, items.length, actions.length)}
+				actions={<OwnerReport />}
+			/>
+
+			<EnginePanel
+				eyebrow="Olostep menu & schema builder"
+				title={`${kit.files.length} publish-ready files built from ${count(items.length)} menu items`}
+				description={`Olostep crawled ${ownDomain} and rescued priced menu items from ${source.domain} so AI crawlers can read every dish without JavaScript.`}
+			/>
 
 			{fixList}
 

@@ -1,13 +1,15 @@
-import { readAllStageChecks } from "@/lib/picked/load-bundle";
+import { readAllStageChecks, readUserStageChecks } from "@/lib/picked/load-bundle";
+import { getPickedSession } from "@/lib/picked/local-auth";
 import { getRunState, startPipeline } from "@/lib/picked/pipeline";
 import { NextResponse } from "next/server";
 
 export const dynamic = "force-dynamic";
 
 export async function GET() {
+	const sessionUser = await getPickedSession();
 	return NextResponse.json({
 		...getRunState(),
-		stageChecks: readAllStageChecks(),
+		stageChecks: sessionUser ? readUserStageChecks(sessionUser) : readAllStageChecks(),
 	});
 }
 

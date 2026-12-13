@@ -1,5 +1,6 @@
 import fs from "node:fs";
 import path from "node:path";
+import type { PickedSessionUser } from "./local-auth";
 import type {
 	PickedBundle,
 	PickedBusiness,
@@ -128,6 +129,87 @@ export function loadPickedBundle(): PickedBundle {
 		customerJourneys: [],
 		actions: [],
 	};
+}
+
+export function emptyUserBundle(sessionUser?: PickedSessionUser | null): PickedBundle {
+	return {
+		generatedAt: "",
+		business: {
+			id: "unconfigured",
+			name: sessionUser?.businessName?.trim() || "Your Business",
+			websiteUrl: sessionUser?.websiteUrl?.trim() || "",
+			category: "",
+			city: sessionUser?.city?.trim() || "",
+			neighborhood: "",
+			description: "",
+			competitors: [],
+		},
+		personas: [],
+		queries: [],
+		overview: {
+			aiVisibilityPct: 0,
+			mentionRatePct: 0,
+			recommendedCount: 0,
+			totalQueries: 0,
+			averagePosition: null,
+			topCompetitor: null,
+			whatsHappening: "",
+			topAction: null,
+		},
+		competitors: [],
+		aiResults: [],
+		olostep: {
+			map: null,
+			searchesCount: 0,
+			answersCount: 0,
+			scrapesCount: 0,
+			evidence: [],
+			gapExplanations: [],
+		},
+		customerJourneys: [],
+		actions: [],
+		fixKit: null,
+	};
+}
+
+function isDemoSmashBundle(bundle: PickedBundle): boolean {
+	const id = bundle.business.id?.trim().toLowerCase() ?? "";
+	const name = bundle.business.name?.trim().toLowerCase() ?? "";
+	return id === "smash" || id === "smash-lahore" || name === "smash";
+}
+
+/**
+ * Loads the signed-in user's workspace bundle. Never exposes the public SMASH demo
+ * data to newly signed-up accounts unless their own business matches the audited run.
+ */
+export function loadUserBundle(sessionUser: PickedSessionUser | null): PickedBundle {
+	if (!sessionUser) return emptyUserBundle(null);
+	const bundle = loadPickedBundle();
+	const userBiz = sessionUser.businessName?.trim().toLowerCase() ?? "";
+
+	if (isDemoSmashBundle(bundle) && userBiz !== "smash") {
+		return emptyUserBundle(sessionUser);
+	}
+	if (userBiz && bundle.business.name.trim().toLowerCase() !== userBiz) {
+		return emptyUserBundle(sessionUser);
+	}
+	return bundle;
+}
+
+export function readUserStageChecks(sessionUser: PickedSessionUser | null): StageCheckStatus[] {
+	const bundle = loadUserBundle(sessionUser);
+	if (bundle.business.id === "unconfigured") {
+		return [
+			{ stage: "01_business-and-intents", label: "Your business", passed: false, summary: "Ready for setup" },
+			{ stage: "02_ai-discovery", label: "Ask AI", passed: false, summary: "Not run yet" },
+			{ stage: "03_olostep-investigation", label: "Read the sites AI uses", passed: false, summary: "Not run yet" },
+			{ stage: "04_customer-journey", label: "Test your website", passed: false, summary: "Not run yet" },
+			{ stage: "05_fix-kit", label: "Build the fix files", passed: false, summary: "Built when a listing with prices is found" },
+			{ stage: "05_action-plan-and-dashboard", label: "Write the plan", passed: false, summary: "Not run yet" },
+			{ stage: "06_monitoring-and-alerts", label: "WhatsApp report", passed: false, summary: "Not sent yet" },
+		];
+	}
+	return readAllStageChecks();
 }
 
 export interface StageCheckStatus {
