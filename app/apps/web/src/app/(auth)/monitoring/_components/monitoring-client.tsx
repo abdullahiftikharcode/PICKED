@@ -32,6 +32,7 @@ import {
 	Loader2,
 	RefreshCw,
 } from "lucide-react";
+import { useSafeSearchParams } from "@/lib/navigation/use-safe-search-params";
 import { useRouter } from "next/navigation";
 import {
 	ResultsOverTime,
@@ -318,15 +319,19 @@ export function MonitoringClient({
 	initialAuditSummary: AuditSummary;
 }) {
 	const router = useRouter();
+	const searchParams = useSafeSearchParams();
+	const prefillName = searchParams.get("prefillName") ?? "";
+	const prefillUrl = searchParams.get("prefillUrl") ?? "";
+	const prefillCity = searchParams.get("prefillCity") ?? "";
 
 	// Business & Intent Setup state
-	const [name, setName] = useState(initialBusiness.name);
-	const [websiteUrl, setWebsiteUrl] = useState(initialBusiness.websiteUrl);
+	const [name, setName] = useState(prefillName || initialBusiness.name);
+	const [websiteUrl, setWebsiteUrl] = useState(prefillUrl || initialBusiness.websiteUrl);
 	const [category, setCategory] = useState(initialBusiness.category);
 	const [neighborhood, setNeighborhood] = useState(
-		initialBusiness.neighborhood ?? "",
+		prefillName ? "" : (initialBusiness.neighborhood ?? ""),
 	);
-	const [city, setCity] = useState(initialBusiness.city);
+	const [city, setCity] = useState(prefillCity || initialBusiness.city);
 	const [competitorsText, setCompetitorsText] = useState(
 		initialBusiness.competitors.join(", "),
 	);
@@ -1049,7 +1054,13 @@ export function MonitoringClient({
 			</Section>
 
 			{/* 3. Setup: business, walkthrough persona, customer questions */}
+			<div id="business-setup" className="scroll-mt-6">
 			<Section>
+				{prefillName ? (
+					<div className="mb-5 rounded-xl border border-emerald-200 bg-emerald-50/70 px-4 py-3 text-sm text-emerald-900 dark:border-emerald-500/30 dark:bg-emerald-500/10 dark:text-emerald-200">
+						Your business details for <strong>{prefillName}</strong> are pre-filled below. Adjust your questions and click <strong>Save changes</strong> followed by <strong>Run fresh audit</strong> to test it live.
+					</div>
+				) : null}
 				<SectionHead
 					title="Business setup"
 					description="Your business profile, local competitors, the customer the website walkthrough plays, and the questions PICKED asks AI assistants."
@@ -1209,6 +1220,7 @@ export function MonitoringClient({
 					</div>
 				</div>
 			</Section>
+			</div>
 
 			{/* 4. AI assistants the audit asks */}
 			<div id="ai-assistants" className="scroll-mt-6">

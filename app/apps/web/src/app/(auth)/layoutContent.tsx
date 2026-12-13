@@ -1,6 +1,7 @@
 "use client";
 
 import { AppSidebar, formatAuditDate } from "@/components/app-sidebar";
+import type { PickedSessionUser } from "@/lib/picked/local-auth";
 import type { PickedBusiness } from "@/lib/picked/types";
 import { SidebarTrigger } from "@picked/ui";
 
@@ -10,10 +11,12 @@ const FOCUS =
 export default function LayoutContent({
 	children,
 	business,
+	sessionUser,
 	auditMeta,
 }: {
 	children: React.ReactNode;
 	business: PickedBusiness;
+	sessionUser?: PickedSessionUser | null;
 	auditMeta: {
 		generatedAt: string;
 		totalQueries: number;
@@ -24,7 +27,7 @@ export default function LayoutContent({
 
 	return (
 		<div className="web-app-shell">
-			<AppSidebar business={business} auditMeta={auditMeta} />
+			<AppSidebar business={business} sessionUser={sessionUser} auditMeta={auditMeta} />
 			<main className="web-app-main">
 				<header className="web-app-header h-12 justify-between gap-3 bg-stone-50/90 py-0 pr-4 sm:py-0 sm:pr-6 dark:bg-neutral-950/90">
 					<div className="flex min-w-0 items-center gap-2">

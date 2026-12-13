@@ -1,5 +1,6 @@
 "use client";
 
+import type { PickedSessionUser } from "@/lib/picked/local-auth";
 import type { PickedBusiness } from "@/lib/picked/types";
 import {
 	Sidebar,
@@ -66,9 +67,11 @@ function isActive(pathname: string | null, url: string): boolean {
 
 export function AppSidebar({
 	business,
+	sessionUser,
 	auditMeta,
 }: {
 	business: PickedBusiness;
+	sessionUser?: PickedSessionUser | null;
 	auditMeta: {
 		generatedAt: string;
 		totalQueries: number;
@@ -86,13 +89,13 @@ export function AppSidebar({
 	return (
 		<Sidebar className="flex h-full min-h-full flex-col self-stretch bg-white dark:bg-neutral-950">
 			<SidebarHeader className="gap-0 px-3 pt-4 pb-2">
-				<div className="flex items-center gap-2.5 px-2">
+				<Link href="/" className="flex items-center gap-2.5 rounded-md px-2 py-0.5 hover:bg-stone-100/70 dark:hover:bg-white/5">
 					<img src="/logo.png" alt="" className="size-6 shrink-0 rounded-md object-cover" />
 					<div className="min-w-0 leading-tight">
 						<p className="text-sm font-semibold tracking-tight text-gray-950 dark:text-gray-50">PICKED</p>
 						<p className="truncate text-xs text-gray-500 dark:text-gray-400">Does AI pick your business?</p>
 					</div>
-				</div>
+				</Link>
 
 				<div className="mt-5 flex min-w-0 items-center gap-2.5 border-y border-gray-100 px-2 py-3 dark:border-white/10">
 					{favicon && !faviconFailed ? (
@@ -163,12 +166,49 @@ export function AppSidebar({
 				</SidebarGroup>
 			</SidebarContent>
 
-			<SidebarFooter className="px-5 pt-2 pb-5">
+			<SidebarFooter className="space-y-3 border-t border-gray-100 px-5 pt-3.5 pb-5 dark:border-white/10">
 				<div className="space-y-0.5 text-xs leading-relaxed text-gray-500 tabular-nums dark:text-gray-400">
 					<p>
 						{auditMeta.totalQueries} AI answers, {auditMeta.evidenceCount} verified sources
 					</p>
 				</div>
+				{sessionUser ? (
+					<div className="flex items-center justify-between gap-2 text-xs">
+						<div className="min-w-0">
+							<p className="truncate font-medium text-gray-900 dark:text-gray-100">{sessionUser.name}</p>
+							<p className="truncate text-gray-500 dark:text-gray-400">{sessionUser.email}</p>
+						</div>
+						<button
+							type="button"
+							onClick={async () => {
+								await fetch("/api/picked/auth", {
+									method: "POST",
+									headers: { "Content-Type": "application/json" },
+									body: JSON.stringify({ action: "signout" }),
+								});
+								window.location.href = "/";
+							}}
+							className="shrink-0 rounded-md px-2 py-1 font-medium text-gray-600 hover:bg-stone-100 hover:text-gray-950 dark:text-gray-400 dark:hover:bg-white/10 dark:hover:text-white"
+						>
+							Sign out
+						</button>
+					</div>
+				) : (
+					<div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs">
+						<Link
+							href="/signup"
+							className="font-medium text-gray-900 underline decoration-gray-300 underline-offset-4 hover:decoration-gray-900 dark:text-gray-100"
+						>
+							Audit your business
+						</Link>
+						<Link
+							href="/login"
+							className="text-gray-500 hover:text-gray-900 dark:text-gray-400 dark:hover:text-white"
+						>
+							Sign in
+						</Link>
+					</div>
+				)}
 			</SidebarFooter>
 		</Sidebar>
 	);

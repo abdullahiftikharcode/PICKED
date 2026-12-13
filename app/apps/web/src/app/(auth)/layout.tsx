@@ -1,6 +1,7 @@
 import "../../styles/globals.css";
 import { appIcons } from "@/lib/app-metadata";
 import { loadPickedBundle } from "@/lib/picked/load-bundle";
+import { getPickedSession } from "@/lib/picked/local-auth";
 import { SidebarProvider } from "@picked/ui";
 import type { Metadata } from "next";
 import { cookies } from "next/headers";
@@ -23,11 +24,13 @@ export default async function PickedShellLayout({
 	const cookieStore = await cookies();
 	const defaultOpen = cookieStore.get("sidebar_state")?.value !== "false";
 	const bundle = loadPickedBundle();
+	const sessionUser = await getPickedSession();
 
 	return (
 		<SidebarProvider defaultOpen={defaultOpen}>
 			<LayoutContent
 				business={bundle.business}
+				sessionUser={sessionUser}
 				auditMeta={{
 					generatedAt: bundle.generatedAt,
 					totalQueries: bundle.overview.totalQueries,
