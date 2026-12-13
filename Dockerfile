@@ -20,6 +20,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     libxkbcommon0 libxcomposite1 libxdamage1 libxfixes3 libxrandr2 \
     libgbm1 libasound2 libpangocairo-1.0-0 libpango-1.0-0 libcairo2 \
     libgtk-3-0 libdbus-glib-1-2 libx11-xcb1 libxt6 libxshmfence1 \
+    libatomic1 \
     fonts-noto-core fonts-noto-color-emoji \
   && rm -rf /var/lib/apt/lists/* \
   && corepack enable \

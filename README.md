@@ -104,7 +104,7 @@ stages/03_olostep-investigation/output/
 | `client.scrapes.create`, fix kit check | Can a machine see a price on the website's own product pages? | Two product pages gave 371 and 463 characters of text and no price (`scrape_j8k02mb725u2`, `scrape_leh6d2fs5vzn`). The Foodpanda listing has all 47 items with prices, so the fix kit publishes that menu as JSON-LD, `llms.txt` and a plain menu page. |
 | Parser `@olostep/chatgpt-results`, live | "Ask ChatGPT live" on the dashboard. | "What are the best smash burgers in Gulberg Lahore?" answered in 26 s: SMASH recommended #2 after Zoro Burger (`scrape_00xbfx2h756x`). |
 
-PICKED asks from the business's own country (`countryCode` in `business.json`, or `--country=PK`), because a customer in Lahore sees different answers than one in the US. When a parser fails an item, Olostep doesn't charge for it, so PICKED resubmits failed items in a fresh batch (`--olostep-retries=N`, default 1).
+PICKED can ask from the business's own country (`countryCode` in `business.json`, or `--country=PK`), because a customer in Lahore can see different answers than one in the US. The SMASH run used Olostep's default country, the US. When a parser fails an item, Olostep doesn't charge for it, so PICKED resubmits failed items in a fresh batch (`--olostep-retries=N`, default 1).
 
 Every gap card on the dashboard's **Why you lost** screen links to a `sourceUrl` that PICKED checks against the URLs Olostep actually returned, with the `collectedAt` time. Interpretations are worded as "Likely reason" because a source suggests a cause but doesn't prove it. Open any answer on the **AI discovery** screen to see how it was collected (Olostep or the signed-in browser) and the web searches ChatGPT ran before answering.
 
@@ -113,7 +113,7 @@ Every gap card on the dashboard's **Why you lost** screen links to a `sourceUrl`
 - **Tested on one business so far** (SMASH, Gulberg, Lahore). The business, rivals, city and questions are set on Setup & monitoring, so another business needs new settings, not new code.
 - **The weekly check runs inside the PICKED server.** It runs only while PICKED is running, in Docker or as the dashboard. Each check uses about 110 Olostep credits.
 - **Perplexity:** Olostep's parser failed 5 of the 6 questions in this run, without charging for them. Those answers came from a signed-in browser, and the dashboard labels each one.
-- **AI answers vary** between runs and by country. PICKED asks from Pakistan (`countryCode`), the way a customer in Lahore would.
+- **AI answers vary** between runs and by country. The SMASH run asked from the US, Olostep's default. Set `countryCode` to `PK` in `business.json` to ask the way a customer in Lahore would.
 - **Running PICKED needs Docker and API keys** (Olostep, plus Gemini or OpenAI). The owner needs neither: they get the report page and the WhatsApp message.
 
 ---
