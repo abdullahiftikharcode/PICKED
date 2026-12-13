@@ -11,6 +11,7 @@ import {
 	type Tone,
 	Verdict,
 } from "@/components/picked/primitives";
+import { LiveScanBanner, RunScanButton } from "@/components/picked/scan-controls";
 import { EmptyResearchState } from "@/components/empty-research-state";
 import type { PickedActionItem, PickedBundle, PickedPlatformComparison } from "@/lib/picked/types";
 import { Button } from "@picked/ui";
@@ -303,11 +304,12 @@ export function OverviewClient({ bundle }: { bundle: PickedBundle }) {
 							<Link href="/ai-discovery">See every answer</Link>
 						</Button>
 					) : null}
-					<Button asChild size="sm" className={cn("h-9 rounded-md shadow-none hover:shadow-none", FOCUS)}>
-						<Link href={hasResearch ? "/why-you-lost" : "/monitoring"}>
+					<Button asChild variant="outline" size="sm" className={cn("h-9 rounded-md shadow-none ring-1 ring-gray-200 ring-inset hover:shadow-none dark:ring-white/10", FOCUS)}>
+						<Link href={hasResearch ? "/why-you-lost" : "/onboarding"}>
 							{hasResearch ? "See why you lost" : "Set up an audit"}
 						</Link>
 					</Button>
+					<RunScanButton label="Run fresh scan" className="h-9" />
 				</>
 			}
 		/>
@@ -336,6 +338,7 @@ export function OverviewClient({ bundle }: { bundle: PickedBundle }) {
 	return (
 		<Page>
 			{intro}
+			<LiveScanBanner />
 
 			{/* Hero: the three numbers, then every AI answer as one tile with the questions beside it. */}
 			<Section>

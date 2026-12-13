@@ -19,6 +19,7 @@ import {
 	ArrowUpRight,
 	Compass,
 	LayoutGrid,
+	PlusCircle,
 	Route,
 	SearchCheck,
 	SlidersHorizontal,
@@ -34,6 +35,7 @@ const NAV_ITEMS = [
 	{ title: "Why you lost", url: "/why-you-lost", icon: SearchCheck },
 	{ title: "What to fix", url: "/fix-kit", icon: Wrench },
 	{ title: "Customer journey", url: "/customer-journey", icon: Route },
+	{ title: "New business audit", url: "/onboarding", icon: PlusCircle },
 	{ title: "Setup & monitoring", url: "/monitoring", icon: SlidersHorizontal },
 ];
 
