@@ -17,11 +17,11 @@
 It asks **ChatGPT**, **Perplexity**, and **Gemini** real local buyer questions through **Olostep**, reads every cited directory and website page with Olostep (`Map`, `Search`, `Answer`, `Scrape`, `Crawl`, and `Batch`), and walks your website in an observer-only browser to catch checkout friction. Tested on **SMASH** in Gulberg, Lahore, AI recommended SMASH in 7 of 18 answers vs. Zoro Burger's 12—because `smashlahore.pk` exposed just 212 crawlable characters and hid prices behind a modal while `mulk.pk` and `foodpanda.pk` drove the AI answers.
 
 <p align="center">
-  <a href="https://github.com/abdullahiftikharcode/PICKED/releases/download/v1.0.0/picked.mp4">
-    <img src="assets/demo.gif" alt="PICKED walkthrough showing the Overview answer strip, Why you lost comparison, Customer journey friction, and Fix kit" width="840">
+  <a href="https://www.linkedin.com/feed/update/urn:li:ugcPost:7537777822707228672">
+    <img src="assets/demo-cover.jpg" alt="Watch the 2m12s PICKED product demo on LinkedIn — Does AI pick your business?" width="780">
   </a>
   <br>
-  <sub>Click the preview for the full 2m12s narrated walkthrough (<a href="https://github.com/abdullahiftikharcode/PICKED/releases/download/v1.0.0/picked.mp4"><code>picked.mp4</code></a> · <a href="https://x.com/abdullahcodex/status/2132012109865316455?a=FzdysJcj-FpUCtPPgOQ&s=20">X</a> · <a href="https://lnkd.in/p/d22UTpd9">LinkedIn</a>) or try the <a href="http://picked-alb-158748052.ap-southeast-2.elb.amazonaws.com">Live Deployment</a>.</sub>
+  <sub>Click to watch the 2m12s demo on <a href="https://www.linkedin.com/feed/update/urn:li:ugcPost:7537777822707228672">LinkedIn</a> · <a href="https://x.com/abdullahcodex/status/2132012109865316455?a=FzdysJcj-FpUCtPPgOQ&s=20">X</a> · <a href="https://github.com/abdullahiftikharcode/PICKED/releases/download/v1.0.0/picked.mp4">Download HD MP4 (<code>picked.mp4</code>)</a> · <a href="http://picked-alb-158748052.ap-southeast-2.elb.amazonaws.com">Live App</a></sub>
 </p>
 
 **Why an owner should care today.** AI recommendations are built from pages owners already know: in the SMASH run, `foodpanda.pk` appeared in 10 of 18 answers and `mulk.pk` (quoting Google reviews) appeared in 11. Two of the three fixes in SMASH's action plan require no developer at all.
