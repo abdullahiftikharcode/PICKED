@@ -1,7 +1,7 @@
 import { ProvidersScreen } from "@/components/providers-screen";
 import { env } from "@/env";
 import { getPostProvidersContinuePath } from "@/lib/auth/redirect";
-import { getWorkspace } from "@/lib/workspace/getWorkspace";
+import { redirectInLocalMode } from "@/lib/picked/local-redirect";
 import { resolveAppMode } from "@picked/types";
 
 export default async function ProvidersPage({
@@ -9,8 +9,12 @@ export default async function ProvidersPage({
 }: {
 	searchParams?: Promise<{ next?: string; onboarding?: string }>;
 }) {
+	// Local mode signs in to the AI apps from Setup & monitoring; this page needs the database.
+	redirectInLocalMode("/monitoring");
 	let workspace = null;
 	try {
+		// Loaded here, after the local-mode redirect: the workspace module needs the database.
+		const { getWorkspace } = await import("@/lib/workspace/getWorkspace");
 		workspace = await getWorkspace();
 	} catch {
 		workspace = null;
