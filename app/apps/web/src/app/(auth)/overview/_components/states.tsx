@@ -1,129 +1,166 @@
-import {
-	Button,
-	EmptyStatePanel,
-	Skeleton,
-	WorkspaceRequiredState,
-} from "@picked/ui";
-import { BarChart3, Building2, Link2, Trophy, Users } from "lucide-react";
-import Link from "next/link";
-
-const DASHBOARD_SKELETON_KEYS = [
-	"dashboard-skeleton-a",
-	"dashboard-skeleton-b",
-	"dashboard-skeleton-c",
-	"dashboard-skeleton-d",
-] as const;
-
-export function DashboardSkeleton() {
-	return (
-		<div className="web-page-wide">
-			<div className="web-page-wide-inner py-4">
-				<div className="space-y-6">
-					<div className="flex items-center gap-3">
-						<Skeleton className="h-9 w-44 rounded-[var(--app-radius)]" />
-						<Skeleton className="h-9 w-44 rounded-[var(--app-radius)]" />
-						<Skeleton className="h-9 w-40 rounded-[var(--app-radius)]" />
-					</div>
-
-					<div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
-						{DASHBOARD_SKELETON_KEYS.map((key) => (
-							<div
-								key={key}
-								className="rounded-[var(--app-radius)] border border-gray-100/80 bg-white p-4 dark:border-gray-800 dark:bg-neutral-950"
-							>
-								<Skeleton className="h-3 w-20 rounded" />
-								<Skeleton className="mt-4 h-8 w-24 rounded" />
-								<Skeleton className="mt-3 h-3 w-40 rounded" />
-							</div>
-						))}
-					</div>
-
-					<div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-						<Skeleton className="h-[280px] rounded-[var(--app-radius)] sm:h-[380px] lg:h-[500px]" />
-						<Skeleton className="h-[280px] rounded-[var(--app-radius)] sm:h-[380px] lg:h-[500px]" />
-						<Skeleton className="h-[280px] rounded-[var(--app-radius)] sm:h-[380px] lg:h-[500px]" />
-					</div>
-
-					<Skeleton className="h-[200px] rounded-[var(--app-radius)] sm:h-[280px] lg:h-[360px]" />
-				</div>
-			</div>
-		</div>
-	);
-}
-
-export function NoWorkspaceState() {
-	return (
-		<WorkspaceRequiredState
-			icon={Building2}
-			title="Pick a Workspace"
-			description="Open a workspace to see your brand dashboard."
-		/>
-	);
-}
-
-export function EmptyState({ workspaceId }: { workspaceId: string }) {
-	return (
-		<EmptyStatePanel
-			icon={BarChart3}
-			title="Your Visibility Dashboard Starts Here"
-			description="Run your first prompts to unlock rank, presence, sources, and competitor signals."
-			examplesLabel="What this dashboard unlocks"
-			examples={[
-				{ icon: Trophy, label: "Average rank across providers" },
-				{ icon: Link2, label: "Top source signals" },
-				{ icon: Users, label: "Top competitor signals" },
-			]}
-			action={
-				<Button asChild>
-					<Link href={`/prompts?workspace=${workspaceId}`}>Open Prompts</Link>
-				</Button>
-			}
-		/>
-	);
-}
-
-export function FilteredDashboardState({
-	workspaceId,
-	modelFilter,
-}: {
-	workspaceId: string;
-	modelFilter: string;
-}) {
-	const isModelSpecific = modelFilter !== "All Models";
-
-	return (
-		<EmptyStatePanel
-			eyebrow="No matching dashboard data"
-			title={
-				isModelSpecific
-					? "No data available for this model"
-					: "No data available for the selected filters"
-			}
-			description={
-				isModelSpecific
-					? "Try another model or run prompts across this model to populate the dashboard."
-					: "Try another model or time range to populate the dashboard."
-			}
-			action={
-				<Button asChild>
-					<Link href={`/prompts?workspace=${workspaceId}`}>Open Prompts</Link>
-				</Button>
-			}
-		/>
-	);
-}
-
-export function NoAnalysisState({ workspaceId }: { workspaceId: string }) {
-	return (
-		<EmptyStatePanel
-			eyebrow="Analysis required"
-			title="No analyzed data available yet"
-			description="Run prompts and analysis to populate the dashboard."
-			action={
-				<Button asChild>
-					<Link href={`/prompts?workspace=${workspaceId}`}>Go to Prompts</Link>
-				</Button>
-			}
-		/>
-	);
-}
+import {
+	PANEL,
+	Page,
+	StatRow,
+	buttonClass,
+} from "@/components/picked/primitives";
+import { Skeleton } from "@picked/ui";
+import { cn } from "@picked/utils";
+import Link from "next/link";
+import type { ReactNode } from "react";
+
+/**
+ * Loading and empty states for the overview, in the same panel system as the page:
+ * one sentence of what happened, then the next action.
+ */
+
+function StatePanel({
+	title,
+	children,
+	action,
+}: { title: string; children: ReactNode; action?: ReactNode }) {
+	return (
+		<section className={cn(PANEL, "px-6 py-10 sm:px-10 sm:py-14")}>
+			<div className="max-w-[34rem] space-y-2">
+				<h2 className="font-display text-[1.375rem] leading-snug font-semibold tracking-[-0.025em] text-balance text-gray-950 dark:text-gray-50">
+					{title}
+				</h2>
+				<p className="text-[0.9375rem] leading-relaxed text-pretty text-gray-600 dark:text-gray-400">
+					{children}
+				</p>
+			</div>
+			{action ? (
+				<div className="mt-6 flex flex-wrap items-center gap-2">{action}</div>
+			) : null}
+		</section>
+	);
+}
+
+const STAT_KEYS = ["stat-a", "stat-b", "stat-c"] as const;
+const ROW_KEYS = ["row-a", "row-b", "row-c"] as const;
+const TILE_KEYS = Array.from({ length: 6 }, (_, i) => `tile-${i}`);
+
+/** Same shapes as the loaded overview: intro, figures, answer grid, two panels. */
+export function DashboardSkeleton() {
+	return (
+		<Page>
+			<div className="space-y-3" aria-hidden>
+				<Skeleton className="h-10 w-full max-w-[32rem] rounded-lg" />
+				<Skeleton className="h-4 w-full max-w-[40rem] rounded" />
+			</div>
+
+			<div className={PANEL} aria-busy="true" aria-label="Loading the overview">
+				<div className="px-6 py-1 sm:px-8 sm:py-8">
+					<StatRow>
+						{STAT_KEYS.map((key) => (
+							<div key={key} className="space-y-3">
+								<Skeleton className="h-3.5 w-24 rounded" />
+								<Skeleton className="h-8 w-28 rounded-md" />
+								<Skeleton className="h-3.5 w-40 rounded" />
+							</div>
+						))}
+					</StatRow>
+				</div>
+				<div className="space-y-3 border-t border-stone-200 px-6 py-7 sm:px-8 dark:border-white/10">
+					{ROW_KEYS.map((row) => (
+						<div key={row} className="flex items-center gap-1.5">
+							<Skeleton className="mr-3 h-3.5 w-16 rounded" />
+							{TILE_KEYS.map((tile) => (
+								<Skeleton
+									key={tile}
+									className="size-7 rounded-md sm:size-10 sm:rounded-lg"
+								/>
+							))}
+						</div>
+					))}
+				</div>
+			</div>
+
+			<div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
+				<Skeleton className="h-72 rounded-2xl" />
+				<Skeleton className="h-72 rounded-2xl" />
+			</div>
+		</Page>
+	);
+}
+
+export function NoWorkspaceState() {
+	return (
+		<Page>
+			<StatePanel title="Pick a workspace">
+				The overview shows one business at a time. Choose a workspace from the
+				sidebar to see its answers.
+			</StatePanel>
+		</Page>
+	);
+}
+
+export function EmptyState({ workspaceId }: { workspaceId: string }) {
+	return (
+		<StatePanel
+			title="No answers yet"
+			action={
+				<Link
+					href={`/prompts?workspace=${workspaceId}`}
+					className={buttonClass("primary")}
+				>
+					Add your questions
+				</Link>
+			}
+		>
+			Add the questions your customers ask, then run them. Your rank, top rivals
+			and the sources AI reads will show up here.
+		</StatePanel>
+	);
+}
+
+export function FilteredDashboardState({
+	workspaceId,
+	modelFilter,
+}: {
+	workspaceId: string;
+	modelFilter: string;
+}) {
+	const isModelSpecific = modelFilter !== "All Models";
+
+	return (
+		<StatePanel
+			title={
+				isModelSpecific
+					? "No answers from this model yet"
+					: "No answers match these filters"
+			}
+			action={
+				<Link
+					href={`/prompts?workspace=${workspaceId}`}
+					className={buttonClass("secondary")}
+				>
+					Open your questions
+				</Link>
+			}
+		>
+			{isModelSpecific
+				? "Pick another model, or run your questions on this one."
+				: "Pick another model or a longer time range."}
+		</StatePanel>
+	);
+}
+
+export function NoAnalysisState({ workspaceId }: { workspaceId: string }) {
+	return (
+		<StatePanel
+			title="Answers collected, not read yet"
+			action={
+				<Link
+					href={`/prompts?workspace=${workspaceId}`}
+					className={buttonClass("primary")}
+				>
+					Open your questions
+				</Link>
+			}
+		>
+			The answers are in, but they have not been analyzed. Run the analysis to
+			fill in this overview.
+		</StatePanel>
+	);
+}

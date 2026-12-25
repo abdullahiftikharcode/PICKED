@@ -23,7 +23,8 @@ const TONE_PILL: Record<Tone, string> = {
 	good: "bg-emerald-50 text-emerald-700 ring-emerald-600/15 dark:bg-emerald-500/10 dark:text-emerald-300 dark:ring-emerald-400/20",
 	warn: "bg-amber-50 text-amber-800 ring-amber-600/15 dark:bg-amber-500/10 dark:text-amber-300 dark:ring-amber-400/20",
 	bad: "bg-rose-50 text-rose-700 ring-rose-600/15 dark:bg-rose-500/10 dark:text-rose-300 dark:ring-rose-400/20",
-	neutral: "bg-gray-50 text-gray-700 ring-gray-900/10 dark:bg-white/5 dark:text-gray-300 dark:ring-white/10",
+	neutral:
+		"bg-gray-50 text-gray-700 ring-gray-900/10 dark:bg-white/5 dark:text-gray-300 dark:ring-white/10",
 };
 
 const TONE_DOT: Record<Tone, string> = {
@@ -33,22 +34,18 @@ const TONE_DOT: Record<Tone, string> = {
 	neutral: "bg-gray-400",
 };
 
-/** Page container: matches landing stone canvas with a subtle top emerald dot wash. */
+/** Page container: same width and rhythm on every page. White canvas; panels carry the structure. */
 export function Page({ children }: { children: ReactNode }) {
 	return (
-		<div className="relative min-h-full bg-stone-50/70 dark:bg-neutral-950">
-			<div
-				aria-hidden
-				className="dots pointer-events-none absolute inset-x-0 top-0 h-32 opacity-55 [mask-image:linear-gradient(to_bottom,black,transparent)]"
-			/>
-			<div className="relative mx-auto w-full max-w-[1480px] space-y-8 px-5 pt-7 pb-14 sm:px-8 lg:px-10 xl:px-12">
+		<div className="min-h-full bg-white dark:bg-neutral-950">
+			<div className="mx-auto w-full max-w-[1120px] space-y-8 px-5 pt-8 pb-20 sm:space-y-10 sm:px-8 sm:pt-10 lg:px-12">
 				{children}
 			</div>
 		</div>
 	);
 }
 
-/** Top of a page: what this page answers, in one sentence. */
+/** Top of a page: what this page answers, in one sentence. Same type as the landing page's section titles. */
 export function PageIntro({
 	eyebrow,
 	title,
@@ -61,29 +58,30 @@ export function PageIntro({
 	actions?: ReactNode;
 }) {
 	return (
-		<header className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
-			<div className="min-w-0 space-y-2.5">
+		<header className="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
+			<div className="min-w-0 space-y-3">
 				{eyebrow ? (
-					<span className="inline-flex w-fit items-center gap-2 rounded-full border border-emerald-500/20 bg-emerald-500/10 px-3 py-1 text-xs font-medium text-emerald-800 dark:border-emerald-400/20 dark:bg-emerald-500/15 dark:text-emerald-300">
-						<EngineGlyph />
-						<span>{eyebrow}</span>
-					</span>
+					<p className="text-sm text-gray-500 dark:text-gray-400">{eyebrow}</p>
 				) : null}
-				<h1 className="font-display text-[1.85rem] leading-[1.08] font-semibold tracking-[-0.03em] text-balance text-gray-950 sm:text-[2.25rem] xl:text-[2.5rem] dark:text-gray-50">
+				<h1 className="font-display text-[2rem] leading-[1.05] font-semibold tracking-[-0.035em] text-balance text-gray-950 sm:text-[2.5rem] dark:text-gray-50">
 					{title}
 				</h1>
 				{summary ? (
-					<p className="max-w-[78ch] text-[15px] leading-relaxed text-pretty text-gray-600 lg:text-base dark:text-gray-400">
+					<p className="max-w-[62ch] text-[0.9375rem] leading-relaxed text-pretty text-gray-600 sm:text-base dark:text-gray-400">
 						{summary}
 					</p>
 				) : null}
 			</div>
-			{actions ? <div className="flex shrink-0 flex-wrap items-center gap-2">{actions}</div> : null}
+			{actions ? (
+				<div className="flex shrink-0 flex-wrap items-center gap-2">
+					{actions}
+				</div>
+			) : null}
 		</header>
 	);
 }
 
-/** Dark obsidian engine surface matching the landing page Olostep band. */
+/** Ink surface for engine moments (Olostep evidence, live ask, account and demo notices). The one dark block on a page. */
 export function EnginePanel({
 	eyebrow,
 	title,
@@ -102,21 +100,17 @@ export function EnginePanel({
 	return (
 		<section
 			className={cn(
-				"surface-engine relative overflow-hidden rounded-2xl border border-emerald-500/20 p-6 shadow-[0_24px_60px_-34px_rgba(6,78,59,0.75)] sm:p-7",
+				"relative overflow-hidden rounded-2xl bg-gray-950 p-6 text-white ring-1 ring-gray-950 sm:p-8 dark:bg-neutral-900 dark:ring-white/10",
 				className,
 			)}
 		>
-			<div
-				aria-hidden
-				className="pointer-events-none absolute -top-24 right-8 h-48 w-80 rounded-full bg-emerald-500/15 blur-[90px]"
-			/>
 			<div className="relative space-y-4">
 				{eyebrow || title || action ? (
 					<div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
 						<div className="min-w-0 space-y-1.5">
 							{eyebrow ? (
-								<p className="inline-flex items-center gap-2 text-xs font-medium text-emerald-300">
-									<EngineGlyph />
+								<p className="inline-flex items-center gap-2 text-xs font-medium text-white/60">
+									<EngineGlyph tone="white" />
 									<span>{eyebrow}</span>
 								</p>
 							) : null}
@@ -126,7 +120,9 @@ export function EnginePanel({
 								</h2>
 							) : null}
 							{description ? (
-								<p className="max-w-[74ch] text-sm leading-relaxed text-white/70">{description}</p>
+								<p className="max-w-[74ch] text-sm leading-relaxed text-white/70">
+									{description}
+								</p>
 							) : null}
 						</div>
 						{action ? <div className="shrink-0">{action}</div> : null}
@@ -138,7 +134,11 @@ export function EnginePanel({
 	);
 }
 
-/** A crisp white surface with subtle elevation matching landing cards. */
+/** Panel surface: white, hairline ring, one faint shadow. Every boxed area on every page uses this look. */
+export const PANEL =
+	"rounded-2xl bg-white ring-1 ring-stone-200 shadow-[0_1px_2px_rgb(12_10_9/0.04)] dark:bg-neutral-900 dark:ring-white/10 dark:shadow-none";
+
+/** A white surface with an optional heading row. */
 export function Section({
 	title,
 	description,
@@ -146,6 +146,7 @@ export function Section({
 	children,
 	className,
 	padded = true,
+	id,
 }: {
 	title?: ReactNode;
 	description?: ReactNode;
@@ -153,20 +154,23 @@ export function Section({
 	children: ReactNode;
 	className?: string;
 	padded?: boolean;
+	id?: string;
 }) {
 	return (
 		<section
-			className={cn(
-				"rounded-2xl border border-gray-200/75 bg-white shadow-[0_14px_38px_-28px_rgba(15,23,42,0.18)] dark:border-white/10 dark:bg-neutral-900",
-				padded && "p-6 sm:p-7 xl:p-8",
-				className,
-			)}
+			id={id}
+			className={cn(PANEL, "scroll-mt-20", padded && "p-6 sm:p-8", className)}
 		>
 			{title || action ? (
-				<div className={cn("flex items-start justify-between gap-4", padded ? "mb-5" : "px-6 pt-6 pb-4 sm:px-7 xl:px-8")}>
+				<div
+					className={cn(
+						"flex items-start justify-between gap-4",
+						padded ? "mb-6" : "px-6 pt-6 pb-4 sm:px-8 sm:pt-7",
+					)}
+				>
 					<div className="min-w-0 space-y-1">
 						{title ? (
-							<h2 className="text-base font-semibold tracking-tight text-gray-950 lg:text-[1.125rem] dark:text-gray-50">
+							<h2 className="font-display text-[1.1875rem] leading-snug font-semibold tracking-[-0.02em] text-gray-950 dark:text-gray-50">
 								{title}
 							</h2>
 						) : null}
@@ -197,18 +201,78 @@ export function Stat({
 	tone?: Tone;
 }) {
 	return (
-		<div className="min-w-0 space-y-1.5">
-			<p className="text-sm text-gray-500 lg:text-[15px] dark:text-gray-400">{label}</p>
-			<p className={cn("font-display text-[2rem] leading-none font-semibold tracking-[-0.02em] tabular-nums lg:text-[2.5rem]", TONE_TEXT[tone])}>
+		<div className="min-w-0 space-y-2">
+			<p className="text-[0.8125rem] text-gray-500 dark:text-gray-400">
+				{label}
+			</p>
+			<p
+				className={cn(
+					"font-display text-[2rem] leading-none font-semibold tracking-[-0.03em] tabular-nums",
+					TONE_TEXT[tone],
+				)}
+			>
 				{value}
 			</p>
-			{hint ? <p className="text-xs leading-relaxed text-gray-500 lg:text-sm dark:text-gray-400">{hint}</p> : null}
+			{hint ? (
+				<p className="text-[0.8125rem] leading-relaxed text-gray-500 dark:text-gray-400">
+					{hint}
+				</p>
+			) : null}
 		</div>
 	);
 }
 
+/** A row of figures separated by hairlines (columns on desktop, rows on mobile), as on the landing page. */
+export function StatRow({
+	children,
+	className,
+}: { children: ReactNode; className?: string }) {
+	return (
+		<div
+			className={cn(
+				"grid divide-y divide-stone-200 sm:auto-cols-fr sm:grid-flow-col sm:divide-x sm:divide-y-0 dark:divide-white/10",
+				"[&>*]:py-5 sm:[&>*]:px-6 sm:[&>*]:py-0 sm:[&>*:first-child]:pl-0 sm:[&>*:last-child]:pr-0",
+				className,
+			)}
+		>
+			{children}
+		</div>
+	);
+}
+
+export type ButtonVariant = "primary" | "secondary" | "ghost";
+
+const BUTTON_VARIANT: Record<ButtonVariant, string> = {
+	primary:
+		"bg-gray-950 text-white hover:bg-gray-800 disabled:hover:bg-gray-950 dark:bg-white dark:text-gray-950 dark:hover:bg-gray-200",
+	secondary:
+		"bg-white text-gray-950 ring-1 ring-inset ring-stone-300 hover:bg-stone-50 hover:ring-stone-400 dark:bg-white/5 dark:text-gray-100 dark:ring-white/15 dark:hover:bg-white/10",
+	ghost:
+		"text-gray-700 hover:bg-stone-100 hover:text-gray-950 dark:text-gray-300 dark:hover:bg-white/10 dark:hover:text-white",
+};
+
+/** Pill buttons, same as the landing page. Use for <button>, <a> and <Link> alike. */
+export function buttonClass(
+	variant: ButtonVariant = "primary",
+	size: "sm" | "md" = "md",
+	className?: string,
+): string {
+	return cn(
+		"inline-flex shrink-0 items-center justify-center gap-2 rounded-full font-medium whitespace-nowrap transition-colors duration-150",
+		"focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-solid focus-visible:outline-gray-950 dark:focus-visible:outline-white",
+		"disabled:cursor-not-allowed disabled:opacity-40 [&_svg]:size-4 [&_svg]:shrink-0",
+		size === "md" ? "h-10 px-4.5 text-sm" : "h-8 px-3.5 text-[0.8125rem]",
+		BUTTON_VARIANT[variant],
+		className,
+	);
+}
+
 /** Short status label with a colored dot. */
-export function Verdict({ tone, children, className }: { tone: Tone; children: ReactNode; className?: string }) {
+export function Verdict({
+	tone,
+	children,
+	className,
+}: { tone: Tone; children: ReactNode; className?: string }) {
 	return (
 		<span
 			className={cn(
@@ -217,14 +281,20 @@ export function Verdict({ tone, children, className }: { tone: Tone; children: R
 				className,
 			)}
 		>
-			<span className={cn("size-1.5 rounded-full", TONE_DOT[tone])} aria-hidden />
+			<span
+				className={cn("size-1.5 rounded-full", TONE_DOT[tone])}
+				aria-hidden
+			/>
 			{children}
 		</span>
 	);
 }
 
 /** Neutral tag, e.g. a competitor name. */
-export function Chip({ children, className }: { children: ReactNode; className?: string }) {
+export function Chip({
+	children,
+	className,
+}: { children: ReactNode; className?: string }) {
 	return (
 		<span
 			className={cn(
@@ -238,8 +308,12 @@ export function Chip({ children, className }: { children: ReactNode; className?:
 }
 
 /** Shows the first `max` items and a "+N" count so rows stay one line. */
-export function ChipList({ items, max = 3 }: { items: string[]; max?: number }) {
-	if (items.length === 0) return <span className="text-xs text-gray-400">None</span>;
+export function ChipList({
+	items,
+	max = 3,
+}: { items: string[]; max?: number }) {
+	if (items.length === 0)
+		return <span className="text-xs text-gray-500">None</span>;
 	const shown = items.slice(0, max);
 	const rest = items.length - shown.length;
 	return (
@@ -248,7 +322,10 @@ export function ChipList({ items, max = 3 }: { items: string[]; max?: number }) 
 				<Chip key={item}>{item}</Chip>
 			))}
 			{rest > 0 ? (
-				<span className="text-xs text-gray-500" title={items.slice(max).join(", ")}>
+				<span
+					className="text-xs text-gray-500"
+					title={items.slice(max).join(", ")}
+				>
 					+{rest}
 				</span>
 			) : null}
@@ -265,7 +342,11 @@ export function domainOf(url: string): string {
 }
 
 /** A source link that shows its domain, opening in a new tab. */
-export function SourceLink({ url, label, className }: { url: string; label?: ReactNode; className?: string }) {
+export function SourceLink({
+	url,
+	label,
+	className,
+}: { url: string; label?: ReactNode; className?: string }) {
 	return (
 		<a
 			href={url}
@@ -277,14 +358,17 @@ export function SourceLink({ url, label, className }: { url: string; label?: Rea
 			)}
 		>
 			<span className="truncate">{label ?? domainOf(url)}</span>
-			<ArrowUpRight className="size-3.5 shrink-0 text-gray-400 group-hover:text-gray-700" aria-hidden />
+			<ArrowUpRight
+				className="size-3.5 shrink-0 text-gray-400 group-hover:text-gray-700"
+				aria-hidden
+			/>
 		</a>
 	);
 }
 
 /** Small "via Olostep" provenance line; keep it quiet but present. */
 export function Provenance({ children }: { children: ReactNode }) {
-	return <p className="text-xs text-gray-400 dark:text-gray-500">{children}</p>;
+	return <p className="text-xs text-gray-500 dark:text-gray-400">{children}</p>;
 }
 
 /* ------------------------------------------------------------------ */
@@ -297,7 +381,11 @@ const ENGINE_LABEL: Record<PickedAIResult["engine"], string> = {
 	gemini: "Gemini",
 	perplexity: "Perplexity",
 };
-const ENGINE_ORDER: PickedAIResult["engine"][] = ["chatgpt", "gemini", "perplexity"];
+const ENGINE_ORDER: PickedAIResult["engine"][] = [
+	"chatgpt",
+	"gemini",
+	"perplexity",
+];
 
 export type AnswerOutcome = "picked" | "mentioned" | "missed" | "none";
 
@@ -310,8 +398,10 @@ export function answerOutcome(r: PickedAIResult | undefined): AnswerOutcome {
 
 const OUTCOME_TILE: Record<AnswerOutcome, string> = {
 	picked: "bg-emerald-600 text-white dark:bg-emerald-500 dark:text-emerald-950",
-	mentioned: "bg-amber-100 text-amber-800 ring-1 ring-inset ring-amber-600/30 dark:bg-amber-500/15 dark:text-amber-300",
-	missed: "bg-rose-100/80 text-rose-700 ring-1 ring-inset ring-rose-600/20 dark:bg-rose-500/15 dark:text-rose-300",
+	mentioned:
+		"bg-amber-100 text-amber-800 ring-1 ring-inset ring-amber-600/30 dark:bg-amber-500/15 dark:text-amber-300",
+	missed:
+		"bg-rose-100/80 text-rose-700 ring-1 ring-inset ring-rose-600/20 dark:bg-rose-500/15 dark:text-rose-300",
 	none: "border border-dashed border-gray-300 bg-transparent text-gray-300 dark:border-white/20",
 };
 
@@ -329,10 +419,15 @@ const OUTCOME_LABEL: Record<AnswerOutcome, string> = {
  * Columns are the customer questions in order, so a column reads "this question, every AI".
  */
 /** A shape per outcome, so the strip reads without colour: rank, dot, dash, empty. */
-function TileGlyph({ outcome, position }: { outcome: ReturnType<typeof answerOutcome>; position?: number | null }) {
+function TileGlyph({
+	outcome,
+	position,
+}: { outcome: ReturnType<typeof answerOutcome>; position?: number | null }) {
 	if (outcome === "picked") return position ? <>{position}</> : null;
-	if (outcome === "mentioned") return <span className="size-1.5 rounded-full bg-current" />;
-	if (outcome === "missed") return <span className="h-0.5 w-2.5 rounded-full bg-current" />;
+	if (outcome === "mentioned")
+		return <span className="size-1.5 rounded-full bg-current" />;
+	if (outcome === "missed")
+		return <span className="h-0.5 w-2.5 rounded-full bg-current" />;
 	return null;
 }
 
@@ -356,13 +451,23 @@ export function AnswerStrip({
 	animate?: boolean;
 	showLegend?: boolean;
 	/** Link a tile to that answer (for example an anchor on the AI discovery page). */
-	hrefFor?: (engine: PickedAIResult["engine"], queryId: string) => string | undefined;
+	hrefFor?: (
+		engine: PickedAIResult["engine"],
+		queryId: string,
+	) => string | undefined;
 	className?: string;
 }) {
-	const ids = questionIds?.length ? questionIds : [...new Set(results.map((r) => r.queryId))];
-	const engines = ENGINE_ORDER.filter((e) => results.some((r) => r.engine === e));
+	const ids = questionIds?.length
+		? questionIds
+		: [...new Set(results.map((r) => r.queryId))];
+	const engines = ENGINE_ORDER.filter((e) =>
+		results.some((r) => r.engine === e),
+	);
 	const byKey = new Map(results.map((r) => [`${r.engine}:${r.queryId}`, r]));
-	const tile = size === "lg" ? "size-11 text-base rounded-lg lg:size-12 lg:rounded-xl" : "size-8 text-xs rounded-md lg:size-9 lg:text-sm";
+	const tile =
+		size === "lg"
+			? "size-11 text-base rounded-lg lg:size-12 lg:rounded-xl"
+			: "size-8 text-xs rounded-md lg:size-9 lg:text-sm";
 	let n = 0;
 
 	return (
@@ -376,7 +481,7 @@ export function AnswerStrip({
 								<th
 									key={id}
 									scope="col"
-									className="pb-1 text-center text-xs font-medium text-gray-400 tabular-nums"
+									className="pb-1 text-center text-xs font-medium text-gray-500 tabular-nums"
 									title={questionText?.[id]}
 								>
 									<span className="sr-only">Question </span>
@@ -399,17 +504,25 @@ export function AnswerStrip({
 									const outcome = answerOutcome(r);
 									const delay = n++ * 35;
 									const style: CSSProperties | undefined = animate
-										? { animation: `picked-tile-in 320ms cubic-bezier(0.2, 0.7, 0.2, 1) ${delay}ms both` }
+										? {
+												animation: `picked-tile-in 320ms cubic-bezier(0.2, 0.7, 0.2, 1) ${delay}ms both`,
+											}
 										: undefined;
 									const label = `${ENGINE_LABEL[engine]}, question ${ids.indexOf(id) + 1}: ${OUTCOME_LABEL[outcome]}${
-										outcome === "picked" && r?.position ? ` (#${r.position})` : ""
+										outcome === "picked" && r?.position
+											? ` (#${r.position})`
+											: ""
 									}`;
 									const href = r ? hrefFor?.(engine, id) : undefined;
 									const face = (
 										<span
 											role="img"
 											aria-label={label}
-											title={questionText?.[id] ? `${label}\n${questionText[id]}` : label}
+											title={
+												questionText?.[id]
+													? `${label}\n${questionText[id]}`
+													: label
+											}
 											style={style}
 											className={cn(
 												"flex items-center justify-center font-semibold tabular-nums motion-reduce:!animate-none",
@@ -443,12 +556,21 @@ export function AnswerStrip({
 			{(() => {
 				// Say plainly when an assistant answered fewer questions, so dashed tiles read as "not collected", not broken.
 				const gaps = engines
-					.map((e) => ({ e, n: ids.filter((id) => byKey.has(`${e}:${id}`)).length }))
+					.map((e) => ({
+						e,
+						n: ids.filter((id) => byKey.has(`${e}:${id}`)).length,
+					}))
 					.filter(({ n }) => n < ids.length);
 				return gaps.length ? (
 					<p className="text-xs leading-relaxed text-gray-500 dark:text-gray-400">
-						{gaps.map(({ e, n }) => `${ENGINE_LABEL[e]} answered ${n} of ${ids.length}`).join("; ")}. Olostep could not collect the
-						other answers and did not charge for them, so they are shown as no answer instead of a guess.
+						{gaps
+							.map(
+								({ e, n }) =>
+									`${ENGINE_LABEL[e]} answered ${n} of ${ids.length}`,
+							)
+							.join("; ")}
+						. Olostep could not collect the other answers and did not charge for
+						them, so they are shown as no answer instead of a guess.
 					</p>
 				) : null;
 			})()}
@@ -457,12 +579,17 @@ export function AnswerStrip({
 					{(["picked", "mentioned", "missed", "none"] as const).map((o) => (
 						<li key={o} className="flex items-center gap-2">
 							<span
-								className={cn("flex size-4 items-center justify-center rounded-[4px] text-[10px] font-semibold", OUTCOME_TILE[o])}
+								className={cn(
+									"flex size-4 items-center justify-center rounded-[4px] text-[10px] font-semibold",
+									OUTCOME_TILE[o],
+								)}
 								aria-hidden
 							>
 								<TileGlyph outcome={o} position={o === "picked" ? 1 : null} />
 							</span>
-							{o === "picked" ? "Recommended (number = rank)" : OUTCOME_LABEL[o]}
+							{o === "picked"
+								? "Recommended (number = rank)"
+								: OUTCOME_LABEL[o]}
 						</li>
 					))}
 				</ul>

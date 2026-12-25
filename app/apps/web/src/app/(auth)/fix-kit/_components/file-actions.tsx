@@ -1,17 +1,17 @@
 "use client";
 
+import { buttonClass } from "@/components/picked/primitives";
 import { cn } from "@picked/utils";
-import { Check, Copy, Download } from "lucide-react";
-import { createContext, useContext, useEffect, useRef, useState } from "react";
+import { Check, ChevronDown, Copy, Download } from "lucide-react";
+import {
+	createContext,
+	useContext,
+	useEffect,
+	useId,
+	useRef,
+	useState,
+} from "react";
 import type { ReactNode } from "react";
-
-const BUTTON =
-	"inline-flex h-9 items-center justify-center gap-1.5 rounded-md px-3.5 text-sm font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gray-900 motion-reduce:transition-none dark:focus-visible:outline-gray-100 [&_svg]:size-4 [&_svg]:shrink-0";
-
-const PRIMARY = "bg-gray-950 text-white hover:bg-gray-800 dark:bg-white dark:text-gray-950 dark:hover:bg-gray-200";
-
-const SECONDARY =
-	"bg-white text-gray-800 ring-1 ring-gray-200 ring-inset hover:bg-stone-50 hover:text-gray-950 dark:bg-white/5 dark:text-gray-200 dark:ring-white/10 dark:hover:bg-white/10";
 
 export interface KitFile {
 	id: string;
@@ -20,11 +20,16 @@ export interface KitFile {
 	mime: string;
 }
 
-/** The kit's files, sent to the browser once and shared by every button that copies or downloads them. */
+/** The kit's files, sent to the browser once and shared by every button that copies, downloads or shows them. */
 const FilesContext = createContext<KitFile[]>([]);
 
-export function FixKitFiles({ files, children }: { files: KitFile[]; children: ReactNode }) {
-	return <FilesContext.Provider value={files}>{children}</FilesContext.Provider>;
+export function FixKitFiles({
+	files,
+	children,
+}: { files: KitFile[]; children: ReactNode }) {
+	return (
+		<FilesContext.Provider value={files}>{children}</FilesContext.Provider>
+	);
 }
 
 function downloadFile(file: KitFile) {
@@ -57,6 +62,17 @@ function copyWithTextarea(text: string): boolean {
 	return ok;
 }
 
+async function copyText(text: string): Promise<boolean> {
+	try {
+		if (!navigator.clipboard?.writeText)
+			throw new Error("Clipboard unavailable");
+		await navigator.clipboard.writeText(text);
+		return true;
+	} catch {
+		return copyWithTextarea(text);
+	}
+}
+
 /** A status that falls back to "idle" two seconds after it was set. */
 function useFlash<T extends string>(idle: T) {
 	const [status, setStatus] = useState<T>(idle);
@@ -75,60 +91,149 @@ function useFlash<T extends string>(idle: T) {
 	return [status, flash, setStatus] as const;
 }
 
-/** Copy and Download for one fix-kit file. */
-export function FileActions({ id, className }: { id: string; className?: string }) {
-	const file = useContext(FilesContext).find((f) => f.id === id);
+/** A pill that copies `text` and says so for two seconds. */
+export function CopyButton({
+	text,
+	label = "Copy",
+	ariaLabel,
+	size = "sm",
+	className,
+}: {
+	text: string;
+	label?: string;
+	ariaLabel?: string;
+	size?: "sm" | "md";
+	className?: string;
+}) {
 	const [status, flash] = useFlash<"idle" | "copied" | "failed">("idle");
-	if (!file) return null;
-
-	async function onCopy() {
-		if (!file) return;
-		try {
-			if (!navigator.clipboard?.writeText) throw new Error("Clipboard unavailable");
-			await navigator.clipboard.writeText(file.content);
-			flash("copied");
-		} catch {
-			flash(copyWithTextarea(file.content) ? "copied" : "failed");
-		}
-	}
-
 	return (
-		<div className={cn("flex shrink-0 items-center gap-2", className)}>
-			<button
-				type="button"
-				onClick={onCopy}
-				aria-label={`Copy ${file.filename}`}
-				className={cn(
-					BUTTON,
-					SECONDARY,
-					"min-w-[6.5rem]",
-					status === "copied" && "text-emerald-700 dark:text-emerald-400",
-					status === "failed" && "text-rose-700 dark:text-rose-400",
-				)}
-			>
-				{status === "copied" ? <Check aria-hidden /> : <Copy aria-hidden />}
-				<span aria-live="polite">
-					{status === "copied" ? "Copied" : status === "failed" ? "Copy failed" : "Copy"}
-				</span>
-			</button>
-			<button
-				type="button"
-				onClick={() => downloadFile(file)}
-				aria-label={`Download ${file.filename}`}
-				className={cn(BUTTON, SECONDARY)}
-			>
-				<Download aria-hidden />
-				Download
-			</button>
-		</div>
+		<button
+			type="button"
+			onClick={async () => flash((await copyText(text)) ? "copied" : "failed")}
+			aria-label={ariaLabel}
+			className={cn(
+				buttonClass("secondary", size),
+				status === "copied" && "text-emerald-700 dark:text-emerald-400",
+				status === "failed" && "text-rose-700 dark:text-rose-400",
+				className,
+			)}
+		>
+			{status === "copied" ? <Check aria-hidden /> : <Copy aria-hidden />}
+			<span aria-live="polite">
+				{status === "copied"
+					? "Copied"
+					: status === "failed"
+						? "Copy failed"
+						: label}
+			</span>
+		</button>
 	);
 }
 
-/** "Send to your developer": a prefilled WhatsApp message plus every file, downloaded one after another. */
-export function HandoffActions({ whatsappHref }: { whatsappHref: string | null }) {
+/**
+ * One row of the file browser: the server-rendered `head` (icon, name, description),
+ * Copy / Download / View pills, and, when opened, where the file goes plus its code.
+ */
+export function FileItem({
+	id,
+	head,
+	where,
+}: { id: string; head: ReactNode; where: ReactNode }) {
+	const file = useContext(FilesContext).find((f) => f.id === id);
+	const [open, setOpen] = useState(false);
+	const panelId = useId();
+	if (!file) return null;
+	const lines = file.content.split("\n").length;
+
+	return (
+		<li className="px-6 py-5 sm:px-8">
+			<div className="flex flex-col gap-3 md:flex-row md:items-start md:justify-between md:gap-8">
+				<div className="min-w-0 flex-1">{head}</div>
+				<div className="flex flex-wrap items-center gap-1.5 md:pt-0.5">
+					<CopyButton
+						text={file.content}
+						ariaLabel={`Copy ${file.filename}`}
+						className="md:min-w-[5.75rem]"
+					/>
+					<button
+						type="button"
+						onClick={() => downloadFile(file)}
+						aria-label={`Download ${file.filename}`}
+						className={buttonClass("secondary", "sm")}
+					>
+						<Download aria-hidden />
+						Download
+					</button>
+					<button
+						type="button"
+						onClick={() => setOpen((v) => !v)}
+						aria-expanded={open}
+						aria-controls={panelId}
+						className={buttonClass("ghost", "sm", "md:min-w-[4.75rem]")}
+					>
+						{open ? "Hide" : "View"}
+						<ChevronDown
+							aria-hidden
+							className={cn(
+								"transition-transform duration-200 motion-reduce:transition-none",
+								open && "rotate-180",
+							)}
+						/>
+					</button>
+				</div>
+			</div>
+
+			<div id={panelId} hidden={!open} className="mt-4 space-y-3 md:ml-14">
+				{open ? (
+					<>
+						<div className="text-sm leading-relaxed">
+							<p className="text-gray-500 dark:text-gray-400">
+								Where to put it
+							</p>
+							<p className="mt-0.5 max-w-[72ch] text-gray-800 dark:text-gray-200">
+								{where}
+							</p>
+						</div>
+						<div className="overflow-hidden rounded-xl bg-stone-50 ring-1 ring-stone-200/70 ring-inset dark:bg-white/[0.04] dark:ring-white/10">
+							<div className="flex items-center justify-between gap-4 border-b border-stone-200/70 px-4 py-2 text-xs text-gray-500 dark:border-white/10 dark:text-gray-400">
+								<span className="truncate font-mono">{file.filename}</span>
+								<span className="shrink-0 tabular-nums">
+									{lines.toLocaleString("en-US")}{" "}
+									{lines === 1 ? "line" : "lines"}
+								</span>
+							</div>
+							<pre
+								tabIndex={0}
+								aria-label={`${file.filename} contents`}
+								className="max-h-80 overflow-auto p-4 font-mono text-xs leading-relaxed break-words whitespace-pre-wrap text-gray-700 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-gray-950 dark:text-gray-300"
+							>
+								{file.content}
+							</pre>
+						</div>
+					</>
+				) : null}
+			</div>
+		</li>
+	);
+}
+
+/** Every file, downloaded one after another. */
+export function DownloadAll({
+	variant = "secondary",
+	size = "sm",
+	className,
+}: {
+	variant?: "primary" | "secondary";
+	size?: "sm" | "md";
+	className?: string;
+}) {
 	const files = useContext(FilesContext);
 	const [status, flash, setStatus] = useFlash<"idle" | "busy" | "done">("idle");
-	const label = files.length === 1 ? "Download the file" : `Download all ${files.length} files`;
+	if (files.length === 0) return null;
+	const label =
+		files.length === 1
+			? "Download the file"
+			: `Download all ${files.length} files`;
 
 	async function onDownloadAll() {
 		setStatus("busy");
@@ -139,36 +244,28 @@ export function HandoffActions({ whatsappHref }: { whatsappHref: string | null }
 		flash("done");
 	}
 
-	if (files.length === 0) return null;
-
 	return (
-		<div className="flex flex-col gap-2 sm:flex-row">
-			{whatsappHref ? (
-				<a
-					href={whatsappHref}
-					target="_blank"
-					rel="noreferrer"
-					className={cn(BUTTON, PRIMARY, "h-auto min-h-9 py-2 text-center leading-snug whitespace-normal sm:whitespace-nowrap")}
-				>
-					Send to your developer on WhatsApp
-				</a>
-			) : null}
-			<button
-				type="button"
-				onClick={onDownloadAll}
-				disabled={status === "busy"}
-				className={cn(
-					BUTTON,
-					whatsappHref ? SECONDARY : PRIMARY,
-					"disabled:opacity-60",
-					status === "done" && whatsappHref && "text-emerald-700 dark:text-emerald-400",
-				)}
-			>
-				{status === "done" ? <Check aria-hidden /> : <Download aria-hidden />}
-				<span aria-live="polite">
-					{status === "busy" ? "Downloading…" : status === "done" ? `Downloaded ${files.length} files` : label}
-				</span>
-			</button>
-		</div>
+		<button
+			type="button"
+			onClick={onDownloadAll}
+			disabled={status === "busy"}
+			className={cn(
+				buttonClass(variant, size),
+				"disabled:opacity-60",
+				status === "done" &&
+					variant === "secondary" &&
+					"text-emerald-700 dark:text-emerald-400",
+				className,
+			)}
+		>
+			{status === "done" ? <Check aria-hidden /> : <Download aria-hidden />}
+			<span aria-live="polite">
+				{status === "busy"
+					? "Downloading…"
+					: status === "done"
+						? `Downloaded ${files.length} ${files.length === 1 ? "file" : "files"}`
+						: label}
+			</span>
+		</button>
 	);
 }
