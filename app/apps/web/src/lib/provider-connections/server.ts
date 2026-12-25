@@ -5,7 +5,7 @@ import {
 	getAuthSessionFile,
 	getAuthStorageDiagnostics,
 	readProviderAuthStatuses,
-} from "@picked/services";
+} from "@picked/services/agent/auth";
 import type { AuthProvider, ProviderAuthStatus } from "@picked/types";
 import type { ProviderConnectionsState } from "./types";
 
