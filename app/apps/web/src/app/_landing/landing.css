@@ -1,0 +1,101 @@
+/* Landing page only. Tailwind utilities do the rest; this file holds keyframes and the two textures. */
+
+.landing {
+	color-scheme: light;
+	-webkit-font-smoothing: antialiased;
+	-moz-osx-font-smoothing: grayscale;
+	text-rendering: optimizeLegibility;
+}
+
+/* Hairline grid from the PICKED banner, for the dark Olostep band. */
+.landing-ink-grid {
+	background-image: linear-gradient(
+			to right,
+			rgb(255 255 255 / 0.06) 1px,
+			transparent 1px
+		), linear-gradient(to bottom, rgb(255 255 255 / 0.06) 1px, transparent 1px);
+	background-size: 64px 64px;
+	background-position: -1px -1px;
+}
+
+/* The same grid, faint, behind the hero product frame. */
+.landing-paper-grid {
+	background-image: linear-gradient(
+			to right,
+			rgb(12 10 9 / 0.045) 1px,
+			transparent 1px
+		), linear-gradient(to bottom, rgb(12 10 9 / 0.045) 1px, transparent 1px);
+	background-size: 56px 56px;
+	background-position: -1px -1px;
+}
+
+@keyframes landing-rise {
+	from {
+		opacity: 0;
+		transform: translateY(6px);
+	}
+	to {
+		opacity: 1;
+		transform: none;
+	}
+}
+
+@keyframes landing-pop {
+	0% {
+		opacity: 0;
+		transform: scale(0.6);
+	}
+	70% {
+		opacity: 1;
+		transform: scale(1.06);
+	}
+	100% {
+		opacity: 1;
+		transform: none;
+	}
+}
+
+@keyframes landing-caret {
+	0%,
+	49% {
+		opacity: 1;
+	}
+	50%,
+	100% {
+		opacity: 0;
+	}
+}
+
+.landing-rise {
+	animation: landing-rise 420ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.landing-pop {
+	animation: landing-pop 360ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.landing-caret {
+	animation: landing-caret 1s steps(1) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.landing-rise,
+	.landing-pop,
+	.landing-caret {
+		animation: none !important;
+	}
+	.landing * {
+		scroll-behavior: auto !important;
+		transition-duration: 0ms !important;
+	}
+}
+
+html:has(.landing) {
+	scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	html:has(.landing) {
+		scroll-behavior: auto;
+	}
+}

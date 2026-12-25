@@ -1,0 +1,161 @@
+WEBVTT
+
+1
+00:00:00.394 --> 00:00:02.741
+We asked ChatGPT for the best
+
+2
+00:00:02.741 --> 00:00:05.253
+burger places in Gulberg, Lahore.
+
+3
+00:00:05.253 --> 00:00:06.408
+It named seven.
+
+4
+00:00:06.408 --> 00:00:08.531
+SMASH, with over 3,000 ratings
+
+5
+00:00:08.531 --> 00:00:10.458
+on Foodpanda, wasn't one of them.
+
+6
+00:00:11.044 --> 00:00:14.075
+Customers now ask AI where to eat,
+
+7
+00:00:14.075 --> 00:00:16.520
+and owners can't see what it says about them.
+
+8
+00:00:16.520 --> 00:00:17.699
+So we built PICKED:
+
+9
+00:00:17.699 --> 00:00:20.582
+an agent that finds out why, and fixes it.
+
+10
+00:00:21.520 --> 00:00:25.801
+Using Olostep, PICKED asks ChatGPT, Gemini and
+
+11
+00:00:25.801 --> 00:00:28.725
+Perplexity the questions customers really ask.
+
+12
+00:00:28.725 --> 00:00:32.157
+SMASH was recommended in 7 of 18 answers.
+
+13
+00:00:32.157 --> 00:00:34.886
+Its rival, Zoro Burger, in 12.
+
+14
+00:00:35.834 --> 00:00:37.107
+It works live, too.
+
+15
+00:00:37.107 --> 00:00:39.926
+Ask any question, and you get ChatGPT's
+
+16
+00:00:39.926 --> 00:00:42.572
+real answer, with every source it used.
+
+17
+00:00:43.922 --> 00:00:47.531
+Then Olostep reads the pages AI relied on.
+
+18
+00:00:47.531 --> 00:00:49.536
+On mulk.pk,
+
+19
+00:00:49.536 --> 00:00:51.918
+a source in 11 answers, Zoro Burger
+
+20
+00:00:51.918 --> 00:00:55.408
+shows almost 6,500 Google reviews.
+
+21
+00:00:55.408 --> 00:00:58.338
+SMASH shows 1,306.
+
+22
+00:00:59.269 --> 00:01:02.807
+Next, a robot shopper visits SMASH's website.
+
+23
+00:01:02.807 --> 00:01:04.953
+A location pop-up blocks the menu,
+
+24
+00:01:04.953 --> 00:01:06.468
+and it never sees a price.
+
+25
+00:01:07.403 --> 00:01:08.700
+Neither does AI.
+
+26
+00:01:08.700 --> 00:01:09.950
+Olostep's crawler finds
+
+27
+00:01:09.950 --> 00:01:11.731
+no prices on the website,
+
+28
+00:01:11.731 --> 00:01:15.392
+while SMASH's Foodpanda listing shows all 47.
+
+29
+00:01:16.329 --> 00:01:18.074
+So PICKED writes the fix:
+
+30
+00:01:18.074 --> 00:01:19.266
+three ready files that put the
+
+31
+00:01:19.266 --> 00:01:21.648
+full menu where AI can read it,
+
+32
+00:01:21.648 --> 00:01:24.466
+sent to the developer on WhatsApp in one tap.
+
+33
+00:01:24.466 --> 00:01:27.195
+Two more fixes need no developer at all.
+
+34
+00:01:28.146 --> 00:01:29.349
+The owner gets a one-page
+
+35
+00:01:29.349 --> 00:01:30.734
+report on their phone,
+
+36
+00:01:30.734 --> 00:01:33.069
+and a fresh check on WhatsApp every week,
+
+37
+00:01:33.069 --> 00:01:35.043
+in English or Roman Urdu.
+
+38
+00:01:36.444 --> 00:01:37.093
+PICKED.
+
+39
+00:01:37.093 --> 00:01:38.968
+Does AI pick your business?
+
+40
+00:01:38.968 --> 00:01:41.827
+Built in 24 hours, with Olostep.
