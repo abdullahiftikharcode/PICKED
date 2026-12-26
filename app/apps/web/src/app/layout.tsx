@@ -21,11 +21,11 @@ export const metadata: Metadata = {
 			"See whether ChatGPT, Gemini, and Perplexity recommend your business, why rivals win via Olostep, and where customers get stuck.",
 		images: [
 			{
-				url: "/og-image.jpg",
+				url: "/opengraph-image.png",
 				width: 1200,
 				height: 630,
 				alt: "PICKED — Does AI pick your business?",
-				type: "image/jpeg",
+				type: "image/png",
 			},
 		],
 	},
@@ -34,7 +34,7 @@ export const metadata: Metadata = {
 		title: "PICKED — Does AI pick your business?",
 		description:
 			"See whether ChatGPT, Gemini, and Perplexity recommend your business, why rivals win via Olostep, and where customers get stuck.",
-		images: ["/og-image.jpg"],
+		images: ["/twitter-image.png"],
 	},
 	icons: appIcons,
 };

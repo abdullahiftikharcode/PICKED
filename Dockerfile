@@ -2,6 +2,8 @@
 
 FROM node:20-bookworm-slim AS base
 
+COPY --from=public.ecr.aws/awsguru/aws-lambda-adapter:0.9.0 /lambda-adapter /opt/extensions/lambda-adapter
+
 ARG PNPM_VERSION=10.16.0
 ARG CAMOUFOX_BROWSER_CHANNEL=official/stable/135.0.1-beta.24
 
@@ -11,6 +13,10 @@ ENV PICKED_APP_MODE=local
 ENV CAMOUFOX_PYTHON_BIN=python3
 ENV CAMOUFOX_HEADLESS_MODE=headless
 ENV SKIP_ENV_VALIDATION=1
+ENV PORT=3000
+ENV AWS_LWA_PORT=3000
+ENV AWS_LWA_READINESS_CHECK_PATH=/
+ENV AWS_LWA_ASYNC_INIT=true
 
 # 1. Install Python 3, system browser libraries for Camoufox + Chromium, and corepack pnpm
 RUN apt-get update && apt-get install -y --no-install-recommends \
@@ -69,8 +75,12 @@ RUN mkdir -p /picked/app/.picked-storage/auth/connect \
   && DATABASE_URL=postgresql://stub:stub@localhost:5432/picked \
      BETTER_AUTH_SECRET=docker-build-secret \
      INTERNAL_CRON_SECRET=docker-build-secret \
-     pnpm --filter @picked/web build
+     pnpm --filter @picked/web build \
+  && mv /picked/stages /picked/stages-seed \
+  && ln -s /tmp/picked-stages /picked/stages \
+  && mv /picked/app/.picked-storage /picked/app/.picked-storage-seed \
+  && ln -s /tmp/picked-storage /picked/app/.picked-storage
 
 EXPOSE 3000
 
-CMD ["sh", "-c", "cd /picked/app/apps/web && exec npx next start -H 0.0.0.0 -p 3000"]
+CMD ["sh", "-c", "mkdir -p /tmp/picked-stages /tmp/picked-storage/auth/connect /tmp/picked-storage/auth/identities /tmp/picked-storage/auth/sessions /tmp/picked-storage/auth/status /tmp/picked-storage/runtime && if [ ! -f /tmp/picked-stages/.seeded ]; then cp -r /picked/stages-seed/. /tmp/picked-stages/ && cp -r /picked/app/.picked-storage-seed/. /tmp/picked-storage/ 2>/dev/null || true; touch /tmp/picked-stages/.seeded; fi && cd /picked/app/apps/web && if [ -x ./node_modules/.bin/next ]; then exec ./node_modules/.bin/next start -H 0.0.0.0 -p 3000; else exec npx next start -H 0.0.0.0 -p 3000; fi"]

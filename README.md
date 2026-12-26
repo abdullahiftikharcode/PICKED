@@ -3,7 +3,7 @@
 </p>
 
 <p align="center">
-  <a href="http://picked-alb-158748052.ap-southeast-2.elb.amazonaws.com"><img src="https://img.shields.io/badge/Live_Demo-AWS_ECS-10B981?style=for-the-badge" alt="Live Demo on AWS ECS"></a>
+  <a href="https://d27v0wcyl0feqn.cloudfront.net"><img src="https://img.shields.io/badge/Live_Demo-AWS_Lambda-10B981?style=for-the-badge" alt="Live Demo on AWS Lambda + CloudFront"></a>
   <a href="https://github.com/abdullahiftikharcode/PICKED/releases/download/v1.0.0/picked.mp4"><img src="https://img.shields.io/badge/Demo_Video-2m12s_HD-111827?style=for-the-badge" alt="Watch 2m12s HD Demo"></a>
   <a href="#how-we-used-olostep"><img src="https://img.shields.io/badge/Powered_by-Olostep-0F766E?style=for-the-badge" alt="Powered by Olostep"></a>
   <a href="https://x.com/abdullahcodex/status/2132012109865316455?a=FzdysJcj-FpUCtPPgOQ&s=20"><img src="https://img.shields.io/badge/Demo-on_X-000000?style=for-the-badge" alt="Demo post on X"></a>
@@ -21,7 +21,7 @@ It asks **ChatGPT**, **Perplexity**, and **Gemini** real local buyer questions t
     <img src="assets/demo-cover.jpg" alt="Watch the 2m12s PICKED product demo on LinkedIn — Does AI pick your business?" width="780">
   </a>
   <br>
-  <sub>Click to watch the 2m12s demo on <a href="https://www.linkedin.com/feed/update/urn:li:ugcPost:7537777822707228672">LinkedIn</a> · <a href="https://x.com/abdullahcodex/status/2132012109865316455?a=FzdysJcj-FpUCtPPgOQ&s=20">X</a> · <a href="https://github.com/abdullahiftikharcode/PICKED/releases/download/v1.0.0/picked.mp4">Download HD MP4 (<code>picked.mp4</code>)</a> · <a href="http://picked-alb-158748052.ap-southeast-2.elb.amazonaws.com">Live App</a></sub>
+  <sub>Click to watch the 2m12s demo on <a href="https://www.linkedin.com/feed/update/urn:li:ugcPost:7537777822707228672">LinkedIn</a> · <a href="https://x.com/abdullahcodex/status/2132012109865316455?a=FzdysJcj-FpUCtPPgOQ&s=20">X</a> · <a href="https://github.com/abdullahiftikharcode/PICKED/releases/download/v1.0.0/picked.mp4">Download HD MP4 (<code>picked.mp4</code>)</a> · <a href="https://d27v0wcyl0feqn.cloudfront.net">Live App</a></sub>
 </p>
 
 **Why an owner should care today.** AI recommendations are built from pages owners already know: in the SMASH run, `foodpanda.pk` appeared in 10 of 18 answers and `mulk.pk` (quoting Google reviews) appeared in 11. Two of the three fixes in SMASH's action plan require no developer at all.
@@ -43,7 +43,7 @@ It asks **ChatGPT**, **Perplexity**, and **Gemini** real local buyer questions t
 
 ## Install & Quickstart
 
-Skip local setup and test the hosted app on AWS ECS: **[picked-alb-158748052.ap-southeast-2.elb.amazonaws.com](http://picked-alb-158748052.ap-southeast-2.elb.amazonaws.com)** (create an account at `/signup`, walk through `/onboarding`, and inspect the SMASH audit or trigger a fresh scan).
+Skip local setup and test the hosted app on AWS Lambda + CloudFront (scales to zero when idle): **[d27v0wcyl0feqn.cloudfront.net](https://d27v0wcyl0feqn.cloudfront.net)** (explore the live SMASH demo or create an account at `/signup`, walk through `/onboarding`, and inspect an audit).
 
 > [!NOTE]
 > Self-hosting requires **Docker & Docker Compose**, an **`OLOSTEP_API_KEY`** from [olostep.com](https://www.olostep.com/), and a **`GEMINI_API_KEY`** (or `OPENAI_API_KEY`). See [`SETUP.md`](SETUP.md) for all environment options.
@@ -58,11 +58,11 @@ docker compose up -d --build
 Verify the stack is serving at `http://localhost:3000`:
 
 ```bash
-curl -I http://localhost:3000/dashboard
+curl -I http://localhost:3000/
 # HTTP/1.1 200 OK
 ```
 
-Open [http://localhost:3000/dashboard](http://localhost:3000/dashboard) to inspect the audit, or [http://localhost:3000/monitoring](http://localhost:3000/monitoring) to configure businesses, run audits, and pair WhatsApp via QR code.
+Open [http://localhost:3000](http://localhost:3000) for the landing page, [http://localhost:3000/demo/overview](http://localhost:3000/demo/overview) to inspect the live SMASH demo, or [http://localhost:3000/monitoring](http://localhost:3000/monitoring) to configure businesses, run audits, and pair WhatsApp via QR code.
 
 <details>
 <summary>Local Non-Docker Install &amp; 6-Stage Pipeline CLI Commands</summary>
@@ -195,7 +195,7 @@ Every gap card checks its `sourceUrl` against URLs returned by Olostep (`evidenc
 
 Built by **Muhammad Abdullah** and **Faizan Amir** in Lahore during the 24-hour *Agents at Work* hackathon.
 
-- **Try it live:** [http://picked-alb-158748052.ap-southeast-2.elb.amazonaws.com](http://picked-alb-158748052.ap-southeast-2.elb.amazonaws.com)
+- **Try it live:** [https://d27v0wcyl0feqn.cloudfront.net](https://d27v0wcyl0feqn.cloudfront.net)
 - **Watch & share:** [Demo video (`picked.mp4`)](https://github.com/abdullahiftikharcode/PICKED/releases/download/v1.0.0/picked.mp4) · [X Launch Thread](https://x.com/abdullahcodex/status/2132012109865316455?a=FzdysJcj-FpUCtPPgOQ&s=20) · [LinkedIn Demo Post](https://lnkd.in/p/d22UTpd9)
 - **Found a bug or testing on another business?** [Open an issue](https://github.com/abdullahiftikharcode/PICKED/issues).
 
